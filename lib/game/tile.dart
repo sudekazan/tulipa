@@ -13,6 +13,14 @@ class Tile {
     required this.motif,
   });
 
+  factory Tile.fromJson(Map<String, dynamic> json) => Tile(
+    id: json['id'] as int,
+    layer: json['layer'] as int,
+    x: json['x'] as int,
+    y: json['y'] as int,
+    motif: Motif.values.byName(json['motif'] as String),
+  );
+
   static const size = 2;
 
   final int id;
@@ -33,6 +41,14 @@ class Tile {
     y: y ?? this.y,
     motif: motif ?? this.motif,
   );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'layer': layer,
+    'x': x,
+    'y': y,
+    'motif': motif.name,
+  };
 
   @override
   String toString() => 'Tile($id, ${motif.name}, layer $layer, $x, $y)';

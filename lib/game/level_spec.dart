@@ -25,6 +25,12 @@ const _unlockLevels = <int, List<Motif>>{
 /// Motifs that are new in [level]. Empty for most levels.
 List<Motif> motifsUnlockedAt(int level) => _unlockLevels[level] ?? const [];
 
+extension MotifUnlock on Motif {
+  /// The first level this motif appears in.
+  int get unlockLevel =>
+      _unlockLevels.entries.firstWhere((e) => e.value.contains(this)).key;
+}
+
 /// Every motif the player knows in [level].
 Set<Motif> unlockedMotifs(int level) => {
   for (final entry in _unlockLevels.entries)

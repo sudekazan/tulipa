@@ -33,6 +33,25 @@ class GameState {
     );
   }
 
+  /// Reads what [toJson] wrote.
+  factory GameState.fromJson(Map<String, dynamic> json) {
+    List<Tile> tiles(String key) => [
+      for (final tile in json[key] as List)
+        Tile.fromJson(tile as Map<String, dynamic>),
+    ];
+    return GameState._(
+      board: tiles('board'),
+      tray: tiles('tray'),
+      hold: tiles('hold'),
+      moves: [
+        for (final move in json['moves'] as List)
+          _Move.fromJson(move as Map<String, dynamic>),
+      ],
+      undosLeft: json['undosLeft'] as int,
+      continueUsed: json['continueUsed'] as bool,
+    );
+  }
+
   static const trayCapacity = 7;
   static const matchSize = 3;
   static const maxUndos = 3;
@@ -153,6 +172,15 @@ class GameState {
     );
   }
 
+  Map<String, dynamic> toJson() => {
+    'board': [for (final tile in board) tile.toJson()],
+    'tray': [for (final tile in tray) tile.toJson()],
+    'hold': [for (final tile in hold) tile.toJson()],
+    'moves': [for (final move in _moves) move.toJson()],
+    'undosLeft': undosLeft,
+    'continueUsed': continueUsed,
+  };
+
   GameState _copyWith({
     List<Tile>? board,
     List<Tile>? tray,
@@ -197,9 +225,21 @@ class _Move {
     required this.index,
   });
 
+  factory _Move.fromJson(Map<String, dynamic> json) => _Move(
+    tileId: json['tileId'] as int,
+    fromHold: json['fromHold'] as bool,
+    index: json['index'] as int,
+  );
+
   final int tileId;
   final bool fromHold;
 
   /// Position in the list the tile was taken from.
   final int index;
+
+  Map<String, dynamic> toJson() => {
+    'tileId': tileId,
+    'fromHold': fromHold,
+    'index': index,
+  };
 }

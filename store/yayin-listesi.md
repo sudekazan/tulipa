@@ -1,0 +1,36 @@
+# Yayın listesi
+
+Kod tarafı test reklamlarıyla hazır. Aşağıdakiler Sude'nin hesaplarını ya da kararını istiyor.
+
+## Reklam
+- [ ] AdMob hesabını aç, ödeme bilgisinin eklenebildiğini doğrula. Olmazsa başka bir reklam ağı seçilecek.
+- [ ] AdMob'da iPhone uygulamasını, bir geçiş ve bir ödüllü reklam birimini oluştur.
+- [ ] Test kimliklerini gerçekleriyle değiştir (3 yer):
+  - `lib/services/google_ads.dart`: reklam birimleri
+  - `ios/Runner/Info.plist`: `GADApplicationIdentifier`
+  - `android/app/src/main/AndroidManifest.xml`: `APPLICATION_ID`
+- [ ] AdMob > Gizlilik ve mesajlaşma: Avrupa izin mesajını oluştur ve yayınla. Bu olmadan Avrupa'da izin ekranı çıkmaz.
+- [ ] Geliştirici sitesinin köküne `app-ads.txt` koy. İçine AdMob'un verdiği satırı olduğu gibi yapıştır.
+- [ ] Gerçek kimliklerle kendi telefonunda denerken cihazını AdMob'da test cihazı olarak ekle.
+
+## Mağaza
+- [ ] Tulipa adını App Store Connect'te ve TÜRKPATENT'te kontrol et.
+- [ ] Gizlilik politikasını sitede yayınla (`assets/legal/privacy_en.txt` ve `privacy_tr.txt`), adresini App Store Connect'e yaz.
+- [ ] Destek adresini yaz. Gizlilik metni sorular için oraya yönlendiriyor.
+- [ ] `store/magaza-metinleri.md` taslağını onayla.
+- [ ] App Store "Uygulama gizliliği" sorularını AdMob'un veri açıklaması sayfasına göre doldur.
+- [ ] Yaş sınırı: çocuklara yönelik olarak işaretleme.
+- [ ] Simgenin SVG'si ya da 1024 piksellik asıl dosyası varsa `assets/images/icon.png` yerine koy, `dart run flutter_launcher_icons` çalıştır. Şimdiki simge belgedeki 300 piksellik logodan büyütüldü.
+
+## Deneme
+- [ ] iPhone'da baştan sona oyna, özellikle 71-100. bölümlerin zorluğuna bak.
+- [ ] Müziği ve sesleri dinle.
+- [ ] Uçak modunda dene: oyun açılmalı, ödüllü düğmeler "internet gerekli" yazmalı.
+- [ ] Eski ve küçük ekranlı bir iPhone'da akıcılığa bak.
+- [ ] Sürüm numarasını belirle, arşivle, TestFlight'a yükle.
+
+## Ölçüm
+- [ ] Servis seç (öneri: Aptabase). Olaylar kodda hazır, `lib/services/analytics.dart` şimdilik hiçbir yere veri göndermiyor.
+
+## Android'den önce
+- [ ] İmza anahtarı ve uyarlanabilir simge.

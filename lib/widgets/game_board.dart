@@ -1,0 +1,317 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app/game_controller.dart';
+import '../app/theme.dart';
+import '../game/game_state.dart';
+import '../game/tile.dart';
+import '../l10n/app_localizations.dart';
+import 'motif_info.dart';
+import 'tile_view.dart';
+import 'tray_display.dart';
+
+/// The board, the tiles set aside and the tray.
+///
+/// All tiles live in one stack, so each one slides wherever it goes next.
+class GameBoard extends StatefulWidget {
+  const GameBoard({
+    super.key,
+    required this.controller,
+    required this.onPick,
+    this.onMatchLanded,
+  });
+
+  static const flyTime = Duration(milliseconds: 240);
+  static const clearTime = Duration(milliseconds: 440);
+
+  final GameController controller;
+  final ValueChanged<int> onPick;
+
+  /// Called when the third tile of a match reaches the tray.
+  final VoidCallback? onMatchLanded;
+
+  @override
+  State<GameBoard> createState() => _GameBoardState();
+}
+
+class _GameBoardState extends State<GameBoard> {
+  late GameState _shown = widget.controller.state;
+  late TrayDisplay _tray = TrayDisplay(_shown);
+  final _timers = <Timer>{};
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_update);
+  }
+
+  @override
+  void didUpdateWidget(GameBoard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller == widget.controller) return;
+    oldWidget.controller.removeListener(_update);
+    widget.controller.addListener(_update);
+    _cancelTimers();
+    _shown = widget.controller.state;
+    _tray = TrayDisplay(_shown);
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_update);
+    _cancelTimers();
+    super.dispose();
+  }
+
+  void _cancelTimers() {
+    for (final timer in _timers) {
+      timer.cancel();
+    }
+    _timers.clear();
+  }
+
+  void _update() {
+    final next = widget.controller.state;
+    setState(() {
+      if (identical(next, _shown)) return;
+      final match = _tray.update(_shown, next);
+      _shown = next;
+      if (match.isEmpty) return;
+      _after(GameBoard.flyTime, () => widget.onMatchLanded?.call());
+      _after(GameBoard.clearTime, () => setState(() => _tray.remove(match)));
+    });
+  }
+
+  void _after(Duration delay, VoidCallback action) {
+    late final Timer timer;
+    timer = Timer(delay, () {
+      _timers.remove(timer);
+      action();
+    });
+    _timers.add(timer);
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final layout = _Layout(
+        constraints.biggest,
+        widget.controller.tiles,
+        hasHold: _shown.hold.isNotEmpty,
+      );
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fromRect(rect: layout.trayBox, child: const _TrayBox()),
+          ..._tiles(context, layout),
+        ],
+      );
+    },
+  );
+
+  List<Widget> _tiles(BuildContext context, _Layout layout) {
+    final l10n = AppLocalizations.of(context);
+    final glowing = widget.controller.glowingTileIds;
+    // Lower layers first, so that higher tiles are drawn over them.
+    final board = [..._shown.board]
+      ..sort((a, b) {
+        final byLayer = a.layer.compareTo(b.layer);
+        if (byLayer != 0) return byLayer;
+        final byRow = a.y.compareTo(b.y);
+        return byRow != 0 ? byRow : a.x.compareTo(b.x);
+      });
+
+    Widget place(
+      Tile tile,
+      Rect rect, {
+      bool open = false,
+      bool covered = false,
+      bool clearing = false,
+      bool inTray = false,
+    }) => AnimatedPositioned.fromRect(
+      key: ValueKey('tile-${tile.id}'),
+      rect: rect,
+      duration: GameBoard.flyTime,
+      curve: Curves.easeOutCubic,
+      // A tile on its way to the tray must not catch taps for those below it.
+      child: IgnorePointer(
+        ignoring: inTray,
+        child: Semantics(
+          button: open,
+          enabled: open,
+          label: covered
+              ? l10n.coveredTile(tile.motif.title(l10n))
+              : tile.motif.title(l10n),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: open ? () => widget.onPick(tile.id) : null,
+            child: _Vanish(
+              active: clearing,
+              child: TileView(
+                motif: tile.motif,
+                covered: covered,
+                glowing: open && glowing.contains(tile.id),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final playing = _shown.status == GameStatus.playing;
+    return [
+      for (final tile in board)
+        if (_shown.isOpen(tile) case final open)
+          place(
+            tile,
+            layout.onBoard(tile),
+            open: open && playing,
+            covered: !open,
+          ),
+      for (final (i, tile) in _shown.hold.indexed)
+        place(tile, layout.inHold(i, _shown.hold.length), open: playing),
+      for (final (i, entry) in _tray.entries.indexed)
+        place(
+          entry.tile,
+          layout.inTray(i),
+          clearing: entry.clearing,
+          inTray: true,
+        ),
+    ];
+  }
+}
+
+/// Where everything goes in the space there is.
+class _Layout {
+  _Layout(Size size, List<Tile> tiles, {required bool hasHold}) {
+    const slots = GameState.trayCapacity;
+    final trayWidth = min(size.width - 2 * _margin, 440.0);
+    _slotWidth = (trayWidth - 2 * _trayPadding - (slots - 1) * _gap) / slots;
+    final slotHeight = _slotWidth * TileView.aspect;
+    trayBox = Rect.fromLTWH(
+      (size.width - trayWidth) / 2,
+      size.height - slotHeight - 2 * _trayPadding,
+      trayWidth,
+      slotHeight + 2 * _trayPadding,
+    );
+    _holdTop = trayBox.top - slotHeight - _gap * 2;
+    _center = size.width / 2;
+
+    final boardBottom = (hasHold ? _holdTop : trayBox.top) - _margin;
+    final left = tiles.map((t) => t.x).reduce(min);
+    final right = tiles.map((t) => t.x).reduce(max) + Tile.size;
+    final top = tiles.map((t) => t.y).reduce(min);
+    final bottom = tiles.map((t) => t.y).reduce(max) + Tile.size;
+    final layers = tiles.map((t) => t.layer).reduce(max);
+    final columns = (right - left) / Tile.size;
+    final rows = (bottom - top) / Tile.size;
+    _tileWidth = [
+      _maxTileWidth,
+      (size.width - 2 * _margin) / columns,
+      (boardBottom - _margin) / (rows * TileView.aspect + layers * _lift),
+    ].reduce(min);
+
+    final height = _tileWidth * rows * TileView.aspect;
+    _origin = Offset(
+      (size.width - _tileWidth * columns) / 2 - left * _tileWidth / Tile.size,
+      (boardBottom + _margin - height + layers * _lift * _tileWidth) / 2 -
+          top * _tileWidth * TileView.aspect / Tile.size,
+    );
+  }
+
+  static const _margin = 10.0;
+  static const _trayPadding = 7.0;
+  static const _gap = 4.0;
+  static const _maxTileWidth = 64.0;
+
+  /// How much higher each layer is drawn, so that piles look like piles.
+  static const _lift = 0.05;
+
+  late final Rect trayBox;
+  late final double _slotWidth;
+  late final double _holdTop;
+  late final double _center;
+  late final double _tileWidth;
+  late final Offset _origin;
+
+  Rect onBoard(Tile tile) => Rect.fromLTWH(
+    _origin.dx + tile.x * _tileWidth / Tile.size,
+    _origin.dy +
+        tile.y * _tileWidth * TileView.aspect / Tile.size -
+        tile.layer * _lift * _tileWidth,
+    _tileWidth,
+    _tileWidth * TileView.aspect,
+  );
+
+  Rect inTray(int index) => Rect.fromLTWH(
+    trayBox.left +
+        _trayPadding +
+        // Fast taps can show more tiles than there are places for a moment.
+        min(index, GameState.trayCapacity - 1) * (_slotWidth + _gap),
+    trayBox.top + _trayPadding,
+    _slotWidth,
+    _slotWidth * TileView.aspect,
+  );
+
+  Rect inHold(int index, int count) => Rect.fromLTWH(
+    _center + (index - count / 2) * (_slotWidth + _gap) + _gap / 2,
+    _holdTop,
+    _slotWidth,
+    _slotWidth * TileView.aspect,
+  );
+}
+
+class _TrayBox extends StatelessWidget {
+  const _TrayBox();
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.tray,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(_Layout._trayPadding),
+      child: Row(
+        spacing: _Layout._gap,
+        children: [
+          for (var i = 0; i < GameState.trayCapacity; i++)
+            Expanded(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.traySlot,
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: const SizedBox.expand(),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Lets a matched tile land, then swells and shrinks it away.
+class _Vanish extends StatelessWidget {
+  const _Vanish({required this.active, required this.child});
+
+  final bool active;
+  final Widget child;
+
+  static final _scale = TweenSequence([
+    TweenSequenceItem(tween: ConstantTween(1.0), weight: 55),
+    TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.14), weight: 15),
+    TweenSequenceItem(tween: Tween(begin: 1.14, end: 0.0), weight: 30),
+  ]);
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder(
+    tween: Tween(begin: 0.0, end: active ? 1.0 : 0.0),
+    duration: active ? GameBoard.clearTime : Duration.zero,
+    child: child,
+    builder: (context, value, child) =>
+        Transform.scale(scale: _scale.transform(value), child: child),
+  );
+}

@@ -8,7 +8,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
 
 ## Durum
-1. aşama onaylandı. 2. aşama yazıldı, Sude'nin onayını bekliyor. Sıradaki: 3. aşama.
+1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. iPhone'da henüz derlenip denenmedi. Sude'nin yapacakları: `store/yayin-listesi.md`.
 
 ## Değişmez kurallar
 - Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
@@ -77,11 +77,13 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - **Oyun kuralları:** `lib/game/`, ekrandan bağımsız saf Dart, testleri `test/game/`. `game_state.dart` hamleler, `shuffle.dart` karıştırma, `solver.dart` çözücü ve ipucu, `seeded_random.dart` sabit sayı üreteci (dizisi değişirse yayındaki bölümler değişir).
 - **Bölüm üretici:** `lib/game/` içinde. `level_spec.dart` zorluk ve motif açılışı, `board_layout.dart` 14 tahta şekli (en fazla 7×8 taş), `motif_dealer.dart` motif dağıtımı, `level_generator.dart` bölüm ve günlük bulmaca, `level_pack.dart` dosya okuma. Taşlar kimlik sırasıyla (0, 1, 2…) alınınca bölüm kazanılır.
 - **İlk 100 bölüm:** `assets/levels/levels.json`. Üretici bilerek değişirse `dart run tool/generate_levels.dart` ile yenile. Yayından sonra üretici değişmez, yoksa oyuncuların bölümleri değişir.
-- **Ekranlar:** Görünüm, animasyon, ses, iki dil.
-- **Reklam katmanı:** Reklamı hazırlar, 3 dakika ve ilk 5 bölüm kurallarını uygular.
-- **Kayıt:** Bölüm, ayarlar, yarım kalan oyun.
+- **Ekranlar:** `lib/screens/`, parçaları `lib/widgets/`. `game_board.dart` tahta, bekleme alanı ve çubuğu tek yığında çizer, taşlar bu yüzden kayarak gider. Metinler `lib/l10n/*.arb`, değişince `flutter gen-l10n`.
+- **Oyun yönetimi ve kayıt:** `lib/app/`. `game_controller.dart` her hamlede kaydeder, `progress.dart` bölüm ve günlük seri, `services.dart` ekranların ortak servisleri.
+- **Reklam katmanı:** `lib/services/`. `ad_policy.dart` 3 dakika ve ilk 5 bölüm kuralı, `google_ads.dart` izinler ve reklamlar (test kimlikleri burada).
+- **Ses, titreşim, hatırlatma, ölçüm:** `lib/services/`. Sesleri `dart run tool/generate_sounds.dart` üretir, dış kayıt yok.
+- **Ekran resimleri:** `flutter test tool/store_screenshots.dart` simülatörsüz çizer. iOS Simulator açma, bilgisayarı yoruyor.
 
-Ölçüm: bölüm başlama, kazanma, kaybetme, reklam izleme. Kişiyi tanımlayan veri toplanmaz. Aptabase yalnızca öneri, eklemeden önce sor.
+Ölçüm: bölüm başlama, kazanma, kaybetme, reklam izleme. Kişiyi tanımlayan veri toplanmaz. Aptabase yalnızca öneri, eklemeden önce sor. Şimdilik `LocalAnalytics` hiçbir yere veri göndermez.
 
 ## Aşamalar
 | # | Aşama | Bitti sayılması için |
@@ -95,11 +97,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 | 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
 
 ## Açık sorular (sırası gelince Sude'ye sor)
-- **3. aşama:** 71-100. bölümler oyuncuya fazla zor mu? Basit bir deneme botu 1-5'i %99, 6-30'u %64, 31-70'i %13, 71-100'ü %3 kazandı. Telefonda oynayınca karar verilecek.
-- **5. aşama:** Çözücü adım sınırına takılırsa `unknown` döner. Ölçümde hiç olmadı (en kötü 6 ms), olursa ipucu ne yapacak?
-- **3. aşama:** Logo ve motiflerin SVG/PNG dosyaları nerede? 26.12.2026'da Downloads, Desktop ve Documents'ta bulunamadı.
-- **3. aşama:** Belgedeki "Bölüm 12" çiziminde kuş (55'te açılır) ve hayat ağacı (40'ta açılır) var. Çizim yalnızca örnek mi, açılış tablosu mu geçerli?
-- **5. aşama:** Günlük bulmaca kazanılınca geçiş reklamı çıkar mı?
+- 71-100. bölümler oyuncuya fazla zor mu? Basit bir deneme botu 1-5'i %99, 6-30'u %64, 31-70'i %13, 71-100'ü %3 kazandı. Telefonda oynayınca karar verilecek.
 - **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
 
 ## Son kararlar
@@ -110,3 +108,12 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 26.12.2026: Depo herkese açık kalıyor, CLAUDE.md de içinde. Her push'tan önce yine sorulur.
 - 26.12.2026: Günlük bulmaca hep 6-30. bölümler zorluğunda (3 katman, 36-54 taş). 16 motifin hepsi çıkabilir, koleksiyon kartları yalnızca bölümlerle açılır.
 - 26.12.2026: 100. bölümden sonra zorluk dalgalı: her 10 bölümde 60 taştan 120'ye tırmanır, sonra yeniden başlar.
+
+Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
+- Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.
+- Bölüm 12 çizimi örnek sayıldı, motifler açılış tablosuna göre çıkar.
+- Günlük bulmacadan sonra geçiş reklamı yok. Seri, bulmaca bitirilince artar. Biten bulmaca aynı gün yeniden oynanmaz.
+- 1. bölümde reklam düğmeleri yok. Reklam ve takip izni 2. bölümde sorulur. İlk 6 motifin kartı 1. bölüm kazanılınca çıkar.
+- Çözücü sonuç veremezse ipucu, çözüm yokmuş gibi davranır ve reklam açmaz.
+- Hatırlatma saat 19.00'da. Uygulama açılmazsa 7 gün sonra susar.
+- Telefonun sessiz anahtarı oyunu da susturur, oyuncunun kendi müziği kesilmez.

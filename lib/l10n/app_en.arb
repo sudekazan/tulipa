@@ -1,0 +1,142 @@
+{
+  "@@locale": "en",
+  "appTitle": "Tulipa",
+  "play": "Play",
+  "level": "Level {number}",
+  "@level": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyPuzzle": "Daily puzzle",
+  "dailyReady": "Today’s puzzle is ready",
+  "dailyDone": "Done. A new one comes tomorrow",
+  "dailyStreak": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
+  "@dailyStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collection": "Collection",
+  "collectionProgress": "{count} of {total} motifs",
+  "@collectionProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedMotif": "Opens at level {number}",
+  "@lockedMotif": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "settings": "Settings",
+  "music": "Music",
+  "sound": "Sound effects",
+  "vibration": "Vibration",
+  "reminder": "Daily reminder",
+  "reminderInfo": "At most one a day, at 19:00",
+  "reminderBlocked": "Notifications are off for Tulipa. You can turn them on in your phone’s settings.",
+  "reminderTitle": "Your daily puzzle is waiting",
+  "reminderBody": "A calm break with a few tiles?",
+  "reminderChannel": "Daily reminder",
+  "language": "Language",
+  "languageSystem": "Same as phone",
+  "privacyPolicy": "Privacy policy",
+  "adChoices": "Ad consent",
+  "adChoicesNotNeeded": "There is no ad consent to change in your region.",
+  "undo": "Undo",
+  "undosLeft": "{count} left",
+  "@undosLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hint": "Hint",
+  "shuffle": "Shuffle",
+  "watchAd": "watch an ad",
+  "needsInternet": "needs internet",
+  "noAdNow": "No ad right now",
+  "adLoading": "getting ready",
+  "hintShuffleInstead": "There is no way to win from here. Try a shuffle.",
+  "hintStuck": "There is no way to win from here. Undo or start over.",
+  "shuffleUseless": "A shuffle cannot help here.",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Keep playing",
+  "restart": "Start over",
+  "home": "Home",
+  "back": "Back",
+  "won": "Well done!",
+  "levelDone": "Level {number} complete",
+  "@levelDone": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyWon": "You solved today’s puzzle",
+  "nextLevel": "Next level",
+  "lost": "The tray is full",
+  "lostInfo": "Set 3 tiles aside and go on, or start over.",
+  "lostNoContinue": "Try again, there is always a way to win.",
+  "continueGame": "Continue",
+  "continueReward": "watch an ad, 3 tiles go aside",
+  "newMotif": "New motif",
+  "firstMotifs": "Your first motifs",
+  "addedToCollection": "Added to your collection",
+  "coveredTile": "{motif}, covered",
+  "@coveredTile": {
+    "placeholders": {
+      "motif": {
+        "type": "String"
+      }
+    }
+  },
+  "motifTulip": "Tulip",
+  "meaningTulip": "Oneness of God in Sufism",
+  "motifCarnation": "Carnation",
+  "meaningCarnation": "Life and renewal",
+  "motifPomegranate": "Pomegranate",
+  "meaningPomegranate": "Plenty, abundance, fertility",
+  "motifCypress": "Cypress",
+  "meaningCypress": "Immortality, patience",
+  "motifCintamani": "Çintemani",
+  "meaningCintamani": "Power, strength, sovereignty",
+  "motifRosette": "Penç",
+  "meaningRosette": "A flower seen from above",
+  "motifSazLeaf": "Saz leaf",
+  "meaningSazLeaf": "Ornamental leaf",
+  "motifSeljukStar": "Seljuk star",
+  "meaningSeljukStar": "Geometric ornament",
+  "motifHandsOnHips": "Elibelinde (hands on hips)",
+  "meaningHandsOnHips": "Motherhood, abundance",
+  "motifRamsHorn": "Ram’s horn",
+  "meaningRamsHorn": "Power, manhood, abundance",
+  "motifEye": "Eye",
+  "meaningEye": "Protection from the evil eye",
+  "motifBurr": "Burdock",
+  "meaningBurr": "Protection and plenty",
+  "motifAmulet": "Amulet",
+  "meaningAmulet": "Protection, luck",
+  "motifRunningWater": "Running water",
+  "meaningRunningWater": "Water and life",
+  "motifTreeOfLife": "Tree of life",
+  "meaningTreeOfLife": "Immortality",
+  "motifBird": "Bird",
+  "meaningBird": "Luck, happiness, power"
+}
