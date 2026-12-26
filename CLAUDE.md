@@ -8,7 +8,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
 
 ## Durum
-1. aşama yazıldı, Sude'nin onayını bekliyor. Sıradaki: 2. aşama.
+1. aşama onaylandı. 2. aşama yazıldı, Sude'nin onayını bekliyor. Sıradaki: 3. aşama.
 
 ## Değişmez kurallar
 - Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
@@ -75,7 +75,8 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 ## Teknik yapı
 Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçalar:
 - **Oyun kuralları:** `lib/game/`, ekrandan bağımsız saf Dart, testleri `test/game/`. `game_state.dart` hamleler, `shuffle.dart` karıştırma, `solver.dart` çözücü ve ipucu, `seeded_random.dart` sabit sayı üreteci (dizisi değişirse yayındaki bölümler değişir).
-- **Bölüm üretici:** Bölümler, günlük bulmaca, çözücü.
+- **Bölüm üretici:** `lib/game/` içinde. `level_spec.dart` zorluk ve motif açılışı, `board_layout.dart` 14 tahta şekli (en fazla 7×8 taş), `motif_dealer.dart` motif dağıtımı, `level_generator.dart` bölüm ve günlük bulmaca, `level_pack.dart` dosya okuma. Taşlar kimlik sırasıyla (0, 1, 2…) alınınca bölüm kazanılır.
+- **İlk 100 bölüm:** `assets/levels/levels.json`. Üretici bilerek değişirse `dart run tool/generate_levels.dart` ile yenile. Yayından sonra üretici değişmez, yoksa oyuncuların bölümleri değişir.
 - **Ekranlar:** Görünüm, animasyon, ses, iki dil.
 - **Reklam katmanı:** Reklamı hazırlar, 3 dakika ve ilk 5 bölüm kurallarını uygular.
 - **Kayıt:** Bölüm, ayarlar, yarım kalan oyun.
@@ -94,8 +95,8 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 | 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
 
 ## Açık sorular (sırası gelince Sude'ye sor)
-- **2. aşama:** Çözücü adım sınırına takılırsa `unknown` döner. 120 taşlı bölümlerde hızı ölçülmedi, ipucunun o durumda ne yapacağı belli değil.
-- **2. aşama:** Günlük bulmacanın zorluğu ne? Oyuncunun henüz açmadığı motifler çıkabilir mi? 100. bölümden sonraki zorluk ne?
+- **3. aşama:** 71-100. bölümler oyuncuya fazla zor mu? Basit bir deneme botu 1-5'i %99, 6-30'u %64, 31-70'i %13, 71-100'ü %3 kazandı. Telefonda oynayınca karar verilecek.
+- **5. aşama:** Çözücü adım sınırına takılırsa `unknown` döner. Ölçümde hiç olmadı (en kötü 6 ms), olursa ipucu ne yapacak?
 - **3. aşama:** Logo ve motiflerin SVG/PNG dosyaları nerede? 26.12.2026'da Downloads, Desktop ve Documents'ta bulunamadı.
 - **3. aşama:** Belgedeki "Bölüm 12" çiziminde kuş (55'te açılır) ve hayat ağacı (40'ta açılır) var. Çizim yalnızca örnek mi, açılış tablosu mu geçerli?
 - **5. aşama:** Günlük bulmaca kazanılınca geçiş reklamı çıkar mı?
@@ -106,3 +107,6 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 26.12.2026: Üçlü silinince geri al geçmişi sıfırlanır, düğme yeni taş alınana kadar pasif kalır, hak harcanmaz.
 - 26.12.2026: "Devam et"ten sonra da geri al geçmişi sıfırlanır, düğme yeni taş alınana kadar pasif kalır.
 - 26.12.2026: Git deposu `https://github.com/sudekazan/tulipa.git`.
+- 26.12.2026: Depo herkese açık kalıyor, CLAUDE.md de içinde. Her push'tan önce yine sorulur.
+- 26.12.2026: Günlük bulmaca hep 6-30. bölümler zorluğunda (3 katman, 36-54 taş). 16 motifin hepsi çıkabilir, koleksiyon kartları yalnızca bölümlerle açılır.
+- 26.12.2026: 100. bölümden sonra zorluk dalgalı: her 10 bölümde 60 taştan 120'ye tırmanır, sonra yeniden başlar.
