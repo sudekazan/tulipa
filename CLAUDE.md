@@ -1,0 +1,108 @@
+# Tulipa
+
+Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyunu. Ücretsiz, tek geliri reklam. Hedef kitle yetişkinler. Önce iPhone, sonra Android. Diller: İngilizce ve Türkçe.
+
+- Onaylı tasarım: `~/Downloads/tulipa-tasarim.pdf` (13 sayfa, 25.12.2026). Bu dosya onun özetidir. Yalnızca gereken sayfayı oku: motif anlamları ve çizimleri 5-8, ekran çizimi 10.
+- Belgede yazmayan ya da çelişen bir şeyi tahmin etme, Sude'ye sor.
+- Bundle ID: `com.sudekazan.tulipa`
+- Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
+
+## Durum
+1. aşama yazıldı, Sude'nin onayını bekliyor. Sıradaki: 2. aşama.
+
+## Değişmez kurallar
+- Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
+- Satın alma, abonelik, jeton, banner, hesap, çevrimiçi sıralama, turnuva ve iPad sürümü yok.
+- Her bölüm reklam izlemeden ve yardımcı kullanmadan bitirilebilir olmalı.
+- Geliştirmede yalnızca Google'ın test reklam kimlikleri. Gerçek kimlikleri 7. aşamada Sude verir.
+- Kod ve değişken adları İngilizce. Oyuncunun gördüğü her metin çeviri dosyalarında, İngilizce ve Türkçe.
+- Her aşamada önce test, sonra kod.
+- Aşama bitince ne yapıldığını ve nasıl deneneceğini kısaca Türkçe anlat, dur. Sude onaylamadan sıradaki aşamaya geçme.
+
+## Oyun kuralları
+- **Tahta:** Her taşın katmanı ve konumu var. Konum yarım taş adımlarıyla tutulur, bir taş 2×2 birim kaplar.
+- **Kapalı taş:** Üst katmanlardan herhangi birinde, hem yatayda hem dikeyde 2 birimden yakın bir taş varsa kapalıdır. Koyu görünür, seçilemez.
+- **Çubuk:** 7 yuva. Yeni taş, aynı motif varsa onun yanına, yoksa sona girer. Üçüncü aynı taş gelince üçü hemen silinir.
+- **Kazanma:** Tahtadaki ve çubuktaki bütün taşlar silinir.
+- **Kaybetme:** Üçlü silme yapıldıktan sonra çubukta hâlâ 7 taş varsa. Yeniden başlamak için bekleme yok.
+- **Geri al:** Ücretsiz, bölüm başına 3 kez. Son taşı eski yerine döndürür. Üçlü silinince geçmiş sıfırlanır, düğme yeni taş alınana kadar pasif kalır, hak harcanmaz. Kaybedince çalışmaz.
+- **İpucu (ödüllü reklam):** O anki durumu çözen sıradaki taşı parlatır. Durum çözülemiyorsa reklam açmadan karıştırma önerir.
+- **Karıştır (ödüllü reklam):** Yalnızca tahtadaki motifler değişir, çubuk ve bekleme alanı aynı kalır. Sonuç çözülebilir olmalı. Çubukta 6 farklı motif varsa karıştırmak kurtaramaz, `canShuffle` bunu reklamdan önce bildirir.
+- **Devam et (ödüllü reklam, bölüm başına 1 kez):** Çubuk dolunca son 3 taş bekleme alanına geçer, oyuncu oradan yine çubuğa alabilir. Geri al geçmişi sıfırlanır.
+
+## Bölümler
+| Bölüm | Farklı motif | Katman | Taş |
+|---|---|---|---|
+| 1-5 | 6 | 2 | 18-27 |
+| 6-30 | 8-10 | 3 | 36-54 |
+| 31-70 | 10-13 | 4 | 60-84 |
+| 71-100 | 13-16 | 5 | 90-120 |
+
+- **Üretici:** Dolu tahtayı açık taşları tek tek kaldırarak boşaltır, motifleri bu sıraya göre üçer dağıtır. Bu sırada çubuk hiç dolmaz: kolay bölümlerde en fazla 4, zorlarda en fazla 6 taş birikir.
+- Aynı bölüm numarası her telefonda aynı bölümü verir. Rastgelelik için uygulama içinde yazılmış sabit sayı üreteci kullan, `dart:math` `Random` kullanma.
+- En az 12 tahta şablonu. İlk 100 bölüm önceden üretilip dosya olarak konur, sonrasını aynı üretici sürdürür.
+- Günlük bulmaca tarihten üretilir, herkese aynıdır, sunucu yoktur. Üst üste gün sayısı görünür, gün kaçınca sıfırlanır.
+
+**Motiflerin açıldığı bölümler:** 1: lale, Selçuklu yıldızı, nar, koçboynuzu, göz, su yolu · 6: karanfil, çintemani · 16: elibelinde · 24: servi · 31: penç · 40: hayat ağacı · 55: kuş · 71: muska · 80: hançer yaprağı · 90: pıtrak. Yeni motif açılınca adını ve anlamını gösteren kart çıkar, koleksiyona eklenir.
+
+## Reklamlar
+- **Geçiş reklamı:** Yalnızca bölüm kazanılınca, kısa kutlamadan sonra ve "Sonraki bölüm" düğmesi görünmeden önce. İlk 5 bölümde yok, iki reklam arası en az 3 dakika. Yüklenmediyse sessizce atlanır.
+- **Ödüllü reklam:** Yalnızca oyuncu düğmeye basınca. Ödül düğmede yazar, 3 dakikalık süreyi yeniden başlatır. Ödül yalnızca sağlayıcı ödül olayını bildirince verilir. İpucu ve karıştırmanın yapılabilir olduğu reklamdan önce kontrol edilir.
+- Uygulama açılışında, bölüm ortasında ve kaybetme sonrasında kendiliğinden reklam çıkmaz.
+- İnternet yoksa oyun çalışır, ödüllü düğme "internet gerekli" yazar. Reklam yüklenmediyse "Şu an reklam yok" yazar.
+- Paket `google_mobile_ads` 9.x. Avrupa için reklam onayı, iPhone için takip izni ekranı gerekir.
+
+## Ekranlar ve görünüm
+- **Ana ekran:** Büyük "Oyna", bölüm numarası, günlük bulmaca, koleksiyon, ayarlar. Harita yok.
+- **Oyun:** Tahta, çubuk, bekleme alanı, geri al, ipucu, karıştır, duraklat.
+- **Sonuç:** Kazanınca kutlama ve "Sonraki bölüm", kaybedince "Devam et" ve "Baştan başla".
+- **Koleksiyon:** 16 kart, açılmamışlar gölge.
+- **Ayarlar:** Müzik, ses, titreşim, bildirim, dil, gizlilik ve reklam izni.
+- **İlk açılış:** 1. bölümün içinde, yazısız, parlayan 3 taşla alıştırma.
+- **His:** Taş çubuğa kayarak iner, üçlü silinirken kısa ses ve titreşim gelir.
+- **Bildirim:** Kapalı başlar, açılırsa günde en fazla bir hatırlatma.
+- **Ses:** Sakin ney veya kanun müziği. Yalnızca ticari kullanıma uygun lisanslı sesler.
+
+| Kullanım | Değer |
+|---|---|
+| Oyun zemini | `#12506A` |
+| Çubuk zemini | `#0B3A4E` |
+| Taş yüzü / kenarı | `#FFFAEE` / `#D3C3A4` |
+| Ödüllü reklam düğmesi | `#DB9A2A` |
+| Logo ve başlık kırmızısı | `#A62B22` |
+| Başlık yazısı / diğer yazılar | Lora Bold / Poppins |
+
+## Teknik yapı
+Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçalar:
+- **Oyun kuralları:** `lib/game/`, ekrandan bağımsız saf Dart, testleri `test/game/`. `game_state.dart` hamleler, `shuffle.dart` karıştırma, `solver.dart` çözücü ve ipucu, `seeded_random.dart` sabit sayı üreteci (dizisi değişirse yayındaki bölümler değişir).
+- **Bölüm üretici:** Bölümler, günlük bulmaca, çözücü.
+- **Ekranlar:** Görünüm, animasyon, ses, iki dil.
+- **Reklam katmanı:** Reklamı hazırlar, 3 dakika ve ilk 5 bölüm kurallarını uygular.
+- **Kayıt:** Bölüm, ayarlar, yarım kalan oyun.
+
+Ölçüm: bölüm başlama, kazanma, kaybetme, reklam izleme. Kişiyi tanımlayan veri toplanmaz. Aptabase yalnızca öneri, eklemeden önce sor.
+
+## Aşamalar
+| # | Aşama | Bitti sayılması için |
+|---|---|---|
+| 1 | Oyun kuralları, ekransız | Her oyun kuralı bir testle doğrulanır |
+| 2 | Bölüm üretici ve çözücü | 100 bölümün tamamı testte yardımsız çözülür |
+| 3 | Oyun ekranı | 1-10. bölümler iPhone'da baştan sona oynanır |
+| 4 | Diğer ekranlar, iki dil, kayıt | Kapatıp açınca oyun kaldığı yerden sürer |
+| 5 | Reklamlar (test kimlikleriyle) | Bütün reklam kuralları, internetsiz durum dahil denenir |
+| 6 | Müzik, ses, titreşim, bildirim, ölçüm | Eski ve küçük ekranlı iPhone'da da akıcı çalışır |
+| 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
+
+## Açık sorular (sırası gelince Sude'ye sor)
+- **2. aşama:** Çözücü adım sınırına takılırsa `unknown` döner. 120 taşlı bölümlerde hızı ölçülmedi, ipucunun o durumda ne yapacağı belli değil.
+- **2. aşama:** Günlük bulmacanın zorluğu ne? Oyuncunun henüz açmadığı motifler çıkabilir mi? 100. bölümden sonraki zorluk ne?
+- **3. aşama:** Logo ve motiflerin SVG/PNG dosyaları nerede? 26.12.2026'da Downloads, Desktop ve Documents'ta bulunamadı.
+- **3. aşama:** Belgedeki "Bölüm 12" çiziminde kuş (55'te açılır) ve hayat ağacı (40'ta açılır) var. Çizim yalnızca örnek mi, açılış tablosu mu geçerli?
+- **5. aşama:** Günlük bulmaca kazanılınca geçiş reklamı çıkar mı?
+- **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
+
+## Son kararlar
+- 26.12.2026: Bundle ID `com.sudekazan.tulipa`.
+- 26.12.2026: Üçlü silinince geri al geçmişi sıfırlanır, düğme yeni taş alınana kadar pasif kalır, hak harcanmaz.
+- 26.12.2026: "Devam et"ten sonra da geri al geçmişi sıfırlanır, düğme yeni taş alınana kadar pasif kalır.
+- 26.12.2026: Git deposu `https://github.com/sudekazan/tulipa.git`.
