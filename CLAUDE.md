@@ -8,7 +8,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
 
 ## Durum
-1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. `PLAN.md`'nin 1-3. aşamaları yapıldı. 27.12.2026'da iPhone 11'de zorluk, sesler, karıştırma efekti ve kaldığı yerden devam onaylandı, reklam ve uçak modu denemesi sürüyor. Android'de derlenmedi. Kalan: 8 yeni motifin çizimleri (Sude), gerçek deneme, yayın. Sude'nin yapacakları: `store/yayin-listesi.md`.
+1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. `PLAN.md`'nin 1-3. aşamaları yapıldı. 27.12.2026'da iPhone 11'de zorluk, sesler, karıştırma efekti, kaldığı yerden devam, test reklamları ve uçak modu onaylandı. Android'de derlenmedi. Kalan: 8 yeni motifin çizimleri (Sude), birkaç kişiyle deneme, yayın. Sude'nin yapacakları: `store/yayin-listesi.md`.
 
 ## Değişmez kurallar
 - Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
