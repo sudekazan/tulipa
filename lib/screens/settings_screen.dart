@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/reminding.dart';
 import '../app/services.dart';
 import '../app/theme.dart';
+import '../app/version.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import 'privacy_screen.dart';
@@ -121,6 +122,15 @@ class SettingsScreen extends StatelessWidget {
                           onTap: () => _changeAdConsent(context),
                         ),
                       ]),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.version(appVersion),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                        ),
+                      ),
                       if (_hasLevelPicker) const _LevelPicker(),
                     ],
                   ),

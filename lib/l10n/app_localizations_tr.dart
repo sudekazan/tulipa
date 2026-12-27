@@ -91,6 +91,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get languageSystem => 'Telefonla aynı';
 
   @override
+  String version(String number) {
+    return 'Sürüm $number';
+  }
+
+  @override
+  String get hardLevel => 'Zor bölüm';
+
+  @override
+  String get wonHard => 'Zor bölümü geçtin!';
+
+  @override
   String get privacyPolicy => 'Gizlilik politikası';
 
   @override
@@ -430,8 +441,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Yeni renge $count bölüm kaldı',
-      zero: 'Sonraki bölümde yeni renk',
+      other: 'Renk $count bölüm sonra değişecek',
+      zero: 'Sonraki bölümde renk değişiyor',
     );
     return '$_temp0';
   }

@@ -1,6 +1,6 @@
 Tulipa gizlilik politikası
 
-Son güncelleme: 26 Aralık 2026
+Son güncelleme: 27 Aralık 2026
 
 Kısaca
 Tulipa'da hesap yoktur. Oyun senden ad, e-posta ya da konum istemez. İlerlemen telefonunda kalır. Oyun, reklam gösterdiği için ücretsizdir.
@@ -12,6 +12,11 @@ Reklamlar
 Reklamları Google AdMob gösterir. Google; reklam göstermek, aynı reklamı ne sıklıkla gördüğünü sınırlamak, reklamları ölçmek ve sahteciliği önlemek için cihazının reklam kimliği, IP adresi (yaklaşık konumunu gösterebilir), cihaz türü ve reklamlarla etkileşimin gibi verileri işleyebilir.
 
 Google'ın bu verileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites
+
+Ölçüm
+Hangi bölümlerin zor geldiğini görmek için oyun; bölüm başlama, kazanma, kaybetme ve reklam izleme gibi olayları sayar. Bunlar oyunun ve telefonunun sürümü ve diliyle birlikte Aptabase'e gönderilir. Adın, reklam kimliğin ya da cihazını tanıtan başka bir kimlik gönderilmez. Aptabase, aynı gün içindeki kullanımları ayırt etmek için IP adresinden her gün değişen geçici bir kod üretir.
+
+Aptabase'in gizlilik politikası: https://aptabase.com/legal/privacy
 
 Seçimlerin
 iPhone'da oyun, etkinliğinin uygulamalar arasında izlenmesi için önce senden izin ister. İzin vermezsen yine reklam görürsün, ama sana daha az özel olur. Bu seçimi telefonunun ayarlarından değiştirebilirsin.

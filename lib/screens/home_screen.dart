@@ -84,7 +84,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 44),
                       GameButton.primary(
                         label: l10n.play,
-                        detail: l10n.level(progress.level),
+                        detail: isHardLevel(progress.level)
+                            ? '${l10n.level(progress.level)} · '
+                                  '${l10n.hardLevel}'
+                            : l10n.level(progress.level),
                         fontSize: 26,
                         onPressed: () => _open(const GameScreen()),
                       ),

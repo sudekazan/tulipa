@@ -1,6 +1,6 @@
 Tulipa privacy policy
 
-Last updated: 26 December 2026
+Last updated: 27 December 2026
 
 In short
 Tulipa has no accounts and does not ask for your name, email or location. Your progress stays on your phone. The game is free because it shows ads.
@@ -12,6 +12,11 @@ Ads
 Ads are shown by Google AdMob. To show ads, limit how often you see them, measure them and prevent fraud, Google may process data such as your device's advertising identifier, IP address (which can show your approximate location), device type and how you interact with ads.
 
 How Google uses this data: https://policies.google.com/technologies/partner-sites
+
+Counting
+To see which levels are too hard, the game counts events such as starting, winning and losing a level and watching an ad. They are sent to Aptabase together with the version of the game and of your phone's system, and its language. Your name, your advertising identifier or any other identifier of your device is not sent. To tell uses on the same day apart, Aptabase makes a temporary code from your IP address that changes every day.
+
+Aptabase's privacy policy: https://aptabase.com/legal/privacy
 
 Your choices
 On iPhone, the game asks before your activity may be tracked across apps. If you say no, you still see ads, but they are less personal. You can change this in your phone's settings.

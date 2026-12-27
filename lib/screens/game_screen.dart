@@ -77,6 +77,11 @@ class _GameScreenState extends State<GameScreen> {
     if (_game.level case final level?) 'level': level else 'daily': true,
   };
 
+  bool get _isHard => switch (_game.level) {
+    final level? => isHardLevel(level),
+    null => false,
+  };
+
   void _begin() {
     final isFresh =
         _game.state.board.length == _game.tiles.length &&
@@ -136,11 +141,19 @@ class _GameScreenState extends State<GameScreen> {
     // The short party also keeps fast fingers from tapping into the ad.
     await Future<void>.delayed(Celebration.duration);
     if (!mounted) return;
-    if (_game.level case final level?) {
-      await _services.ads.showInterstitialAfter(level);
+    final level = _game.level;
+    // The question for a rating takes the place of an ad, never follows one.
+    final asksReview = level != null && _services.progress.mayAskReview(level);
+    if (level != null && !asksReview) {
+      final wasShown = await _services.ads.showInterstitialAfter(level);
+      if (wasShown) _services.analytics.log('ad_interstitial', _eventDetails);
       if (!mounted) return;
     }
     setState(() => _phase = _Phase.won);
+    if (asksReview) {
+      _services.progress.markReview();
+      await _services.reviews.ask();
+    }
   }
 
   Future<void> _nextLevel() async {
@@ -322,20 +335,26 @@ class _GameScreenState extends State<GameScreen> {
         children: [
           const SizedBox(width: 56),
           Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                switch (_game.level) {
-                  final level? => l10n.level(level),
-                  null => l10n.dailyPuzzle,
-                },
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.title.copyWith(
-                  fontSize: 23,
-                  color: Colors.white,
-                ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                spacing: 10,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      switch (_game.level) {
+                        final level? => l10n.level(level),
+                        null => l10n.dailyPuzzle,
+                      },
+                      style: AppText.title.copyWith(
+                        fontSize: 23,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  if (_isHard) const _HardLabel(),
+                ],
               ),
             ),
           ),
@@ -435,7 +454,9 @@ class _GameScreenState extends State<GameScreen> {
     child: Stack(
       children: [
         if (_phase != _Phase.lost)
-          const Positioned.fill(child: Celebration(key: ValueKey('party'))),
+          Positioned.fill(
+            child: Celebration(key: const ValueKey('party'), isGrand: _isHard),
+          ),
         SafeArea(
           child: GameCard(
             children: _phase == _Phase.lost ? _lost(context) : _won(context),
@@ -449,7 +470,7 @@ class _GameScreenState extends State<GameScreen> {
     final l10n = AppLocalizations.of(context);
     final level = _game.level;
     return [
-      CardTitle(l10n.won),
+      CardTitle(_isHard ? l10n.wonHard : l10n.won),
       const SizedBox(height: 8),
       CardText(level == null ? l10n.dailyWon : l10n.levelDone(level)),
       if (widget.day case final day?) ...[
@@ -531,6 +552,28 @@ class _GameScreenState extends State<GameScreen> {
       ),
     ];
   }
+}
+
+/// Tells next to the title that this level is harder than the others.
+class _HardLabel extends StatelessWidget {
+  const _HardLabel();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+    decoration: BoxDecoration(
+      color: AppColors.reward,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Text(
+      AppLocalizations.of(context).hardLevel,
+      style: const TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.ink,
+      ),
+    ),
+  );
 }
 
 /// Three short sentences that teach the game while the first level is played.

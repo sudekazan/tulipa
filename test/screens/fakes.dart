@@ -16,6 +16,8 @@ import 'package:tulipa/services/ads.dart';
 import 'package:tulipa/services/analytics.dart';
 import 'package:tulipa/services/feedback.dart';
 import 'package:tulipa/services/reminders.dart';
+import 'package:tulipa/services/reviews.dart';
+import 'package:tulipa/widgets/celebration.dart';
 
 class FakeAds extends Ads {
   RewardedStatus status = RewardedStatus.ready;
@@ -26,6 +28,9 @@ class FakeAds extends Ads {
 
   /// When set, an interstitial stays open until this completes.
   Completer<void>? openInterstitial;
+
+  /// Whether there is an interstitial to show.
+  bool hasInterstitial = true;
 
   @override
   RewardedStatus get rewardedStatus => status;
@@ -45,9 +50,10 @@ class FakeAds extends Ads {
   }
 
   @override
-  Future<void> showInterstitialAfter(int level) async {
+  Future<bool> showInterstitialAfter(int level) async {
     interstitialsAfter.add(level);
     await openInterstitial?.future;
+    return hasInterstitial;
   }
 
   @override
@@ -62,6 +68,21 @@ class FakeFeedback implements GameFeedback {
 
   @override
   void setAdVisible(bool visible) {}
+}
+
+class FakeAnalytics implements Analytics {
+  final events = <String>[];
+
+  @override
+  void log(String event, [Map<String, Object> details = const {}]) =>
+      events.add(event);
+}
+
+class FakeReviews implements Reviews {
+  int asked = 0;
+
+  @override
+  Future<void> ask() async => asked++;
 }
 
 class FakeReminders implements Reminders {
@@ -88,6 +109,8 @@ class TestPhone {
   final ads = FakeAds();
   final feedback = FakeFeedback();
   final reminders = FakeReminders();
+  final analytics = FakeAnalytics();
+  final reviews = FakeReviews();
   late final progress = Progress(store);
   late final settings = Settings(store);
   DateTime now = DateTime(2027, 1, 5, 12);
@@ -123,7 +146,8 @@ class TestPhone {
         ads: phone.ads,
         feedback: phone.feedback,
         reminders: phone.reminders,
-        analytics: const LocalAnalytics(),
+        analytics: phone.analytics,
+        reviews: phone.reviews,
         clock: () => phone.now,
         child: const RepaintBoundary(child: TulipaApp()),
       ),
@@ -155,6 +179,12 @@ class TestPhone {
     for (var id = from; id < to; id++) {
       await tapTile(id);
     }
+  }
+
+  /// Plays all of [level] and waits for the way on.
+  Future<void> winLevel(int level) async {
+    await playTiles(0, generateLevel(level).length);
+    await wait(Celebration.duration.inMilliseconds + 1500);
   }
 }
 

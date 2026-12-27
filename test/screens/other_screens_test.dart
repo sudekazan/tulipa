@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tulipa/game/level_generator.dart';
@@ -69,6 +71,17 @@ void main() {
     await phone.wait();
     await phone.tap('Günlük bulmaca');
     expect(find.text('Oyna'), findsNothing);
+  });
+
+  testWidgets('ayarlarda oyunun sürümü yazar', (tester) async {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final version = RegExp(
+      r'^version: ([\d.]+)',
+      multiLine: true,
+    ).firstMatch(pubspec)![1];
+    final phone = await TestPhone.start(tester);
+    await phone.tap('Ayarlar');
+    expect(find.text('Sürüm $version'), findsOneWidget);
   });
 
   testWidgets('dil ayarı hemen değişir', (tester) async {

@@ -15,6 +15,10 @@ import 'services/analytics.dart';
 import 'services/feedback.dart';
 import 'services/google_ads.dart';
 import 'services/reminders.dart';
+import 'services/reviews.dart';
+
+/// Given to the store build: `--dart-define=APTABASE_KEY=...`
+const _aptabaseKey = String.fromEnvironment('APTABASE_KEY');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +42,8 @@ Future<void> main() async {
       ads: GoogleAds(AdPolicy(store), onAdVisible: feedback.setAdVisible),
       feedback: feedback,
       reminders: DeviceReminders(),
-      analytics: const LocalAnalytics(),
+      analytics: Analytics.forKey(_aptabaseKey),
+      reviews: const StoreReviews(),
       child: const TulipaApp(),
     ),
   );

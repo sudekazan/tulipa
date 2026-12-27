@@ -22,6 +22,9 @@
   "reminderChannel": "Günlük hatırlatma",
   "language": "Dil",
   "languageSystem": "Telefonla aynı",
+  "version": "Sürüm {number}",
+  "hardLevel": "Zor bölüm",
+  "wonHard": "Zor bölümü geçtin!",
   "privacyPolicy": "Gizlilik politikası",
   "adChoices": "Reklam izni",
   "adChoicesNotNeeded": "Bulunduğun bölgede değiştirilecek bir reklam izni yok.",
@@ -122,5 +125,5 @@
   "storyBird": "Güvercin ve bülbül iyi şans, baykuş ve kuzgun uğursuzluk sayılırdı. Kuş, beklenen bir haberi de anlatabilir.",
   "dailyLocked": "{number}. bölümden sonra açılır",
   "goalMotif": "{count, plural, =0{Sonraki bölümde yeni motif} other{Yeni motife {count} bölüm kaldı}}",
-  "goalColor": "{count, plural, =0{Sonraki bölümde yeni renk} other{Yeni renge {count} bölüm kaldı}}"
+  "goalColor": "{count, plural, =0{Sonraki bölümde renk değişiyor} other{Renk {count} bölüm sonra değişecek}}"
 }

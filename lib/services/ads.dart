@@ -15,8 +15,8 @@ abstract class Ads extends ChangeNotifier {
   Future<bool> showRewarded();
 
   /// Shows an interstitial after winning [level] if the rules allow it and one
-  /// is ready. Finishes when the player is back.
-  Future<void> showInterstitialAfter(int level);
+  /// is ready. Finishes when the player is back. True when an ad was shown.
+  Future<bool> showInterstitialAfter(int level);
 
   /// Lets the player change their ad consent. False if there is none to change.
   Future<bool> showPrivacyOptions();

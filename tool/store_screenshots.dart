@@ -149,6 +149,18 @@ void main() {
       await _save(tester, '$language/x-restart');
     });
 
+    _draw('$language: zor bölüm işareti', (tester) async {
+      final phone = await open(tester, 50);
+      phone.progress.markReview();
+      await _save(tester, '$language/x-hard-home');
+      await phone.tap(play);
+      await _save(tester, '$language/x-hard-start');
+      await phone.playTiles(0, generateLevel(50).length);
+      await phone.wait(1100);
+      await _save(tester, '$language/x-hard-won');
+      await phone.wait(Celebration.duration.inMilliseconds);
+    });
+
     _draw('$language: yeni motif', (tester) async {
       final phone = await open(tester, 16);
       await phone.tap(play);

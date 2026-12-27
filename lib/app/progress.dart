@@ -13,7 +13,8 @@ class Progress extends ChangeNotifier {
       _lastDaily = _store.readInt(_lastDailyKey),
       _freeHintUsed = _store.readBool(_freeHintKey) ?? false,
       _coveredTipShown = _store.readBool(_coveredTipKey) ?? false,
-      _reminderOffered = _store.readBool(_reminderOfferKey) ?? false;
+      _reminderOffered = _store.readBool(_reminderOfferKey) ?? false,
+      _reviewAsked = _store.readBool(_reviewKey) ?? false;
 
   static const _levelKey = 'level';
   static const _streakKey = 'dailyStreak';
@@ -21,6 +22,7 @@ class Progress extends ChangeNotifier {
   static const _freeHintKey = 'freeHintUsed';
   static const _coveredTipKey = 'coveredTipShown';
   static const _reminderOfferKey = 'reminderOffered';
+  static const _reviewKey = 'reviewAsked';
   static const _levelGameKey = 'game.level';
   static const _dailyGameKey = 'game.daily';
 
@@ -47,6 +49,14 @@ class Progress extends ChangeNotifier {
   bool get reminderOffered => _reminderOffered;
   void markReminderOffer() =>
       _store.write(_reminderOfferKey, _reminderOffered = true);
+
+  /// The first level after which the player may be asked for a rating.
+  static const reviewLevel = 15;
+
+  /// Whether to ask for a rating after winning [level]. Only once ever.
+  bool _reviewAsked;
+  bool mayAskReview(int level) => level >= reviewLevel && !_reviewAsked;
+  void markReview() => _store.write(_reviewKey, _reviewAsked = true);
 
   /// The level to play next.
   int get level => _level;

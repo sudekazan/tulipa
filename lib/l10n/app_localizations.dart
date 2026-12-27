@@ -227,6 +227,24 @@ abstract class AppLocalizations {
   /// **'Same as phone'**
   String get languageSystem;
 
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {number}'**
+  String version(String number);
+
+  /// No description provided for @hardLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard level'**
+  String get hardLevel;
+
+  /// No description provided for @wonHard.
+  ///
+  /// In en, this message translates to:
+  /// **'You beat a hard level!'**
+  String get wonHard;
+
   /// No description provided for @privacyPolicy.
   ///
   /// In en, this message translates to:
@@ -830,7 +848,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalColor.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{A new color in the next level} =1{1 level to a new color} other{{count} levels to a new color}}'**
+  /// **'{count, plural, =0{The color changes in the next level} =1{1 level until the color changes} other{{count} levels until the color changes}}'**
   String goalColor(int count);
 }
 

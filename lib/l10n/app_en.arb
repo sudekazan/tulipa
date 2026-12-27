@@ -53,6 +53,16 @@
   "reminderChannel": "Daily reminder",
   "language": "Language",
   "languageSystem": "Same as phone",
+  "version": "Version {number}",
+  "@version": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hardLevel": "Hard level",
+  "wonHard": "You beat a hard level!",
   "privacyPolicy": "Privacy policy",
   "adChoices": "Ad consent",
   "adChoicesNotNeeded": "There is no ad consent to change in your region.",
@@ -188,7 +198,7 @@
       }
     }
   },
-  "goalColor": "{count, plural, =0{A new color in the next level} =1{1 level to a new color} other{{count} levels to a new color}}",
+  "goalColor": "{count, plural, =0{The color changes in the next level} =1{1 level until the color changes} other{{count} levels until the color changes}}",
   "@goalColor": {
     "placeholders": {
       "count": {

@@ -91,6 +91,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageSystem => 'Same as phone';
 
   @override
+  String version(String number) {
+    return 'Version $number';
+  }
+
+  @override
+  String get hardLevel => 'Hard level';
+
+  @override
+  String get wonHard => 'You beat a hard level!';
+
+  @override
   String get privacyPolicy => 'Privacy policy';
 
   @override
@@ -431,9 +442,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count levels to a new color',
-      one: '1 level to a new color',
-      zero: 'A new color in the next level',
+      other: '$count levels until the color changes',
+      one: '1 level until the color changes',
+      zero: 'The color changes in the next level',
     );
     return '$_temp0';
   }

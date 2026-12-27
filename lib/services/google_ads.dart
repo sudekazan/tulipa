@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_policy.dart';
+import 'ad_wait.dart';
 import 'ads.dart';
 
 /// Google's public test ads. The real ids come in just before the release.
@@ -166,48 +167,61 @@ class GoogleAds extends Ads {
     _setStatus(RewardedStatus.loading);
 
     var earned = false;
-    final closed = Completer<void>();
-    loaded.ad.fullScreenContentCallback = _callbacks(closed);
-    await loaded.ad.show(onUserEarnedReward: (_, _) => earned = true);
-    await closed.future;
+    final wait = AdWait();
+    loaded.ad.fullScreenContentCallback = _callbacks(wait);
+    await wait.run(
+      () => loaded.ad.show(onUserEarnedReward: (_, _) => earned = true),
+    );
+    _finish(loaded.ad, wait);
     _loadRewarded();
     return earned;
   }
 
   @override
-  Future<void> showInterstitialAfter(int level) async {
-    if (!_policy.mayShowInterstitial(level)) return;
+  Future<bool> showInterstitialAfter(int level) async {
+    if (!_policy.mayShowInterstitial(level)) return false;
     final loaded = _interstitial;
     _interstitial = null;
+    var wasShown = false;
     if (loaded != null && loaded.isFresh) {
-      final closed = Completer<void>();
-      loaded.ad.fullScreenContentCallback = _callbacks(closed);
-      await loaded.ad.show();
-      await closed.future;
+      final wait = AdWait();
+      loaded.ad.fullScreenContentCallback = _callbacks(wait);
+      await wait.run(loaded.ad.show);
+      _finish(loaded.ad, wait);
+      wasShown = wait.wasShown;
     }
     if (_started != null) _loadInterstitial();
+    return wasShown;
   }
 
-  FullScreenContentCallback<T> _callbacks<T extends Ad>(
-    Completer<void> closed,
-  ) => FullScreenContentCallback<T>(
-    onAdShowedFullScreenContent: (_) {
-      _policy.adShown();
-      onAdVisible(true);
-    },
-    onAdDismissedFullScreenContent: (ad) {
-      // The wait counts from the end of the ad.
-      _policy.adShown();
-      ad.dispose();
+  /// Tidies up after an ad, also when its callbacks did not come.
+  void _finish(Ad ad, AdWait wait) {
+    if (wait.wasShown) {
       onAdVisible(false);
-      closed.complete();
-    },
-    onAdFailedToShowFullScreenContent: (ad, error) {
-      debugPrint('Ad did not show: ${error.message}');
+    } else {
+      // It must not pop up later, in the middle of a level.
       ad.dispose();
-      closed.complete();
-    },
-  );
+    }
+  }
+
+  FullScreenContentCallback<T> _callbacks<T extends Ad>(AdWait wait) =>
+      FullScreenContentCallback<T>(
+        onAdShowedFullScreenContent: (_) {
+          wait.shown();
+          _policy.adShown();
+          onAdVisible(true);
+        },
+        onAdDismissedFullScreenContent: (ad) {
+          // The wait counts from the end of the ad.
+          _policy.adShown();
+          ad.dispose();
+          wait.close();
+        },
+        onAdFailedToShowFullScreenContent: (ad, error) {
+          debugPrint('Ad did not show: ${error.message}');
+          wait.close();
+        },
+      );
 
   @override
   Future<bool> showPrivacyOptions() async {
