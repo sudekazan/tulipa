@@ -24,7 +24,9 @@ Kod tarafı test reklamlarıyla hazır. Aşağıdakiler Sude'nin hesaplarını y
 
 ## Deneme
 - [ ] iPhone'da baştan sona oyna, özellikle 71-100. bölümlerin zorluğuna bak.
-- [ ] Müziği ve sesleri dinle.
+- [x] Müziği ve sesleri dinle. (27.12.2026)
+- [x] Kapatıp açınca bölüm kaldığı yerden sürüyor mu bak. (27.12.2026)
+- [ ] İpucu, Karıştır ve Devam et reklamlarını dene: ödül reklam bitince gelmeli.
 - [ ] Uçak modunda dene: oyun açılmalı, ödüllü düğmeler "internet gerekli" yazmalı.
 - [ ] Eski ve küçük ekranlı bir iPhone'da akıcılığa bak.
 - [ ] Sürüm numarasını belirle, arşivle, TestFlight'a yükle.
