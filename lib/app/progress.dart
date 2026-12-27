@@ -10,11 +10,17 @@ class Progress extends ChangeNotifier {
   Progress(this._store)
     : _level = _store.readInt(_levelKey) ?? 1,
       _dailyStreak = _store.readInt(_streakKey) ?? 0,
-      _lastDaily = _store.readInt(_lastDailyKey);
+      _lastDaily = _store.readInt(_lastDailyKey),
+      _freeHintUsed = _store.readBool(_freeHintKey) ?? false,
+      _coveredTipShown = _store.readBool(_coveredTipKey) ?? false,
+      _reminderOffered = _store.readBool(_reminderOfferKey) ?? false;
 
   static const _levelKey = 'level';
   static const _streakKey = 'dailyStreak';
   static const _lastDailyKey = 'lastDaily';
+  static const _freeHintKey = 'freeHintUsed';
+  static const _coveredTipKey = 'coveredTipShown';
+  static const _reminderOfferKey = 'reminderOffered';
   static const _levelGameKey = 'game.level';
   static const _dailyGameKey = 'game.daily';
 
@@ -24,6 +30,23 @@ class Progress extends ChangeNotifier {
 
   /// [dailySeed] of the last daily puzzle that was finished.
   int? _lastDaily;
+
+  /// The first hint of all costs nothing, so the player sees what it does.
+  bool _freeHintUsed;
+  bool get hasFreeHint => !_freeHintUsed;
+  void useFreeHint() => _store.write(_freeHintKey, _freeHintUsed = true);
+
+  /// Whether the player was told why a dark tile cannot be picked.
+  bool _coveredTipShown;
+  bool get coveredTipShown => _coveredTipShown;
+  void markCoveredTip() =>
+      _store.write(_coveredTipKey, _coveredTipShown = true);
+
+  /// Whether the player was asked once if they want a daily reminder.
+  bool _reminderOffered;
+  bool get reminderOffered => _reminderOffered;
+  void markReminderOffer() =>
+      _store.write(_reminderOfferKey, _reminderOffered = true);
 
   /// The level to play next.
   int get level => _level;
@@ -38,6 +61,16 @@ class Progress extends ChangeNotifier {
     _store.write(_levelKey, _level);
     notifyListeners();
   }
+
+  /// Jumps to any level. Only for trying levels out during development.
+  void jumpTo(int level) {
+    _store.write(_levelGameKey, null);
+    _store.write(_levelKey, _level = level);
+    notifyListeners();
+  }
+
+  /// The daily puzzle is too hard for someone's very first game.
+  bool get isDailyOpen => _level >= dailyUnlockLevel;
 
   bool isDailyDone(DateTime today) => _lastDaily == dailySeed(today);
 

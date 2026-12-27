@@ -134,7 +134,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyStreak.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 day in a row} other{{count} days in a row}}'**
+  /// **'{count, plural, =1{Your streak has begun} other{{count} days in a row}}'**
   String dailyStreak(int count);
 
   /// No description provided for @collection.
@@ -374,7 +374,7 @@ abstract class AppLocalizations {
   /// No description provided for @lost.
   ///
   /// In en, this message translates to:
-  /// **'The tray is full'**
+  /// **'All 7 places are full'**
   String get lost;
 
   /// No description provided for @lostInfo.
@@ -506,7 +506,7 @@ abstract class AppLocalizations {
   /// No description provided for @meaningSazLeaf.
   ///
   /// In en, this message translates to:
-  /// **'Ornamental leaf'**
+  /// **'A curved leaf of Ottoman art'**
   String get meaningSazLeaf;
 
   /// No description provided for @motifSeljukStar.
@@ -518,7 +518,7 @@ abstract class AppLocalizations {
   /// No description provided for @meaningSeljukStar.
   ///
   /// In en, this message translates to:
-  /// **'Geometric ornament'**
+  /// **'The star of Seljuk tiles'**
   String get meaningSeljukStar;
 
   /// No description provided for @motifHandsOnHips.
@@ -616,6 +616,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Luck, happiness, power'**
   String get meaningBird;
+
+  /// No description provided for @lessonTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the glowing tiles'**
+  String get lessonTap;
+
+  /// No description provided for @lessonMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Three of the same disappear'**
+  String get lessonMatch;
+
+  /// No description provided for @lessonFull.
+  ///
+  /// In en, this message translates to:
+  /// **'If all 7 places fill up, the level ends'**
+  String get lessonFull;
+
+  /// No description provided for @coveredTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tile on top of it first.'**
+  String get coveredTip;
+
+  /// No description provided for @free.
+  ///
+  /// In en, this message translates to:
+  /// **'free'**
+  String get free;
+
+  /// No description provided for @undoNeedsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'pick a tile first'**
+  String get undoNeedsTile;
+
+  /// No description provided for @noUndosLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'none left'**
+  String get noUndosLeft;
+
+  /// No description provided for @goOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get goOn;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @reminderOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall I remind you tomorrow?'**
+  String get reminderOffer;
+
+  /// No description provided for @reminderYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, remind me'**
+  String get reminderYes;
+
+  /// No description provided for @reminderNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thanks'**
+  String get reminderNo;
+
+  /// No description provided for @reminderTitleEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tiles are waiting'**
+  String get reminderTitleEarly;
+
+  /// No description provided for @storyTulip.
+  ///
+  /// In en, this message translates to:
+  /// **'In Ottoman script, the word for tulip has the same letters as Allah. That made it a holy flower, loved on tiles, mosques and fabrics.'**
+  String get storyTulip;
+
+  /// No description provided for @storyCarnation.
+  ///
+  /// In en, this message translates to:
+  /// **'It blooms for a long time, so it was thought to show the power and renewal of life. İznik potters often drew it with tulips, roses and hyacinths.'**
+  String get storyCarnation;
+
+  /// No description provided for @storyPomegranate.
+  ///
+  /// In en, this message translates to:
+  /// **'One fruit carries many seeds. In weaving it is read as a wish for plenty and for many children.'**
+  String get storyPomegranate;
+
+  /// No description provided for @storyCypress.
+  ///
+  /// In en, this message translates to:
+  /// **'A tree that stays green all year and lives very long. Weavers also draw it as the tree of life.'**
+  String get storyCypress;
+
+  /// No description provided for @storyCintamani.
+  ///
+  /// In en, this message translates to:
+  /// **'Three balls and a pair of wavy lines, seen on carpets and tiles. The name comes from a Sanskrit word for a jewel that grants wishes.'**
+  String get storyCintamani;
+
+  /// No description provided for @storyRosette.
+  ///
+  /// In en, this message translates to:
+  /// **'An open flower, drawn simply and from above. It is common on tiles and in the decoration of old books.'**
+  String get storyRosette;
+
+  /// No description provided for @storySazLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes from the saz style of 16th-century Ottoman art: a long, curved leaf with teeth like a saw.'**
+  String get storySazLeaf;
+
+  /// No description provided for @storySeljukStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Seljuk palaces were covered with star-shaped tiles. At Kubadabad Palace, turquoise crosses fill the space between the stars.'**
+  String get storySeljukStar;
+
+  /// No description provided for @storyHandsOnHips.
+  ///
+  /// In en, this message translates to:
+  /// **'A woman standing with her hands on her hips. On kilims she stands for motherhood and fertility, often together with the ram’s horn.'**
+  String get storyHandsOnHips;
+
+  /// No description provided for @storyRamsHorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from the curled horns of a ram, a sign of power and manhood. Joined with hands on hips, it stands for fertility.'**
+  String get storyRamsHorn;
+
+  /// No description provided for @storyEye.
+  ///
+  /// In en, this message translates to:
+  /// **'People believed that an eye could turn away an evil look. Weavers put it on kilims to keep their family safe.'**
+  String get storyEye;
+
+  /// No description provided for @storyBurr.
+  ///
+  /// In en, this message translates to:
+  /// **'A prickly plant that sticks to everything. It is believed to keep the evil eye away, and with many flowers it stands for plenty.'**
+  String get storyBurr;
+
+  /// No description provided for @storyAmulet.
+  ///
+  /// In en, this message translates to:
+  /// **'A prayer folded into a triangle of cloth. For the weaver this was not a picture but a real amulet that protects.'**
+  String get storyAmulet;
+
+  /// No description provided for @storyRunningWater.
+  ///
+  /// In en, this message translates to:
+  /// **'It shows flowing water. Fresh water was vital for nomad families, so it is found on many kilims.'**
+  String get storyRunningWater;
+
+  /// No description provided for @storyTreeOfLife.
+  ///
+  /// In en, this message translates to:
+  /// **'It carries the wish for immortality. It can be drawn as different plants, such as a cypress, a pomegranate, an oak or a vine.'**
+  String get storyTreeOfLife;
+
+  /// No description provided for @storyBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Doves and nightingales meant good luck, owls and ravens bad luck. A bird can also stand for news that is awaited.'**
+  String get storyBird;
+
+  /// No description provided for @dailyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens after level {number}'**
+  String dailyLocked(int number);
+
+  /// No description provided for @goalMotif.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{A new motif in the next level} =1{1 level to a new motif} other{{count} levels to a new motif}}'**
+  String goalMotif(int count);
+
+  /// No description provided for @goalColor.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{A new color in the next level} =1{1 level to a new color} other{{count} levels to a new color}}'**
+  String goalColor(int count);
 }
 
 class _AppLocalizationsDelegate

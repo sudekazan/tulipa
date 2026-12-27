@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tulipa/app/progress.dart';
 import 'package:tulipa/services/ads.dart';
+import 'package:tulipa/widgets/game_board.dart';
+import 'package:tulipa/widgets/tile_view.dart';
 
 import 'fakes.dart';
 
@@ -65,6 +68,76 @@ void main() {
     });
   });
 
+  testWidgets('ilk ipucu ücretsizdir, internet olmadan da çalışır', (
+    tester,
+  ) async {
+    final phone = await TestPhone.start(tester, level: 12, hasFreeHint: true);
+    phone.ads.status = RewardedStatus.offline;
+    await phone.tap('Oyna');
+    expect(find.text('ücretsiz'), findsOneWidget);
+    await phone.tap('İpucu');
+    expect(phone.ads.rewardedShown, 0);
+    expect(_glowingTiles(tester), 1);
+
+    // Only once, also after the app was closed.
+    expect(find.text('ücretsiz'), findsNothing);
+    expect(Progress(phone.store).hasFreeHint, isFalse);
+  });
+
+  testWidgets('çözümü kalmayan durumda ücretsiz ipucu harcanmaz', (
+    tester,
+  ) async {
+    final phone = await TestPhone.start(
+      tester,
+      level: 12,
+      hasFreeHint: true,
+      saved: {'game.level': saveWithSixMotifs(12)},
+    );
+    await phone.tap('Oyna');
+    await phone.tap('İpucu');
+    expect(find.text('ücretsiz'), findsOneWidget);
+  });
+
+  testWidgets('Geri al neden çalışmadığını yazar', (tester) async {
+    final phone = await TestPhone.start(tester, level: 12);
+    await phone.tap('Oyna');
+    expect(find.text('önce taş al'), findsOneWidget);
+    for (var left = 3; left > 0; left--) {
+      await phone.tapTile(0);
+      expect(find.text('$left hak'), findsOneWidget);
+      await phone.tap('Geri al');
+    }
+    expect(find.text('hak bitti'), findsOneWidget);
+  });
+
+  testWidgets('koyu taş seçilmez, sebebi yalnızca ilk seferinde yazar', (
+    tester,
+  ) async {
+    final phone = await TestPhone.start(tester, level: 12);
+    await phone.tap('Oyna');
+    final dark = tester
+        .widgetList<GestureDetector>(
+          find.descendant(
+            of: find.byType(GameBoard),
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is GestureDetector &&
+                  widget.behavior == HitTestBehavior.opaque,
+            ),
+          ),
+        )
+        .first;
+    dark.onTap!();
+    await phone.wait();
+    expect(find.text('Önce üstündeki taşı kaldır.'), findsOneWidget);
+    expect(phone.progress.savedLevelGame(12), isNull);
+
+    await phone.wait(4200);
+    dark.onTap!();
+    await phone.wait();
+    expect(find.text('Önce üstündeki taşı kaldır.'), findsNothing);
+  });
+
   testWidgets('çubuk dolunca Devam et 3 taşı kenara alır, yalnızca bir kez', (
     tester,
   ) async {
@@ -74,15 +147,15 @@ void main() {
       saved: {'game.level': lostSave(12)},
     );
     await phone.tap('Oyna');
-    expect(find.text('Çubuk doldu'), findsOneWidget);
+    expect(find.text('7 yer de doldu'), findsOneWidget);
 
     phone.ads.earns = false;
     await phone.tap('Devam et');
-    expect(find.text('Çubuk doldu'), findsOneWidget);
+    expect(find.text('7 yer de doldu'), findsOneWidget);
 
     phone.ads.earns = true;
     await phone.tap('Devam et');
-    expect(find.text('Çubuk doldu'), findsNothing);
+    expect(find.text('7 yer de doldu'), findsNothing);
     final state = phone.progress.savedLevelGame(12)!;
     expect(state.hold, hasLength(3));
 
@@ -90,7 +163,7 @@ void main() {
       await phone.tapTile(tile.id);
     }
     await phone.wait(800);
-    expect(find.text('Çubuk doldu'), findsOneWidget);
+    expect(find.text('7 yer de doldu'), findsOneWidget);
     expect(find.text('Devam et'), findsNothing);
     expect(phone.ads.interstitialsAfter, isEmpty);
 
@@ -100,13 +173,6 @@ void main() {
 }
 
 int _glowingTiles(WidgetTester tester) => tester
-    .widgetList<DecoratedBox>(find.byType(DecoratedBox))
-    .where(
-      (box) => switch (box.decoration) {
-        BoxDecoration(:final boxShadow?) => boxShadow.any(
-          (shadow) => shadow.spreadRadius == 4,
-        ),
-        _ => false,
-      },
-    )
+    .widgetList<TileView>(find.byType(TileView))
+    .where((tile) => tile.glowing)
     .length;

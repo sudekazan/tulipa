@@ -8,7 +8,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
 
 ## Durum
-1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. 27.12.2026'da iPhone 11'de derlendi ve açıldı, oynanış, reklam ve ses denemesi sürüyor. Android'de derlenmedi. Sude'nin yapacakları: `store/yayin-listesi.md`.
+1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. 27.12.2026'da iPhone 11'de derlendi ve açıldı, oynanış, reklam ve ses denemesi sürüyor. Android'de derlenmedi. Sonra `PLAN.md`'nin 1-3. aşamaları yapıldı, telefonda henüz denenmedi. Kalan: 8 yeni motifin çizimleri (Sude), gerçek deneme, yayın. Sude'nin yapacakları: `store/yayin-listesi.md`.
 
 ## Değişmez kurallar
 - Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
@@ -21,12 +21,12 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 
 ## Oyun kuralları
 - **Tahta:** Her taşın katmanı ve konumu var. Konum yarım taş adımlarıyla tutulur, bir taş 2×2 birim kaplar.
-- **Kapalı taş:** Üst katmanlardan herhangi birinde, hem yatayda hem dikeyde 2 birimden yakın bir taş varsa kapalıdır. Koyu görünür, seçilemez.
+- **Kapalı taş:** Üst katmanlardan herhangi birinde, hem yatayda hem dikeyde 2 birimden yakın bir taş varsa kapalıdır. Koyu görünür, seçilemez. Dokununca sallanır, ilk seferinde sebebi yazar.
 - **Çubuk:** 7 yuva. Yeni taş, aynı motif varsa onun yanına, yoksa sona girer. Üçüncü aynı taş gelince üçü hemen silinir.
 - **Kazanma:** Tahtadaki ve çubuktaki bütün taşlar silinir.
 - **Kaybetme:** Üçlü silme yapıldıktan sonra çubukta hâlâ 7 taş varsa. Yeniden başlamak için bekleme yok.
-- **Geri al:** Ücretsiz, bölüm başına 3 kez. Son taşı eski yerine döndürür. Üçlü silinince geçmiş sıfırlanır, düğme yeni taş alınana kadar pasif kalır, hak harcanmaz. Kaybedince çalışmaz.
-- **İpucu (ödüllü reklam):** O anki durumu çözen sıradaki taşı parlatır. Durum çözülemiyorsa reklam açmadan karıştırma önerir.
+- **Geri al:** Ücretsiz, bölüm başına 3 kez. Son taşı eski yerine döndürür. Üçlü silinince geçmiş sıfırlanır, düğme yeni taş alınana kadar pasif kalır, hak harcanmaz. Pasifken sebebini yazar. Kaybedince çalışmaz.
+- **İpucu (ödüllü reklam, oyundaki ilk ipucu ücretsiz):** O anki durumu çözen sıradaki taşı parlatır. Durum çözülemiyorsa reklam açmadan karıştırma önerir.
 - **Karıştır (ödüllü reklam):** Yalnızca tahtadaki motifler değişir, çubuk ve bekleme alanı aynı kalır. Sonuç çözülebilir olmalı. Çubukta 6 farklı motif varsa karıştırmak kurtaramaz, `canShuffle` bunu reklamdan önce bildirir.
 - **Devam et (ödüllü reklam, bölüm başına 1 kez):** Çubuk dolunca son 3 taş bekleme alanına geçer, oyuncu oradan yine çubuğa alabilir. Geri al geçmişi sıfırlanır.
 
@@ -34,16 +34,16 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 | Bölüm | Farklı motif | Katman | Taş |
 |---|---|---|---|
 | 1-5 | 6 | 2 | 18-27 |
-| 6-30 | 8-10 | 3 | 36-54 |
-| 31-70 | 10-13 | 4 | 60-84 |
-| 71-100 | 13-16 | 5 | 90-120 |
+| 6-30 | 9-10 | 3 | 36-54 |
+| 31-70 | 9-10 | 4 | 54-72 |
+| 71-100 | 10-11 | 4 | 75-96 |
 
-- **Üretici:** Dolu tahtayı açık taşları tek tek kaldırarak boşaltır, motifleri bu sıraya göre üçer dağıtır. Bu sırada çubuk hiç dolmaz: kolay bölümlerde en fazla 4, zorlarda en fazla 6 taş birikir.
+- **Üretici:** Dolu tahtayı açık taşları tek tek kaldırarak boşaltır, motifleri bu sıraya göre üçer dağıtır. Bu sırada çubuk hiç dolmaz: 1-70'te en fazla 4, 71-100'de en fazla 5 taş birikir.
 - Aynı bölüm numarası her telefonda aynı bölümü verir. Rastgelelik için uygulama içinde yazılmış sabit sayı üreteci kullan, `dart:math` `Random` kullanma.
 - En az 12 tahta şablonu. İlk 100 bölüm önceden üretilip dosya olarak konur, sonrasını aynı üretici sürdürür.
-- Günlük bulmaca tarihten üretilir, herkese aynıdır, sunucu yoktur. Üst üste gün sayısı görünür, gün kaçınca sıfırlanır.
+- Günlük bulmaca tarihten üretilir, herkese aynıdır, sunucu yoktur. Üst üste gün sayısı görünür, gün kaçınca sıfırlanır. 5. bölüm bitince açılır, yalnızca 6. bölüme kadar açılan 10 motifi kullanır.
 
-**Motiflerin açıldığı bölümler:** 1: lale, Selçuklu yıldızı, nar, koçboynuzu, göz, su yolu · 6: karanfil, çintemani · 16: elibelinde · 24: servi · 31: penç · 40: hayat ağacı · 55: kuş · 71: muska · 80: hançer yaprağı · 90: pıtrak. Yeni motif açılınca adını ve anlamını gösteren kart çıkar, koleksiyona eklenir.
+**Motiflerin açıldığı bölümler:** 1: lale, Selçuklu yıldızı, nar, koçboynuzu, göz, su yolu · 6: karanfil, çintemani, elibelinde, servi · 16: penç, hayat ağacı · 24: kuş · 31: muska · 40: hançer yaprağı · 55: pıtrak. Bölümdeki motif sayısı açılan motif sayısından azdır, yeni açılan motif o bölümde mutlaka çıkar. Yeni motif açılınca adını ve anlamını gösteren kart çıkar, koleksiyona eklenir.
 
 ## Reklamlar
 - **Geçiş reklamı:** Yalnızca bölüm kazanılınca, kısa kutlamadan sonra ve "Sonraki bölüm" düğmesi görünmeden önce. İlk 5 bölümde yok, iki reklam arası en az 3 dakika. Yüklenmediyse sessizce atlanır.
@@ -53,19 +53,19 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Paket `google_mobile_ads` 9.x. Avrupa için reklam onayı, iPhone için takip izni ekranı gerekir.
 
 ## Ekranlar ve görünüm
-- **Ana ekran:** Büyük "Oyna", bölüm numarası, günlük bulmaca, koleksiyon, ayarlar. Harita yok.
+- **Ana ekran:** Büyük "Oyna", bölüm numarası, günlük bulmaca, koleksiyon, ayarlar, sıradaki motife kalan bölüm. Harita yok.
 - **Oyun:** Tahta, çubuk, bekleme alanı, geri al, ipucu, karıştır, duraklat.
 - **Sonuç:** Kazanınca kutlama ve "Sonraki bölüm", kaybedince "Devam et" ve "Baştan başla".
-- **Koleksiyon:** 16 kart, açılmamışlar gölge.
+- **Koleksiyon:** 16 kart, açılmamışlar gölge. Karta dokununca kısa hikâyesi açılır, metinler kaynaktan doğrulandı.
 - **Ayarlar:** Müzik, ses, titreşim, bildirim, dil, gizlilik ve reklam izni.
-- **İlk açılış:** 1. bölümün içinde, yazısız, parlayan 3 taşla alıştırma.
+- **İlk açılış:** 1. bölümün içinde, parlayan 3 taş ve sırayla üç kısa cümleyle alıştırma.
 - **His:** Taş çubuğa kayarak iner, üçlü silinirken kısa ses ve titreşim gelir.
-- **Bildirim:** Kapalı başlar, açılırsa günde en fazla bir hatırlatma.
+- **Bildirim:** Kapalı başlar, ilk günlük bulmacadan sonra bir kez teklif edilir, açılırsa günde en fazla bir hatırlatma.
 - **Ses:** Sakin ney veya kanun müziği. Yalnızca ticari kullanıma uygun lisanslı sesler.
 
 | Kullanım | Değer |
 |---|---|
-| Oyun zemini | `#12506A` |
+| Oyun zemini | `#12506A`, her 10 bölümde değişir: yeşil, mor, lacivert, kahve (`lib/app/backdrop.dart`) |
 | Çubuk zemini | `#0B3A4E` |
 | Taş yüzü / kenarı | `#FFFAEE` / `#D3C3A4` |
 | Ödüllü reklam düğmesi | `#DB9A2A` |
@@ -97,7 +97,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 | 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
 
 ## Açık sorular (sırası gelince Sude'ye sor)
-- 71-100. bölümler oyuncuya fazla zor mu? Basit bir deneme botu 1-5'i %99, 6-30'u %64, 31-70'i %13, 71-100'ü %3 kazandı. Telefonda oynayınca karar verilecek.
+- Yeni zorluk telefonda nasıl hissettiriyor? Basit deneme botu 1-5'i %98, 6-15'i %64, 16-30'u %55, 31-50'yi %51, 51-70'i %35, 71-100'ü %28 kazandı. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
 - **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
 
 ## Son kararlar
@@ -106,8 +106,10 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 26.12.2026: "Devam et"ten sonra da geri al geçmişi sıfırlanır, düğme yeni taş alınana kadar pasif kalır.
 - 26.12.2026: Git deposu `https://github.com/sudekazan/tulipa.git`.
 - 26.12.2026: Depo herkese açık kalıyor, CLAUDE.md de içinde. Her push'tan önce yine sorulur.
-- 26.12.2026: Günlük bulmaca hep 6-30. bölümler zorluğunda (3 katman, 36-54 taş). 16 motifin hepsi çıkabilir, koleksiyon kartları yalnızca bölümlerle açılır.
-- 26.12.2026: 100. bölümden sonra zorluk dalgalı: her 10 bölümde 60 taştan 120'ye tırmanır, sonra yeniden başlar.
+- 26.12.2026: Günlük bulmaca hep 6-30. bölümler zorluğunda (3 katman, 36-54 taş). Koleksiyon kartları yalnızca bölümlerle açılır.
+- 26.12.2026: 100. bölümden sonra zorluk dalgalı: her 10 bölümde 60 taştan 96'ya tırmanır, sonra yeniden başlar.
+- 27.12.2026: `PLAN.md`'deki yedi öneri kabul edildi: yazılı alıştırma, ücretsiz ilk ipucu, günlüğün 5. bölümden sonra açılması, günlükte 10 motif, yumuşak zorluk, değişen zemin, 8 yeni motif. 7 yuva kaldı.
+- 27.12.2026: Zemin renklerini ve motif hikâyelerini Claude yazdı, Sude değiştirebilir.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
 - Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.

@@ -19,6 +19,9 @@ void main() {
         saved: {'game.level': lostSave(100)},
       );
       final isTurkish = language == 'tr';
+      await tester.ensureVisible(
+        find.text(isTurkish ? 'Koleksiyon' : 'Collection'),
+      );
       await phone.tap(isTurkish ? 'Koleksiyon' : 'Collection');
       await tester.tap(find.byTooltip(isTurkish ? 'Geri' : 'Back'));
       await phone.wait();

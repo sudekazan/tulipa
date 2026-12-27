@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/backdrop.dart';
 import '../app/game_controller.dart';
+import '../app/level_goal.dart';
+import '../app/reminding.dart';
 import '../app/services.dart';
 import '../app/theme.dart';
 import '../game/game_state.dart';
@@ -13,6 +16,7 @@ import '../services/feedback.dart';
 import '../widgets/celebration.dart';
 import '../widgets/common.dart';
 import '../widgets/game_board.dart';
+import '../widgets/goal_view.dart';
 
 enum _Phase {
   playing,
@@ -177,6 +181,9 @@ class _GameScreenState extends State<GameScreen> {
   void _hint() {
     final l10n = AppLocalizations.of(context);
     switch (_game.checkHint()) {
+      case HintCheck.available when _services.progress.hasFreeHint:
+        _services.progress.useFreeHint();
+        _game.showHint();
       case HintCheck.available:
         _forAd('hint', _game.showHint);
       case HintCheck.shuffleInstead:
@@ -184,6 +191,29 @@ class _GameScreenState extends State<GameScreen> {
       case HintCheck.stuck:
         _tell(l10n.hintStuck);
     }
+  }
+
+  /// Says once why a dark tile does not move. After that it only shakes.
+  void _explainCovered() {
+    if (_services.progress.coveredTipShown) return;
+    _services.progress.markCoveredTip();
+    _tell(AppLocalizations.of(context).coveredTip);
+  }
+
+  /// Leaves a finished daily puzzle. After the first one the player is asked,
+  /// once, whether to be reminded tomorrow.
+  Future<void> _leaveDaily() async {
+    final progress = _services.progress;
+    if (!progress.reminderOffered && !_services.settings.reminder) {
+      progress.markReminderOffer();
+      final yes = await showDialog<bool>(
+        context: context,
+        builder: (context) => const _ReminderOffer(),
+      );
+      if (!mounted) return;
+      if (yes ?? false) await enableReminder(context);
+    }
+    if (mounted) Navigator.pop(context);
   }
 
   void _shuffle() {
@@ -230,6 +260,10 @@ class _GameScreenState extends State<GameScreen> {
     body: MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: PatternBackground(
+        backdrop: switch (_game.level) {
+          final level? => Backdrop.forLevel(level),
+          null => Backdrop.blue,
+        },
         child: Stack(
           children: [
             SafeArea(
@@ -237,10 +271,12 @@ class _GameScreenState extends State<GameScreen> {
               child: Column(
                 children: [
                   _header(context),
+                  if (_game.level == 1) _Lesson(_game),
                   Expanded(
                     child: GameBoard(
                       controller: _game,
                       onPick: _pick,
+                      onCoveredTap: _explainCovered,
                       onMatchLanded: () =>
                           _services.feedback.play(GameEvent.match),
                     ),
@@ -306,8 +342,7 @@ class _GameScreenState extends State<GameScreen> {
     final l10n = AppLocalizations.of(context);
     final playing = _phase == _Phase.playing && !_busy;
     final hasAd = _services.ads.rewardedStatus == RewardedStatus.ready;
-    final canWatch =
-        playing && hasAd && _game.state.status == GameStatus.playing;
+    final canPlay = playing && _game.state.status == GameStatus.playing;
     final adText = _adText(l10n, l10n.watchAd);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -317,26 +352,32 @@ class _GameScreenState extends State<GameScreen> {
           Expanded(
             child: GameButton(
               label: l10n.undo,
-              detail: l10n.undosLeft(_game.state.undosLeft),
+              detail: _undoText(l10n),
               onPressed: playing && _game.state.canUndo ? _game.undo : null,
             ),
           ),
           // The first level has no ads, so it shows no buttons for them.
           if (_game.level != 1) ...[
             Expanded(
-              child: GameButton.reward(
-                label: l10n.hint,
-                detail: adText,
-                showsPlayIcon: hasAd,
-                onPressed: canWatch ? _hint : null,
-              ),
+              child: _services.progress.hasFreeHint
+                  ? GameButton(
+                      label: l10n.hint,
+                      detail: l10n.free,
+                      onPressed: canPlay ? _hint : null,
+                    )
+                  : GameButton.reward(
+                      label: l10n.hint,
+                      detail: adText,
+                      showsPlayIcon: hasAd,
+                      onPressed: canPlay && hasAd ? _hint : null,
+                    ),
             ),
             Expanded(
               child: GameButton.reward(
                 label: l10n.shuffle,
                 detail: adText,
                 showsPlayIcon: hasAd,
-                onPressed: canWatch ? _shuffle : null,
+                onPressed: canPlay && hasAd ? _shuffle : null,
               ),
             ),
           ],
@@ -344,6 +385,13 @@ class _GameScreenState extends State<GameScreen> {
       ),
     );
   }
+
+  /// How many undos are left, or why the button does not work now.
+  String _undoText(AppLocalizations l10n) => switch (_game.state) {
+    GameState(undosLeft: 0) => l10n.noUndosLeft,
+    GameState(canUndo: false) => l10n.undoNeedsTile,
+    GameState(:final undosLeft) => l10n.undosLeft(undosLeft),
+  };
 
   /// [whenReady], or why there is no ad to watch now.
   String _adText(AppLocalizations l10n, String whenReady) =>
@@ -380,6 +428,10 @@ class _GameScreenState extends State<GameScreen> {
         const SizedBox(height: 4),
         CardText(l10n.dailyStreak(_services.progress.dailyStreak(day))),
       ],
+      if (level != null) ...[
+        const SizedBox(height: 16),
+        GoalView(LevelGoal.afterWinning(level), justWon: true),
+      ],
       const SizedBox(height: 20),
       // The room is kept, so the card does not jump when the button comes.
       AnimatedOpacity(
@@ -390,10 +442,7 @@ class _GameScreenState extends State<GameScreen> {
           child: IgnorePointer(
             ignoring: _phase != _Phase.won,
             child: level == null
-                ? GameButton.primary(
-                    label: l10n.home,
-                    onPressed: () => Navigator.pop(context),
-                  )
+                ? GameButton.primary(label: l10n.home, onPressed: _leaveDaily)
                 : GameButton.primary(
                     label: l10n.nextLevel,
                     onPressed: _nextLevel,
@@ -456,6 +505,95 @@ class _GameScreenState extends State<GameScreen> {
         child: Text(l10n.home),
       ),
     ];
+  }
+}
+
+/// Three short sentences that teach the game while the first level is played.
+class _Lesson extends StatelessWidget {
+  const _Lesson(this.game);
+
+  final GameController game;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: game,
+      builder: (context, _) {
+        final text = switch (game.lessonStep) {
+          0 => l10n.lessonTap,
+          1 => l10n.lessonMatch,
+          2 => l10n.lessonFull,
+          _ => null,
+        };
+        // The room is kept, so the board does not jump when the text goes.
+        return SizedBox(
+          height: 64,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: text == null
+                ? const SizedBox.expand()
+                : Center(
+                    key: ValueKey(text),
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.tileFace,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            text,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ReminderOffer extends StatelessWidget {
+  const _ReminderOffer();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return GameCard(
+      children: [
+        CardTitle(l10n.reminderOffer),
+        const SizedBox(height: 8),
+        CardText(l10n.reminderInfo),
+        const SizedBox(height: 20),
+        GameButton.primary(
+          label: l10n.reminderYes,
+          onPressed: () => Navigator.pop(context, true),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.inkSoft,
+            minimumSize: const Size(48, 48),
+          ),
+          child: Text(l10n.reminderNo),
+        ),
+      ],
+    );
   }
 }
 

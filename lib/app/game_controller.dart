@@ -72,7 +72,14 @@ class GameController extends ChangeNotifier {
     return _lessonTileIds;
   }
 
-  /// The first level teaches without words: its first three tiles match, are
+  /// Which sentence of the lesson to show, or null when there is none.
+  int? get lessonStep {
+    if (level != 1) return null;
+    final step = (tiles.length - _state.board.length) ~/ GameState.matchSize;
+    return step < 3 ? step : null;
+  }
+
+  /// The first match of the first level is shown to the player: its first three tiles match, are
   /// open and glow until they are gone.
   Set<int> get _lessonTileIds {
     if (level != 1) return const {};

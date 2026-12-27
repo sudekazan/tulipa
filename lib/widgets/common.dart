@@ -2,27 +2,37 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/backdrop.dart';
 import '../app/theme.dart';
 import '../game/motif.dart';
 import '../l10n/app_localizations.dart';
 import 'motif_info.dart';
 import 'tile_view.dart';
 
-/// The blue background with faint eight-pointed stars.
+/// The coloured background with faint eight-pointed stars.
 class PatternBackground extends StatelessWidget {
-  const PatternBackground({super.key, required this.child});
+  const PatternBackground({
+    super.key,
+    this.backdrop = Backdrop.blue,
+    required this.child,
+  });
 
+  final Backdrop backdrop;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: AppColors.background,
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        const RepaintBoundary(child: CustomPaint(painter: _StarPainter())),
-        child,
-      ],
+  Widget build(BuildContext context) => BackdropScope(
+    backdrop: backdrop,
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 600),
+      color: backdrop.background,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const RepaintBoundary(child: CustomPaint(painter: _StarPainter())),
+          child,
+        ],
+      ),
     ),
   );
 }
@@ -33,7 +43,7 @@ class _StarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0x1A8FD3DC)
+      ..color = const Color(0x1AB4DCE0)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
     const step = 64.0;
@@ -110,7 +120,7 @@ class GameButton extends StatelessWidget {
     style: FilledButton.styleFrom(
       backgroundColor: color,
       foregroundColor: textColor,
-      disabledBackgroundColor: Color.lerp(color, AppColors.background, 0.55),
+      disabledBackgroundColor: color.withValues(alpha: 0.45),
       disabledForegroundColor: textColor.withValues(alpha: 0.7),
       minimumSize: const Size(48, 56),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -144,7 +154,7 @@ class GameButton extends StatelessWidget {
                   maxLines: 1,
                   style: const TextStyle(
                     fontFamily: 'Poppins',
-                    fontSize: 12.5,
+                    fontSize: 14,
                     height: 1.3,
                   ),
                 ),
@@ -281,7 +291,7 @@ Future<void> showNewMotifs(
         CardText(l10n.addedToCollection),
         const SizedBox(height: 16),
         GameButton.primary(
-          label: l10n.resume,
+          label: l10n.goOn,
           onPressed: () => Navigator.pop(context),
         ),
       ],
@@ -322,3 +332,33 @@ class _MotifText extends StatelessWidget {
     );
   }
 }
+
+/// Shows one motif of the collection with its story.
+Future<void> showMotif(BuildContext context, Motif motif) => showDialog<void>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return GameCard(
+      children: [
+        Center(
+          child: SizedBox(width: 140, child: TileView(motif: motif)),
+        ),
+        const SizedBox(height: 16),
+        CardTitle(motif.title(l10n)),
+        const SizedBox(height: 4),
+        CardText(motif.meaning(l10n)),
+        const SizedBox(height: 14),
+        Text(
+          motif.story(l10n),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16, color: AppColors.ink),
+        ),
+        const SizedBox(height: 20),
+        GameButton.primary(
+          label: l10n.close,
+          onPressed: () => Navigator.pop(context),
+        ),
+      ],
+    );
+  },
+);

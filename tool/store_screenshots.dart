@@ -36,7 +36,7 @@ void main() {
       return phone;
     }
 
-    testWidgets('$language: ana ekran, oyun, kutlama', (tester) async {
+    _draw('$language: ana ekran, oyun, kutlama', (tester) async {
       final phone = await open(tester, 13);
       await phone.wait();
       await _save(tester, '$language/1-home');
@@ -47,7 +47,7 @@ void main() {
       await _save(tester, '$language/2-game');
     });
 
-    testWidgets('$language: zor bölüm', (tester) async {
+    _draw('$language: zor bölüm', (tester) async {
       final phone = await open(tester, 92);
       await phone.tap(play);
       await phone.playTiles(0, 14);
@@ -55,7 +55,7 @@ void main() {
       await _save(tester, '$language/3-hard');
     });
 
-    testWidgets('$language: koleksiyon ve ayarlar', (tester) async {
+    _draw('$language: koleksiyon ve ayarlar', (tester) async {
       final phone = await open(tester, 60);
       await phone.tap(collection);
       await _save(tester, '$language/4-collection');
@@ -65,7 +65,7 @@ void main() {
       await _save(tester, '$language/x-settings');
     });
 
-    testWidgets('$language: kazanma', (tester) async {
+    _draw('$language: kazanma', (tester) async {
       final phone = await open(tester, 7);
       await phone.tap(play);
       await phone.playTiles(0, generateLevel(7).length);
@@ -75,13 +75,62 @@ void main() {
       await _save(tester, '$language/x-won-end');
     });
 
-    testWidgets('$language: yeni motif', (tester) async {
+    _draw('$language: öğretme ve ipucu', (tester) async {
+      final isTurkish = language == 'tr';
+      final phone = await TestPhone.start(
+        tester,
+        language: language,
+        hasFreeHint: true,
+        size: const Size(414, 896),
+      );
+      await _loadImages(tester);
+      await _save(tester, '$language/x-first-home');
+      await phone.tap(play);
+      await _save(tester, '$language/x-lesson-1');
+      await phone.playTiles(0, 7);
+      await phone.wait();
+      await _save(tester, '$language/x-lesson-3');
+      await phone.playTiles(7, generateLevel(1).length);
+      await phone.wait(Celebration.duration.inMilliseconds + 1500);
+      await phone.tap(isTurkish ? 'Sonraki bölüm' : 'Next level');
+      await phone.tap(isTurkish ? 'Devam' : 'Go on');
+      await _save(tester, '$language/x-level-2');
+      await phone.tap(isTurkish ? 'İpucu' : 'Hint');
+      await _save(tester, '$language/x-hint');
+    });
+
+    _draw('$language: günlük ve koleksiyon kartı', (tester) async {
+      final isTurkish = language == 'tr';
+      final phone = await open(tester, 25);
+      await phone.tap(isTurkish ? 'Günlük bulmaca' : 'Daily puzzle');
+      await phone.playTiles(0, generateDaily(phone.now).length);
+      await phone.wait(Celebration.duration.inMilliseconds + 1500);
+      await phone.tap(isTurkish ? 'Ana ekran' : 'Home');
+      await _save(tester, '$language/x-reminder');
+      await phone.tap(isTurkish ? 'Hayır' : 'No, thanks');
+      await _save(tester, '$language/x-home-25');
+      await phone.tap(collection);
+      await phone.tap(isTurkish ? 'Lale' : 'Tulip');
+      await _save(tester, '$language/x-story');
+    });
+
+    for (final level in [25, 35, 45, 58]) {
+      _draw('$language: zemin $level', (tester) async {
+        final phone = await open(tester, level);
+        await phone.tap(play);
+        await phone.playTiles(0, 5);
+        await phone.wait(800);
+        await _save(tester, '$language/x-level-$level');
+      });
+    }
+
+    _draw('$language: yeni motif', (tester) async {
       final phone = await open(tester, 16);
       await phone.tap(play);
       await _save(tester, '$language/x-motif');
     });
 
-    testWidgets('$language: kaybetme ve bekleme alanı', (tester) async {
+    _draw('$language: kaybetme ve bekleme alanı', (tester) async {
       final phone = await TestPhone.start(
         tester,
         level: 45,
@@ -97,6 +146,17 @@ void main() {
     });
   }
 }
+
+/// Tests draw shadows as black boxes unless told otherwise.
+void _draw(String name, WidgetTesterCallback body) =>
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      try {
+        await body(tester);
+      } finally {
+        debugDisableShadows = true;
+      }
+    });
 
 Future<void> _save(WidgetTester tester, String name) =>
     tester.runAsync(() async {

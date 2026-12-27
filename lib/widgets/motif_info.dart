@@ -41,4 +41,24 @@ extension MotifInfo on Motif {
     Motif.treeOfLife => l10n.meaningTreeOfLife,
     Motif.bird => l10n.meaningBird,
   };
+
+  /// Two sentences about where the motif comes from.
+  String story(AppLocalizations l10n) => switch (this) {
+    Motif.tulip => l10n.storyTulip,
+    Motif.carnation => l10n.storyCarnation,
+    Motif.pomegranate => l10n.storyPomegranate,
+    Motif.cypress => l10n.storyCypress,
+    Motif.cintamani => l10n.storyCintamani,
+    Motif.rosette => l10n.storyRosette,
+    Motif.sazLeaf => l10n.storySazLeaf,
+    Motif.seljukStar => l10n.storySeljukStar,
+    Motif.handsOnHips => l10n.storyHandsOnHips,
+    Motif.ramsHorn => l10n.storyRamsHorn,
+    Motif.eye => l10n.storyEye,
+    Motif.burr => l10n.storyBurr,
+    Motif.amulet => l10n.storyAmulet,
+    Motif.runningWater => l10n.storyRunningWater,
+    Motif.treeOfLife => l10n.storyTreeOfLife,
+    Motif.bird => l10n.storyBird,
+  };
 }

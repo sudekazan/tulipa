@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count days in a row',
-      one: '1 day in a row',
+      one: 'Your streak has begun',
     );
     return '$_temp0';
   }
@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextLevel => 'Next level';
 
   @override
-  String get lost => 'The tray is full';
+  String get lost => 'All 7 places are full';
 
   @override
   String get lostInfo => 'Set 3 tiles aside and go on, or start over.';
@@ -238,13 +238,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get motifSazLeaf => 'Saz leaf';
 
   @override
-  String get meaningSazLeaf => 'Ornamental leaf';
+  String get meaningSazLeaf => 'A curved leaf of Ottoman art';
 
   @override
   String get motifSeljukStar => 'Seljuk star';
 
   @override
-  String get meaningSeljukStar => 'Geometric ornament';
+  String get meaningSeljukStar => 'The star of Seljuk tiles';
 
   @override
   String get motifHandsOnHips => 'Elibelinde (hands on hips)';
@@ -293,4 +293,136 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meaningBird => 'Luck, happiness, power';
+
+  @override
+  String get lessonTap => 'Tap the glowing tiles';
+
+  @override
+  String get lessonMatch => 'Three of the same disappear';
+
+  @override
+  String get lessonFull => 'If all 7 places fill up, the level ends';
+
+  @override
+  String get coveredTip => 'Take the tile on top of it first.';
+
+  @override
+  String get free => 'free';
+
+  @override
+  String get undoNeedsTile => 'pick a tile first';
+
+  @override
+  String get noUndosLeft => 'none left';
+
+  @override
+  String get goOn => 'Go on';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get reminderOffer => 'Shall I remind you tomorrow?';
+
+  @override
+  String get reminderYes => 'Yes, remind me';
+
+  @override
+  String get reminderNo => 'No, thanks';
+
+  @override
+  String get reminderTitleEarly => 'Your tiles are waiting';
+
+  @override
+  String get storyTulip =>
+      'In Ottoman script, the word for tulip has the same letters as Allah. That made it a holy flower, loved on tiles, mosques and fabrics.';
+
+  @override
+  String get storyCarnation =>
+      'It blooms for a long time, so it was thought to show the power and renewal of life. İznik potters often drew it with tulips, roses and hyacinths.';
+
+  @override
+  String get storyPomegranate =>
+      'One fruit carries many seeds. In weaving it is read as a wish for plenty and for many children.';
+
+  @override
+  String get storyCypress =>
+      'A tree that stays green all year and lives very long. Weavers also draw it as the tree of life.';
+
+  @override
+  String get storyCintamani =>
+      'Three balls and a pair of wavy lines, seen on carpets and tiles. The name comes from a Sanskrit word for a jewel that grants wishes.';
+
+  @override
+  String get storyRosette =>
+      'An open flower, drawn simply and from above. It is common on tiles and in the decoration of old books.';
+
+  @override
+  String get storySazLeaf =>
+      'It comes from the saz style of 16th-century Ottoman art: a long, curved leaf with teeth like a saw.';
+
+  @override
+  String get storySeljukStar =>
+      'Seljuk palaces were covered with star-shaped tiles. At Kubadabad Palace, turquoise crosses fill the space between the stars.';
+
+  @override
+  String get storyHandsOnHips =>
+      'A woman standing with her hands on her hips. On kilims she stands for motherhood and fertility, often together with the ram’s horn.';
+
+  @override
+  String get storyRamsHorn =>
+      'Taken from the curled horns of a ram, a sign of power and manhood. Joined with hands on hips, it stands for fertility.';
+
+  @override
+  String get storyEye =>
+      'People believed that an eye could turn away an evil look. Weavers put it on kilims to keep their family safe.';
+
+  @override
+  String get storyBurr =>
+      'A prickly plant that sticks to everything. It is believed to keep the evil eye away, and with many flowers it stands for plenty.';
+
+  @override
+  String get storyAmulet =>
+      'A prayer folded into a triangle of cloth. For the weaver this was not a picture but a real amulet that protects.';
+
+  @override
+  String get storyRunningWater =>
+      'It shows flowing water. Fresh water was vital for nomad families, so it is found on many kilims.';
+
+  @override
+  String get storyTreeOfLife =>
+      'It carries the wish for immortality. It can be drawn as different plants, such as a cypress, a pomegranate, an oak or a vine.';
+
+  @override
+  String get storyBird =>
+      'Doves and nightingales meant good luck, owls and ravens bad luck. A bird can also stand for news that is awaited.';
+
+  @override
+  String dailyLocked(int number) {
+    return 'Opens after level $number';
+  }
+
+  @override
+  String goalMotif(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels to a new motif',
+      one: '1 level to a new motif',
+      zero: 'A new motif in the next level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalColor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels to a new color',
+      one: '1 level to a new color',
+      zero: 'A new color in the next level',
+    );
+    return '$_temp0';
+  }
 }

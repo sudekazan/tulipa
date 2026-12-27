@@ -33,16 +33,16 @@ void main() {
 
   test('ilk 100 bölüm zorluk tablosuna uyar', () {
     expectRange(1, 5, motifs: (6, 6), layers: 2, tiles: (18, 27));
-    expectRange(6, 30, motifs: (8, 10), layers: 3, tiles: (36, 54));
-    expectRange(31, 70, motifs: (10, 13), layers: 4, tiles: (60, 84));
-    expectRange(71, 100, motifs: (13, 16), layers: 5, tiles: (90, 120));
+    expectRange(6, 30, motifs: (9, 10), layers: 3, tiles: (36, 54));
+    expectRange(31, 70, motifs: (9, 10), layers: 4, tiles: (54, 72));
+    expectRange(71, 100, motifs: (10, 11), layers: 4, tiles: (75, 96));
   });
 
-  test('çubuk sınırı kolayda 4, zorda 6', () {
+  test('çubuk sınırı kolayda 4, zorda 5', () {
     expect(LevelSpec.forLevel(1).trayLimit, 4);
     expect(LevelSpec.forLevel(30).trayLimit, 4);
-    expect(LevelSpec.forLevel(50).trayLimit, 5);
-    expect(LevelSpec.forLevel(100).trayLimit, 6);
+    expect(LevelSpec.forLevel(70).trayLimit, 4);
+    expect(LevelSpec.forLevel(100).trayLimit, 5);
   });
 
   test('motifler belgedeki bölümlerde açılır', () {
@@ -52,15 +52,15 @@ void main() {
     });
     expect(unlockedMotifs(5), hasLength(6));
     const later = {
-      6: [Motif.carnation, Motif.cintamani],
-      16: [Motif.handsOnHips],
-      24: [Motif.cypress],
-      31: [Motif.rosette],
-      40: [Motif.treeOfLife],
-      55: [Motif.bird],
-      71: [Motif.amulet],
-      80: [Motif.sazLeaf],
-      90: [Motif.burr],
+      6: [
+        Motif.carnation, Motif.cintamani, //
+        Motif.handsOnHips, Motif.cypress,
+      ],
+      16: [Motif.rosette, Motif.treeOfLife],
+      24: [Motif.bird],
+      31: [Motif.amulet],
+      40: [Motif.sazLeaf],
+      55: [Motif.burr],
     };
     later.forEach((level, motifs) {
       expect(motifsUnlockedAt(level), motifs);
@@ -71,25 +71,34 @@ void main() {
     expect(unlockedMotifs(100), Motif.values.toSet());
   });
 
-  test('yeni açılan motif o bölümde mutlaka çıkar', () {
-    for (var level = 1; level <= 100; level++) {
-      final spec = LevelSpec.forLevel(level);
-      expect(spec.motifCount, unlockedMotifs(level).length);
-    }
+  test('sıradaki motifin açılacağı bölüm bilinir', () {
+    expect(nextUnlockAfter(1), 6);
+    expect(nextUnlockAfter(6), 16);
+    expect(nextUnlockAfter(54), 55);
+    expect(nextUnlockAfter(55), isNull);
+    expect(lastUnlockAt(5), 1);
+    expect(lastUnlockAt(6), 6);
   });
 
-  test('100. bölümden sonra her 10 bölümde 60 taştan 120 taşa tırmanır', () {
+  test('günlük bulmaca yalnızca açıldığı günkü motifleri kullanır', () {
+    expect(
+      LevelSpec.forDaily(DateTime(2027, 1, 5)).motifPool,
+      unlockedMotifs(dailyUnlockLevel),
+    );
+  });
+
+  test('100. bölümden sonra her 10 bölümde 60 taştan 96 taşa tırmanır', () {
     for (final start in [101, 111, 991]) {
-      final counts = [
-        for (var i = 0; i < 10; i++) LevelSpec.forLevel(start + i).tileCount,
+      final specs = [
+        for (var i = 0; i < 10; i++) LevelSpec.forLevel(start + i),
       ];
+      final counts = [for (final spec in specs) spec.tileCount];
       expect(counts.first, 60);
-      expect(counts.last, 120);
+      expect(counts.last, 96);
       expect(counts, [...counts]..sort());
-      expect(LevelSpec.forLevel(start).layers, 4);
-      expect(LevelSpec.forLevel(start + 9).layers, 5);
-      expect(LevelSpec.forLevel(start).trayLimit, 5);
-      expect(LevelSpec.forLevel(start + 9).trayLimit, 6);
+      expect({for (final spec in specs) spec.layers}, {4});
+      expect(specs.first.trayLimit, 4);
+      expect(specs.last.trayLimit, 5);
     }
   });
 

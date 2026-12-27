@@ -79,8 +79,8 @@ class TileView extends StatelessWidget {
   );
 }
 
-/// A soft golden pulse around a tile. It stays still when the phone asks for
-/// less motion.
+/// Makes a tile stand out with a thick golden frame while it swells gently. It
+/// stays still when the phone asks for less motion.
 class _Glow extends StatefulWidget {
   const _Glow({
     required this.active,
@@ -97,6 +97,8 @@ class _Glow extends StatefulWidget {
 }
 
 class _GlowState extends State<_Glow> with SingleTickerProviderStateMixin {
+  static const _gold = Color(0xFFFFB31A);
+
   late final _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 750),
@@ -117,7 +119,7 @@ class _GlowState extends State<_Glow> with SingleTickerProviderStateMixin {
 
   void _update() {
     if (widget.active && !MediaQuery.disableAnimationsOf(context)) {
-      _pulse.repeat(reverse: true, min: 0.35, max: 1);
+      _pulse.repeat(reverse: true, min: 0, max: 1);
     } else {
       _pulse.value = 1;
     }
@@ -133,20 +135,29 @@ class _GlowState extends State<_Glow> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _pulse,
     child: widget.child,
-    builder: (context, child) => DecoratedBox(
-      position: DecorationPosition.background,
-      decoration: BoxDecoration(
-        borderRadius: widget.radius,
-        boxShadow: [
-          if (widget.active)
-            BoxShadow(
-              color: const Color(0xFFFFD36B).withValues(alpha: _pulse.value),
-              blurRadius: 9,
-              spreadRadius: 4,
-            ),
-        ],
+    builder: (context, child) => Transform.scale(
+      scale: widget.active ? 1.04 + 0.08 * _pulse.value : 1,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: widget.radius,
+          boxShadow: [
+            if (widget.active)
+              BoxShadow(
+                color: _gold.withValues(alpha: 0.5 + 0.5 * _pulse.value),
+                blurRadius: 12,
+                spreadRadius: 3,
+              ),
+          ],
+        ),
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: widget.radius,
+            border: widget.active ? Border.all(color: _gold, width: 4) : null,
+          ),
+          child: child,
+        ),
       ),
-      child: child,
     ),
   );
 }

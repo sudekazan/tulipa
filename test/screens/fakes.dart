@@ -98,11 +98,13 @@ class TestPhone {
     String language = 'tr',
     Size size = const Size(393, 852),
     double textScale = 1,
+    bool hasFreeHint = false,
     Map<String, Object> saved = const {},
   }) async {
     SharedPreferences.setMockInitialValues({
       'level': level,
       'language': language,
+      'freeHintUsed': !hasFreeHint,
       ...saved,
     });
     tester.view

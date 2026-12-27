@@ -13,7 +13,7 @@
   "dailyPuzzle": "Daily puzzle",
   "dailyReady": "Today’s puzzle is ready",
   "dailyDone": "Done. A new one comes tomorrow",
-  "dailyStreak": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
+  "dailyStreak": "{count, plural, =1{Your streak has begun} other{{count} days in a row}}",
   "@dailyStreak": {
     "placeholders": {
       "count": {
@@ -91,7 +91,7 @@
   },
   "dailyWon": "You solved today’s puzzle",
   "nextLevel": "Next level",
-  "lost": "The tray is full",
+  "lost": "All 7 places are full",
   "lostInfo": "Set 3 tiles aside and go on, or start over.",
   "lostNoContinue": "Try again, there is always a way to win.",
   "continueGame": "Continue",
@@ -120,9 +120,9 @@
   "motifRosette": "Penç",
   "meaningRosette": "A flower seen from above",
   "motifSazLeaf": "Saz leaf",
-  "meaningSazLeaf": "Ornamental leaf",
+  "meaningSazLeaf": "A curved leaf of Ottoman art",
   "motifSeljukStar": "Seljuk star",
-  "meaningSeljukStar": "Geometric ornament",
+  "meaningSeljukStar": "The star of Seljuk tiles",
   "motifHandsOnHips": "Elibelinde (hands on hips)",
   "meaningHandsOnHips": "Motherhood, abundance",
   "motifRamsHorn": "Ram’s horn",
@@ -138,5 +138,58 @@
   "motifTreeOfLife": "Tree of life",
   "meaningTreeOfLife": "Immortality",
   "motifBird": "Bird",
-  "meaningBird": "Luck, happiness, power"
+  "meaningBird": "Luck, happiness, power",
+  "lessonTap": "Tap the glowing tiles",
+  "lessonMatch": "Three of the same disappear",
+  "lessonFull": "If all 7 places fill up, the level ends",
+  "coveredTip": "Take the tile on top of it first.",
+  "free": "free",
+  "undoNeedsTile": "pick a tile first",
+  "noUndosLeft": "none left",
+  "goOn": "Go on",
+  "close": "Close",
+  "reminderOffer": "Shall I remind you tomorrow?",
+  "reminderYes": "Yes, remind me",
+  "reminderNo": "No, thanks",
+  "reminderTitleEarly": "Your tiles are waiting",
+  "storyTulip": "In Ottoman script, the word for tulip has the same letters as Allah. That made it a holy flower, loved on tiles, mosques and fabrics.",
+  "storyCarnation": "It blooms for a long time, so it was thought to show the power and renewal of life. İznik potters often drew it with tulips, roses and hyacinths.",
+  "storyPomegranate": "One fruit carries many seeds. In weaving it is read as a wish for plenty and for many children.",
+  "storyCypress": "A tree that stays green all year and lives very long. Weavers also draw it as the tree of life.",
+  "storyCintamani": "Three balls and a pair of wavy lines, seen on carpets and tiles. The name comes from a Sanskrit word for a jewel that grants wishes.",
+  "storyRosette": "An open flower, drawn simply and from above. It is common on tiles and in the decoration of old books.",
+  "storySazLeaf": "It comes from the saz style of 16th-century Ottoman art: a long, curved leaf with teeth like a saw.",
+  "storySeljukStar": "Seljuk palaces were covered with star-shaped tiles. At Kubadabad Palace, turquoise crosses fill the space between the stars.",
+  "storyHandsOnHips": "A woman standing with her hands on her hips. On kilims she stands for motherhood and fertility, often together with the ram’s horn.",
+  "storyRamsHorn": "Taken from the curled horns of a ram, a sign of power and manhood. Joined with hands on hips, it stands for fertility.",
+  "storyEye": "People believed that an eye could turn away an evil look. Weavers put it on kilims to keep their family safe.",
+  "storyBurr": "A prickly plant that sticks to everything. It is believed to keep the evil eye away, and with many flowers it stands for plenty.",
+  "storyAmulet": "A prayer folded into a triangle of cloth. For the weaver this was not a picture but a real amulet that protects.",
+  "storyRunningWater": "It shows flowing water. Fresh water was vital for nomad families, so it is found on many kilims.",
+  "storyTreeOfLife": "It carries the wish for immortality. It can be drawn as different plants, such as a cypress, a pomegranate, an oak or a vine.",
+  "storyBird": "Doves and nightingales meant good luck, owls and ravens bad luck. A bird can also stand for news that is awaited.",
+  "dailyLocked": "Opens after level {number}",
+  "@dailyLocked": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "goalMotif": "{count, plural, =0{A new motif in the next level} =1{1 level to a new motif} other{{count} levels to a new motif}}",
+  "@goalMotif": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalColor": "{count, plural, =0{A new color in the next level} =1{1 level to a new color} other{{count} levels to a new color}}",
+  "@goalColor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -17,15 +17,26 @@ void main() {
     expect(find.text('İpucu'), findsNothing);
     expect(phone.ads.started, isFalse);
 
-    await phone.playTiles(0, generateLevel(1).length);
+    expect(find.text('Parlayan taşlara dokun'), findsOneWidget);
+    await phone.playTiles(0, 3);
+    await phone.wait();
+    expect(find.text('Aynı üç taş silinir'), findsOneWidget);
+    await phone.playTiles(3, 6);
+    await phone.wait();
+    expect(find.text('7 yer dolarsa bölüm biter'), findsOneWidget);
+    await phone.playTiles(6, 9);
+    await phone.wait();
+    expect(find.text('7 yer dolarsa bölüm biter'), findsNothing);
+    await phone.playTiles(9, generateLevel(1).length);
     await phone.wait(Celebration.duration.inMilliseconds + 1500);
     expect(find.text('1. bölüm tamam'), findsOneWidget);
+    expect(find.text('Yeni motife 4 bölüm kaldı'), findsOneWidget);
     expect(phone.feedback.events, contains(GameEvent.win));
 
     await phone.tap('Sonraki bölüm');
     expect(find.text('İlk motiflerin'), findsOneWidget);
     expect(find.text('Koçboynuzu'), findsOneWidget);
-    await phone.tap('Oyuna dön');
+    await phone.tap('Devam');
     expect(find.text('Bölüm 2'), findsOneWidget);
     expect(phone.ads.started, isTrue);
   });
@@ -50,12 +61,12 @@ void main() {
   });
 
   testWidgets('yeni motif, açıldığı bölümün başında tanıtılır', (tester) async {
-    final phone = await TestPhone.start(tester, level: 16);
+    final phone = await TestPhone.start(tester, level: 24);
     await phone.tap('Oyna');
     expect(find.text('Yeni motif'), findsOneWidget);
-    expect(find.text('Elibelinde'), findsOneWidget);
-    expect(find.text('Annelik, bereket'), findsOneWidget);
-    await phone.tap('Oyuna dön');
+    expect(find.text('Kuş'), findsOneWidget);
+    expect(find.text('Şans, mutluluk, güç'), findsOneWidget);
+    await phone.tap('Devam');
 
     // Not again once the level is under way.
     await phone.tapTile(0);

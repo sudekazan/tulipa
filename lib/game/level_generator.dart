@@ -55,13 +55,17 @@ List<Tile> _generate(LevelSpec spec, BoardShape shape, SeededRandom random) {
   return [for (final (i, tile) in order.indexed) tile.copyWith(id: i)];
 }
 
-/// [LevelSpec.motifCount] motifs in random order.
+/// [LevelSpec.motifCount] motifs in random order, the new ones among them.
 List<Motif> _pickMotifs(LevelSpec spec, SeededRandom random) {
-  final pool = [...spec.motifPool];
-  return [
-    for (var i = 0; i < spec.motifCount; i++)
-      pool.removeAt(random.nextInt(pool.length)),
+  final picked = [...spec.newMotifs];
+  final pool = [
+    for (final motif in spec.motifPool)
+      if (!picked.contains(motif)) motif,
   ];
+  while (picked.length < spec.motifCount) {
+    picked.add(pool.removeAt(random.nextInt(pool.length)));
+  }
+  return picked;
 }
 
 /// The first level teaches the game with three equal tiles that are open from

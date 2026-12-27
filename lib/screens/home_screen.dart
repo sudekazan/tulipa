@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../app/backdrop.dart';
+import '../app/level_goal.dart';
+import '../app/reminding.dart';
 import '../app/services.dart';
 import '../app/theme.dart';
 import '../l10n/app_localizations.dart';
+import '../game/level_spec.dart';
 import '../widgets/common.dart';
+import '../widgets/goal_view.dart';
 import 'collection_screen.dart';
 import 'game_screen.dart';
 import 'settings_screen.dart';
@@ -55,8 +60,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final today = _services.clock();
     final isDailyDone = progress.isDailyDone(today);
     final streak = progress.dailyStreak(today);
+    final isDailyOpen = progress.isDailyOpen;
+    final backdrop = Backdrop.forLevel(progress.level);
     return Scaffold(
       body: PatternBackground(
+        backdrop: backdrop,
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
@@ -81,12 +89,22 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPressed: () => _open(const GameScreen()),
                       ),
                       const SizedBox(height: 14),
+                      GoalView(LevelGoal.at(progress.level)),
+                      const SizedBox(height: 14),
                       _DailyCard(
                         title: l10n.dailyPuzzle,
-                        detail: isDailyDone ? l10n.dailyDone : l10n.dailyReady,
+                        detail: !isDailyOpen
+                            ? l10n.dailyLocked(dailyUnlockLevel - 1)
+                            : isDailyDone
+                            ? l10n.dailyDone
+                            : l10n.dailyReady,
                         streak: streak > 0 ? l10n.dailyStreak(streak) : null,
-                        isDone: isDailyDone,
-                        onTap: isDailyDone
+                        icon: !isDailyOpen
+                            ? Icons.lock_rounded
+                            : isDailyDone
+                            ? Icons.check_circle_rounded
+                            : Icons.calendar_today_rounded,
+                        onTap: isDailyDone || !isDailyOpen
                             ? null
                             : () => _open(GameScreen(day: today)),
                       ),
@@ -98,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: GameButton(
                               label: l10n.collection,
                               fontSize: 16,
-                              color: AppColors.tray,
+                              color: backdrop.tray,
                               textColor: Colors.white,
                               onPressed: () => _open(const CollectionScreen()),
                             ),
@@ -107,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: GameButton(
                               label: l10n.settings,
                               fontSize: 16,
-                              color: AppColors.tray,
+                              color: backdrop.tray,
                               textColor: Colors.white,
                               onPressed: () => _open(const SettingsScreen()),
                             ),
@@ -174,14 +192,14 @@ class _DailyCard extends StatelessWidget {
     required this.title,
     required this.detail,
     required this.streak,
-    required this.isDone,
+    required this.icon,
     required this.onTap,
   });
 
   final String title;
   final String detail;
   final String? streak;
-  final bool isDone;
+  final IconData icon;
   final VoidCallback? onTap;
 
   @override
@@ -228,10 +246,10 @@ class _DailyCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Icon(
-              isDone
-                  ? Icons.check_circle_rounded
-                  : Icons.calendar_today_rounded,
-              color: isDone ? const Color(0xFF2B8757) : AppColors.background,
+              icon,
+              color: icon == Icons.check_circle_rounded
+                  ? const Color(0xFF2B8757)
+                  : AppColors.background,
               size: 28,
             ),
           ],

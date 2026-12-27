@@ -11,19 +11,27 @@ const _unlockLevels = <int, List<Motif>>{
     Motif.eye,
     Motif.runningWater,
   ],
-  6: [Motif.carnation, Motif.cintamani],
-  16: [Motif.handsOnHips],
-  24: [Motif.cypress],
-  31: [Motif.rosette],
-  40: [Motif.treeOfLife],
-  55: [Motif.bird],
-  71: [Motif.amulet],
-  80: [Motif.sazLeaf],
-  90: [Motif.burr],
+  6: [Motif.carnation, Motif.cintamani, Motif.handsOnHips, Motif.cypress],
+  16: [Motif.rosette, Motif.treeOfLife],
+  24: [Motif.bird],
+  31: [Motif.amulet],
+  40: [Motif.sazLeaf],
+  55: [Motif.burr],
 };
 
 /// Motifs that are new in [level]. Empty for most levels.
 List<Motif> motifsUnlockedAt(int level) => _unlockLevels[level] ?? const [];
+
+/// The next level after [level] that opens a motif, or null after the last one.
+int? nextUnlockAfter(int level) =>
+    _unlockLevels.keys.where((unlock) => unlock > level).firstOrNull;
+
+/// The last level up to [level] that opened a motif.
+int lastUnlockAt(int level) =>
+    _unlockLevels.keys.lastWhere((unlock) => unlock <= level);
+
+/// The level from which the daily puzzle can be played.
+const dailyUnlockLevel = 6;
 
 extension MotifUnlock on Motif {
   /// The first level this motif appears in.
@@ -45,17 +53,27 @@ class LevelSpec {
     required this.motifCount,
     required this.motifPool,
     required this.trayLimit,
+    this.newMotifs = const [],
   });
 
   factory LevelSpec.forLevel(int level) {
     RangeError.checkNotNegative(level - 1, 'level');
     return switch (level) {
-      <= 5 => _unlocked(level, 1, 5, tiles: (18, 27), layers: 2, trayLimit: 4),
+      <= 5 => _unlocked(
+        level,
+        1,
+        5,
+        tiles: (18, 27),
+        motifs: (6, 6),
+        layers: 2,
+        trayLimit: 4,
+      ),
       <= 30 => _unlocked(
         level,
         6,
         30,
         tiles: (36, 54),
+        motifs: (9, 10),
         layers: 3,
         trayLimit: 4,
       ),
@@ -63,30 +81,34 @@ class LevelSpec {
         level,
         31,
         70,
-        tiles: (60, 84),
+        tiles: (54, 72),
+        motifs: (9, 10),
         layers: 4,
-        trayLimit: 5,
+        trayLimit: 4,
       ),
       <= 100 => _unlocked(
         level,
         71,
         100,
-        tiles: (90, 120),
-        layers: 5,
-        trayLimit: 6,
+        tiles: (75, 96),
+        motifs: (10, 11),
+        layers: 4,
+        trayLimit: 5,
       ),
       _ => _wave((level - 1) % _waveLength),
     };
   }
 
-  /// The daily puzzle is always as hard as levels 6–30, with any motifs.
+  /// The daily puzzle is always as hard as levels 6–30. It only uses motifs
+  /// that are open when the puzzle itself opens: the same for everyone, and no
+  /// motif is seen before its level.
   factory LevelSpec.forDaily(DateTime date) {
     final random = SeededRandom(dailySeed(date) ^ 0x5EED);
     return LevelSpec(
       tileCount: 36 + 3 * random.nextInt(7),
       layers: 3,
       motifCount: 8 + random.nextInt(3),
-      motifPool: Motif.values,
+      motifPool: unlockedMotifs(dailyUnlockLevel).toList(),
       trayLimit: 4,
     );
   }
@@ -100,6 +122,9 @@ class LevelSpec {
   /// The motifs to choose [motifCount] from.
   final List<Motif> motifPool;
 
+  /// Motifs from [motifPool] that must be in the level, because it opens them.
+  final List<Motif> newMotifs;
+
   /// The most tiles that pile up in the tray when the level is played in the
   /// order it was made in.
   final int trayLimit;
@@ -109,31 +134,31 @@ class LevelSpec {
     int first,
     int last, {
     required (int, int) tiles,
+    required (int, int) motifs,
     required int layers,
     required int trayLimit,
   }) {
-    final motifs = unlockedMotifs(level).toList();
+    final step = level - first;
+    final steps = last - first;
     return LevelSpec(
-      tileCount:
-          3 *
-          _between(tiles.$1 ~/ 3, tiles.$2 ~/ 3, level - first, last - first),
+      tileCount: 3 * _between(tiles.$1 ~/ 3, tiles.$2 ~/ 3, step, steps),
       layers: layers,
-      motifCount: motifs.length,
-      motifPool: motifs,
+      motifCount: _between(motifs.$1, motifs.$2, step, steps),
+      motifPool: unlockedMotifs(level).toList(),
+      newMotifs: motifsUnlockedAt(level),
       trayLimit: trayLimit,
     );
   }
 
-  /// After level 100 every ten levels climb from 60 tiles to 120.
+  /// After level 100 every ten levels climb from 60 tiles to 96.
   static LevelSpec _wave(int step) {
-    final tileCount = 3 * _between(20, 40, step, _waveLength - 1);
-    final isHard = tileCount >= 90;
+    final tileCount = 3 * _between(20, 32, step, _waveLength - 1);
     return LevelSpec(
       tileCount: tileCount,
-      layers: isHard ? 5 : 4,
-      motifCount: _between(10, 16, step, _waveLength - 1),
+      layers: 4,
+      motifCount: _between(9, 11, step, _waveLength - 1),
       motifPool: Motif.values,
-      trayLimit: isHard ? 6 : 5,
+      trayLimit: tileCount >= 75 ? 5 : 4,
     );
   }
 

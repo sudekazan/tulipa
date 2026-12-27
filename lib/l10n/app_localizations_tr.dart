@@ -31,7 +31,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String dailyStreak(int count) {
-    return '$count gün üst üste';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün üst üste',
+      one: 'Seri başladı',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -164,7 +170,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nextLevel => 'Sonraki bölüm';
 
   @override
-  String get lost => 'Çubuk doldu';
+  String get lost => '7 yer de doldu';
 
   @override
   String get lostInfo => '3 taşı kenara alıp sürdür ya da baştan başla.';
@@ -232,13 +238,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get motifSazLeaf => 'Hançer yaprağı';
 
   @override
-  String get meaningSazLeaf => 'Süsleme yaprağı';
+  String get meaningSazLeaf => 'Osmanlı süslemesinin kıvrık yaprağı';
 
   @override
   String get motifSeljukStar => 'Selçuklu yıldızı';
 
   @override
-  String get meaningSeljukStar => 'Geometrik süsleme';
+  String get meaningSeljukStar => 'Selçuklu çinilerinin yıldızı';
 
   @override
   String get motifHandsOnHips => 'Elibelinde';
@@ -287,4 +293,134 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get meaningBird => 'Şans, mutluluk, güç';
+
+  @override
+  String get lessonTap => 'Parlayan taşlara dokun';
+
+  @override
+  String get lessonMatch => 'Aynı üç taş silinir';
+
+  @override
+  String get lessonFull => '7 yer dolarsa bölüm biter';
+
+  @override
+  String get coveredTip => 'Önce üstündeki taşı kaldır.';
+
+  @override
+  String get free => 'ücretsiz';
+
+  @override
+  String get undoNeedsTile => 'önce taş al';
+
+  @override
+  String get noUndosLeft => 'hak bitti';
+
+  @override
+  String get goOn => 'Devam';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get reminderOffer => 'Yarın hatırlatayım mı?';
+
+  @override
+  String get reminderYes => 'Evet, hatırlat';
+
+  @override
+  String get reminderNo => 'Hayır';
+
+  @override
+  String get reminderTitleEarly => 'Taşların seni bekliyor';
+
+  @override
+  String get storyTulip =>
+      'Osmanlı yazısında “lale”, Allah adıyla aynı harflerle yazılır. Bu yüzden kutsal sayılmış, çinilerde, camilerde ve kumaşlarda çok sevilmiştir.';
+
+  @override
+  String get storyCarnation =>
+      'Uzun süre çiçekte kaldığı için yaşamın gücünü ve yenilenmesini anlattığı düşünülürdü. İznik çinilerinde çoğu kez lale, gül ve sümbülle birlikte çizilir.';
+
+  @override
+  String get storyPomegranate =>
+      'Tek meyvesinde pek çok tane taşır. Dokumalarda bu yüzden bolluk ve çok çocuk dileği olarak okunur.';
+
+  @override
+  String get storyCypress =>
+      'Yaz kış yeşil kalan, çok uzun yaşayan bir ağaçtır. Dokumalarda hayat ağacı olarak da çizilir.';
+
+  @override
+  String get storyCintamani =>
+      'Üç yuvarlak ve bir çift dalgalı çizgiden oluşur, halılarda ve çinilerde görülür. Adı Sanskritçe “dilek taşı” anlamına gelen sözcükten gelir.';
+
+  @override
+  String get storyRosette =>
+      'Açmış bir çiçeğin yukarıdan görünen, sadeleştirilmiş hâlidir. Çinilerde ve eski kitap süslemelerinde sık görülür.';
+
+  @override
+  String get storySazLeaf =>
+      '16. yüzyıl Osmanlı süslemesindeki saz üslubundan gelir. Uzun, kıvrık ve kenarı testere gibi dişli bir yapraktır.';
+
+  @override
+  String get storySeljukStar =>
+      'Selçuklu sarayları yıldız biçimli çinilerle kaplanırdı. Kubadabad Sarayı’nda yıldızların arasını turkuaz haçlar doldurur.';
+
+  @override
+  String get storyHandsOnHips =>
+      'Elleri belinde duran bir kadını anlatır. Kilimlerde anneliğin ve bereketin simgesidir, çoğu kez koçboynuzuyla birlikte dokunur.';
+
+  @override
+  String get storyRamsHorn =>
+      'Koçun kıvrık boynuzlarından gelir, güç ve erkeklik simgesidir. Elibelinde ile birleşince bereketi anlatır.';
+
+  @override
+  String get storyEye =>
+      'Kötü bakışı yine bir gözün uzaklaştıracağına inanılırdı. Dokuyanlar ailelerini nazardan korumak için kilime işlerdi.';
+
+  @override
+  String get storyBurr =>
+      'Her şeye yapışan dikenli bir bitkidir. Nazarı uzak tuttuğuna inanılır, çok çiçekli hâli bolluğu anlatır.';
+
+  @override
+  String get storyAmulet =>
+      'Üçgen katlanmış bir beze dikilen duadan gelir. Dokuyan için bu bir resim değil, gerçekten koruyan bir muskaydı.';
+
+  @override
+  String get storyRunningWater =>
+      'Akan suyu anlatır. Göçebe aileler için temiz su yaşam demekti, bu yüzden pek çok kilimde yer alır.';
+
+  @override
+  String get storyTreeOfLife =>
+      'Ölümsüzlük dileğini taşır. Servi, nar, meşe ya da asma gibi farklı bitkilerle çizilebilir.';
+
+  @override
+  String get storyBird =>
+      'Güvercin ve bülbül iyi şans, baykuş ve kuzgun uğursuzluk sayılırdı. Kuş, beklenen bir haberi de anlatabilir.';
+
+  @override
+  String dailyLocked(int number) {
+    return '$number. bölümden sonra açılır';
+  }
+
+  @override
+  String goalMotif(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yeni motife $count bölüm kaldı',
+      zero: 'Sonraki bölümde yeni motif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalColor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yeni renge $count bölüm kaldı',
+      zero: 'Sonraki bölümde yeni renk',
+    );
+    return '$_temp0';
+  }
 }

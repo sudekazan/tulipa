@@ -64,51 +64,63 @@ class _MotifCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: isUnlocked ? AppColors.tileFace : AppColors.tray,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 64,
-            child: TileView(
-              motif: motif,
-              asShadow: !isUnlocked,
-              covered: !isUnlocked,
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: isUnlocked
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        motif.title(l10n),
+    return Material(
+      color: isUnlocked ? AppColors.tileFace : AppColors.tray,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: isUnlocked ? () => showMotif(context, motif) : null,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 64,
+                child: TileView(
+                  motif: motif,
+                  asShadow: !isUnlocked,
+                  covered: !isUnlocked,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: isUnlocked
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            motif.title(l10n),
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                          Text(
+                            motif.meaning(l10n),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: AppColors.inkSoft,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Text(
+                        l10n.lockedMotif(motif.unlockLevel),
                         style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.ink,
+                          fontSize: 15,
+                          color: Colors.white,
                         ),
                       ),
-                      Text(
-                        motif.meaning(l10n),
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: AppColors.inkSoft,
-                        ),
-                      ),
-                    ],
-                  )
-                : Text(
-                    l10n.lockedMotif(motif.unlockLevel),
-                    style: const TextStyle(fontSize: 15, color: Colors.white),
-                  ),
+              ),
+              if (isUnlocked)
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: AppColors.inkSoft,
+                ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -3,8 +3,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/backdrop.dart';
 import '../app/game_controller.dart';
-import '../app/theme.dart';
 import '../game/game_state.dart';
 import '../game/tile.dart';
 import '../l10n/app_localizations.dart';
@@ -20,6 +20,7 @@ class GameBoard extends StatefulWidget {
     super.key,
     required this.controller,
     required this.onPick,
+    this.onCoveredTap,
     this.onMatchLanded,
   });
 
@@ -28,6 +29,9 @@ class GameBoard extends StatefulWidget {
 
   final GameController controller;
   final ValueChanged<int> onPick;
+
+  /// Called when the player taps a tile that lies under another one.
+  final VoidCallback? onCoveredTap;
 
   /// Called when the third tile of a match reaches the tray.
   final VoidCallback? onMatchLanded;
@@ -40,6 +44,9 @@ class _GameBoardState extends State<GameBoard> {
   late GameState _shown = widget.controller.state;
   late TrayDisplay _tray = TrayDisplay(_shown);
   final _timers = <Timer>{};
+
+  /// How often each covered tile was tapped. Each tap shakes it once.
+  final _coveredTaps = <int, int>{};
 
   @override
   void initState() {
@@ -84,6 +91,13 @@ class _GameBoardState extends State<GameBoard> {
     });
   }
 
+  void _tapCovered(int tileId) {
+    setState(
+      () => _coveredTaps.update(tileId, (n) => n + 1, ifAbsent: () => 1),
+    );
+    widget.onCoveredTap?.call();
+  }
+
   void _after(Duration delay, VoidCallback action) {
     late final Timer timer;
     timer = Timer(delay, () {
@@ -114,9 +128,13 @@ class _GameBoardState extends State<GameBoard> {
   List<Widget> _tiles(BuildContext context, _Layout layout) {
     final l10n = AppLocalizations.of(context);
     final glowing = widget.controller.glowingTileIds;
-    // Lower layers first, so that higher tiles are drawn over them.
+    final playing = _shown.status == GameStatus.playing;
+    // Lower layers first, so that higher tiles are drawn over them. Nothing
+    // lies on a glowing tile, so it can go last and show its whole frame.
     final board = [..._shown.board]
       ..sort((a, b) {
+        final aGlows = glowing.contains(a.id);
+        if (aGlows != glowing.contains(b.id)) return aGlows ? 1 : -1;
         final byLayer = a.layer.compareTo(b.layer);
         if (byLayer != 0) return byLayer;
         final byRow = a.y.compareTo(b.y);
@@ -146,13 +164,20 @@ class _GameBoardState extends State<GameBoard> {
               : tile.motif.title(l10n),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: open ? () => widget.onPick(tile.id) : null,
-            child: _Vanish(
-              active: clearing,
-              child: TileView(
-                motif: tile.motif,
-                covered: covered,
-                glowing: open && glowing.contains(tile.id),
+            onTap: open
+                ? () => widget.onPick(tile.id)
+                : covered && playing
+                ? () => _tapCovered(tile.id)
+                : null,
+            child: _Shake(
+              count: _coveredTaps[tile.id] ?? 0,
+              child: _Vanish(
+                active: clearing,
+                child: TileView(
+                  motif: tile.motif,
+                  covered: covered,
+                  glowing: open && glowing.contains(tile.id),
+                ),
               ),
             ),
           ),
@@ -160,7 +185,6 @@ class _GameBoardState extends State<GameBoard> {
       ),
     );
 
-    final playing = _shown.status == GameStatus.playing;
     return [
       for (final tile in board)
         if (_shown.isOpen(tile) case final open)
@@ -269,7 +293,7 @@ class _TrayBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: AppColors.tray,
+      color: Backdrop.of(context).tray,
       borderRadius: BorderRadius.circular(14),
     ),
     child: Padding(
@@ -281,7 +305,7 @@ class _TrayBox extends StatelessWidget {
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppColors.traySlot,
+                  color: Backdrop.of(context).traySlot,
                   borderRadius: BorderRadius.circular(7),
                 ),
                 child: const SizedBox.expand(),
@@ -289,6 +313,46 @@ class _TrayBox extends StatelessWidget {
             ),
         ],
       ),
+    ),
+  );
+}
+
+/// Shakes its child sideways each time [count] goes up.
+class _Shake extends StatefulWidget {
+  const _Shake({required this.count, required this.child});
+
+  final int count;
+  final Widget child;
+
+  @override
+  State<_Shake> createState() => _ShakeState();
+}
+
+class _ShakeState extends State<_Shake> with SingleTickerProviderStateMixin {
+  late final _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 360),
+  );
+
+  @override
+  void didUpdateWidget(_Shake oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.count > oldWidget.count) _shake.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _shake.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _shake,
+    child: widget.child,
+    builder: (context, child) => Transform.translate(
+      offset: Offset(sin(_shake.value * 6 * pi) * 5 * (1 - _shake.value), 0),
+      child: child,
     ),
   );
 }

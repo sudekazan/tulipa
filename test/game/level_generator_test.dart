@@ -47,6 +47,16 @@ void main() {
     }
   });
 
+  test('yeni açılan motif, açıldığı bölümde mutlaka çıkar', () {
+    for (var level = 1; level <= 100; level++) {
+      expect(
+        {for (final tile in generateLevel(level)) tile.motif},
+        containsAll(motifsUnlockedAt(level)),
+        reason: 'bölüm $level',
+      );
+    }
+  });
+
   test('aynı numara aynı bölümü, farklı numara farklı bölümü verir', () {
     expect(describe(generateLevel(42)), describe(generateLevel(42)));
     final all = {for (var n = 1; n <= 200; n++) describe(generateLevel(n))};
@@ -58,13 +68,13 @@ void main() {
   test('üretilen bölümler ve günlük bulmacalar sürümler arasında değişmez', () {
     expect(
       _fingerprint([for (var n = 101; n <= 200; n++) generateLevel(n)]),
-      2481317518,
+      3940241737,
     );
     expect(
       _fingerprint([
         for (var i = 0; i < 100; i++) generateDaily(DateTime(2027, 1, 1 + i)),
       ]),
-      4091088761,
+      1463687533,
     );
   });
 
@@ -96,7 +106,7 @@ void main() {
         expectWinnable(tiles, spec, '$date');
         motifs.addAll([for (final tile in tiles) tile.motif]);
       }
-      expect(motifs, Motif.values.toSet());
+      expect(motifs, unlockedMotifs(dailyUnlockLevel));
     });
   });
 }

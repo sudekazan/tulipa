@@ -12,9 +12,12 @@ void main() {
     await phone.tap('Günlük bulmaca');
     await phone.playTiles(0, generateDaily(phone.now).length);
     await phone.wait(Celebration.duration.inMilliseconds + 1500);
-    expect(find.text('1 gün üst üste'), findsOneWidget);
+    expect(find.text('Seri başladı'), findsOneWidget);
     expect(phone.ads.interstitialsAfter, isEmpty);
     await phone.tap('Ana ekran');
+    await phone.tap('Evet, hatırlat');
+    expect(phone.settings.reminder, isTrue);
+    expect(phone.reminders.scheduled, isNotNull);
     expect(find.text('Tamam. Yenisi yarın gelecek'), findsOneWidget);
   });
 
@@ -23,8 +26,48 @@ void main() {
   ) async {
     final phone = await TestPhone.start(tester, level: 6);
     await phone.tap('Koleksiyon');
-    expect(find.text('16 motiften 8 tanesi'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('16. bölümde açılır'), 200);
+    expect(find.text('16 motiften 10 tanesi'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('24. bölümde açılır'), 200);
+  });
+
+  testWidgets('koleksiyon kartına dokununca hikâyesi açılır', (tester) async {
+    final phone = await TestPhone.start(tester, level: 6);
+    await phone.tap('Koleksiyon');
+    await phone.tap('Nar');
+    expect(find.textContaining('pek çok tane taşır'), findsOneWidget);
+    await phone.tap('Kapat');
+    expect(find.textContaining('pek çok tane taşır'), findsNothing);
+  });
+
+  testWidgets('hatırlatma yalnızca bir kez teklif edilir', (tester) async {
+    final phone = await TestPhone.start(tester, level: 20);
+    for (final isFirst in [true, false]) {
+      await phone.tap('Günlük bulmaca');
+      await phone.playTiles(0, generateDaily(phone.now).length);
+      await phone.wait(Celebration.duration.inMilliseconds + 1500);
+      await phone.tap('Ana ekran');
+      if (isFirst) await phone.tap('Hayır');
+      expect(find.text('Koleksiyon'), findsOneWidget);
+      phone.now = phone.now.add(const Duration(days: 1));
+      await phone.tap('Koleksiyon');
+      await tester.tap(find.byTooltip('Geri'));
+      await phone.wait();
+    }
+    expect(phone.settings.reminder, isFalse);
+  });
+
+  testWidgets('günlük bulmaca 5. bölüm bitince açılır', (tester) async {
+    final phone = await TestPhone.start(tester, level: 5);
+    expect(find.text('5. bölümden sonra açılır'), findsOneWidget);
+    await phone.tap('Günlük bulmaca');
+    expect(find.text('Oyna'), findsOneWidget);
+
+    phone.progress.completeLevel(5);
+    await phone.tap('Koleksiyon');
+    await tester.tap(find.byTooltip('Geri'));
+    await phone.wait();
+    await phone.tap('Günlük bulmaca');
+    expect(find.text('Oyna'), findsNothing);
   });
 
   testWidgets('dil ayarı hemen değişir', (tester) async {
@@ -50,6 +93,6 @@ void main() {
     phone.reminders.allowed = true;
     await phone.tap('Günlük hatırlatma');
     expect(phone.settings.reminder, isTrue);
-    expect(phone.reminders.scheduled!.title, contains('Günlük bulmacan'));
+    expect(phone.reminders.scheduled!.title, contains('Taşların'));
   });
 }

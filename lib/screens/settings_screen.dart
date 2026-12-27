@@ -1,21 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../app/reminding.dart';
 import '../app/services.dart';
 import '../app/theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import 'privacy_screen.dart';
 
-/// Plans the daily reminders in the current language.
-Future<void> scheduleReminders(BuildContext context) {
-  final services = Services.of(context);
-  final l10n = AppLocalizations.of(context);
-  return services.reminders.schedule((
-    title: l10n.reminderTitle,
-    body: l10n.reminderBody,
-    channel: l10n.reminderChannel,
-  ), skipToday: services.progress.isDailyDone(services.clock()));
-}
+/// Shows a level picker, for trying levels out:
+/// `flutter run --release --dart-define=LEVEL_PICKER=true`
+const _hasLevelPicker = bool.fromEnvironment('LEVEL_PICKER');
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -32,14 +26,9 @@ class SettingsScreen extends StatelessWidget {
       await services.reminders.cancel();
       return;
     }
-    final allowed = await services.reminders.askPermission();
-    if (!context.mounted) return;
-    if (!allowed) {
-      _tell(context, AppLocalizations.of(context).reminderBlocked);
-      return;
-    }
-    services.settings.reminder = true;
-    await scheduleReminders(context);
+    final allowed = await enableReminder(context);
+    if (allowed || !context.mounted) return;
+    _tell(context, AppLocalizations.of(context).reminderBlocked);
   }
 
   Future<void> _changeAdConsent(BuildContext context) async {
@@ -132,6 +121,7 @@ class SettingsScreen extends StatelessWidget {
                           onTap: () => _changeAdConsent(context),
                         ),
                       ]),
+                      if (_hasLevelPicker) const _LevelPicker(),
                     ],
                   ),
                 ),
@@ -204,5 +194,33 @@ class _LanguageMenu extends StatelessWidget {
       const DropdownMenuItem(value: 'en', child: Text('English')),
       const DropdownMenuItem(value: 'tr', child: Text('Türkçe')),
     ],
+  );
+}
+
+/// Never part of the released app, so its text is not translated.
+class _LevelPicker extends StatelessWidget {
+  const _LevelPicker();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 16),
+    child: _Group([
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: TextField(
+          keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
+          decoration: const InputDecoration(
+            labelText: 'Bölüme git (yalnızca deneme)',
+          ),
+          onSubmitted: (text) {
+            final level = int.tryParse(text) ?? 0;
+            if (level < 1) return;
+            Services.of(context).progress.jumpTo(level);
+            Navigator.pop(context);
+          },
+        ),
+      ),
+    ]),
   );
 }
