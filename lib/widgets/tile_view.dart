@@ -57,19 +57,13 @@ class TileView extends StatelessWidget {
               borderRadius: _radius,
             ),
             child: Center(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 280),
-                transitionBuilder: (child, animation) =>
-                    ScaleTransition(scale: animation, child: child),
-                child: Image.asset(
-                  motif.asset,
-                  key: ValueKey(motif),
-                  width: 50,
-                  height: 50,
-                  color: asShadow ? AppColors.tileEdge : null,
-                  filterQuality: FilterQuality.medium,
-                  excludeFromSemantics: true,
-                ),
+              child: Image.asset(
+                motif.asset,
+                width: 50,
+                height: 50,
+                color: asShadow ? AppColors.tileEdge : null,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
               ),
             ),
           ),

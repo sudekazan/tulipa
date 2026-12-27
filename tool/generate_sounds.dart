@@ -86,12 +86,13 @@ class Track {
   }
 
   /// A short wooden knock.
-  void knock(double frequency, double volume) {
+  void knock(double frequency, double volume, {double at = 0}) {
+    final start = (at * rate).round();
     for (var i = 0; i < 0.09 * rate; i++) {
       final t = i / rate;
       final attack = min(1.0, t / 0.001);
       _add(
-        i,
+        start + i,
         volume *
             attack *
             (sin(2 * pi * frequency * t) * exp(-t * 70) +
@@ -151,6 +152,23 @@ void main() {
     ..pluck(0.14, pitch(11), seconds: 0.95, brightness: 0.8)
     ..addRoom(0.35)
     ..save('assets/audio/match.wav', peak: 0.6);
+
+  // Tiles rattle into a pile and out again, as long as the shuffle on screen.
+  // Its own random numbers leave the music as it is.
+  final rattle = Random(8);
+  final shuffle = Track(1.25);
+  for (final (from, to, knocks) in [(0.05, 0.5, 15), (0.62, 1.08, 13)]) {
+    for (var i = 0; i < knocks; i++) {
+      shuffle.knock(
+        850 + 750 * rattle.nextDouble(),
+        0.35 + 0.65 * rattle.nextDouble(),
+        at: from + (to - from) * (i + rattle.nextDouble()) / knocks,
+      );
+    }
+  }
+  shuffle
+    ..addRoom(0.25)
+    ..save('assets/audio/shuffle.wav', peak: 0.45);
 
   final win = Track(3.2);
   for (final (i, step) in [4, 7, 9, 11, 14, 16, 18].indexed) {

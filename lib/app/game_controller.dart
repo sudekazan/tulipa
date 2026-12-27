@@ -64,6 +64,10 @@ class GameController extends ChangeNotifier {
 
   int? _hintedTileId;
 
+  /// How often the board was shuffled. The screen shows each time.
+  int get shuffles => _shuffles;
+  int _shuffles = 0;
+
   bool get isDaily => day != null;
 
   /// Tiles that glow: the hint, or the first match of the very first level.
@@ -120,6 +124,7 @@ class GameController extends ChangeNotifier {
 
   void shuffle() {
     if (!canShuffleBoard) return;
+    _shuffles++;
     // Shuffling does not have to be the same for everyone, only winnable.
     final seed = DateTime.now().microsecondsSinceEpoch;
     _change(shuffleBoard(_state, SeededRandom(seed)));

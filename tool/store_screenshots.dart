@@ -114,6 +114,18 @@ void main() {
       await _save(tester, '$language/x-story');
     });
 
+    _draw('$language: karıştırma', (tester) async {
+      final phone = await open(tester, 92);
+      await phone.tap(play);
+      await tester.tap(find.text(language == 'tr' ? 'Karıştır' : 'Shuffle'));
+      await tester.pump();
+      for (var i = 1; i <= 12; i++) {
+        await tester.pump(const Duration(milliseconds: 90));
+        await _save(tester, '$language/x-shuffle-$i');
+      }
+      await phone.wait();
+    });
+
     for (final level in [25, 35, 45, 58]) {
       _draw('$language: zemin $level', (tester) async {
         final phone = await open(tester, level);

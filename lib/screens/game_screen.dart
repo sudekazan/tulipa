@@ -218,7 +218,10 @@ class _GameScreenState extends State<GameScreen> {
 
   void _shuffle() {
     if (_game.canShuffleBoard) {
-      _forAd('shuffle', _game.shuffle);
+      _forAd('shuffle', () {
+        _services.feedback.play(GameEvent.shuffle);
+        _game.shuffle();
+      });
     } else {
       _tell(AppLocalizations.of(context).shuffleUseless);
     }

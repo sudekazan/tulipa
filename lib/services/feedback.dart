@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../app/settings.dart';
 
-enum GameEvent { tile, match, win, lose }
+enum GameEvent { tile, match, shuffle, win, lose }
 
 /// Sound, music and vibration, as far as the settings allow them.
 abstract class GameFeedback {
@@ -71,7 +71,7 @@ class DeviceFeedback implements GameFeedback {
       switch (event) {
         case GameEvent.tile:
           HapticFeedback.selectionClick();
-        case GameEvent.match:
+        case GameEvent.match || GameEvent.shuffle:
           HapticFeedback.mediumImpact();
         case GameEvent.win:
           HapticFeedback.heavyImpact();

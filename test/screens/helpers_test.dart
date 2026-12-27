@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tulipa/app/progress.dart';
+import 'package:tulipa/game/level_generator.dart';
 import 'package:tulipa/services/ads.dart';
+import 'package:tulipa/services/feedback.dart';
 import 'package:tulipa/widgets/game_board.dart';
 import 'package:tulipa/widgets/tile_view.dart';
 
@@ -65,6 +67,82 @@ void main() {
       expect(find.textContaining('Geri al ya da baştan'), findsOneWidget);
       await phone.tap('Karıştır');
       expect(phone.ads.rewardedShown, 0);
+    });
+  });
+
+  group('Karıştırma', () {
+    Finder face(int id) => find.descendant(
+      of: find.byKey(ValueKey('tile-$id')),
+      matching: find.byType(TileView),
+    );
+    List<Offset> places(WidgetTester tester, int count) => [
+      for (var id = 0; id < count; id++) tester.getCenter(face(id)),
+    ];
+    List<Object> motifs(WidgetTester tester, int count) => [
+      for (var id = 0; id < count; id++)
+        tester.widget<TileView>(face(id)).motif,
+    ];
+
+    testWidgets('taşlar ortada toplanır, yeni motiflerle yerine döner', (
+      tester,
+    ) async {
+      final phone = await TestPhone.start(tester, level: 12);
+      await phone.tap('Oyna');
+      final count = generateLevel(12).length;
+      final placesBefore = places(tester, count);
+      final motifsBefore = motifs(tester, count);
+      double spread(List<Offset> all) {
+        final center = all.reduce((a, b) => a + b) / count.toDouble();
+        return all.fold(0.0, (sum, place) => sum + (place - center).distance);
+      }
+
+      await tester.tap(find.text('Karıştır'));
+      await phone.wait(100);
+      expect(motifs(tester, count), motifsBefore);
+      await phone.wait(400);
+      expect(spread(places(tester, count)), lessThan(spread(placesBefore) / 2));
+
+      // Tiles cannot be picked while they fly.
+      await tester.tap(
+        find.byKey(const ValueKey('tile-0')),
+        warnIfMissed: false,
+      );
+      await phone.wait(1000);
+      expect(phone.progress.savedLevelGame(12)!.tray, isEmpty);
+
+      expect(places(tester, count), placesBefore);
+      expect(motifs(tester, count), isNot(motifsBefore));
+      expect(motifs(tester, count), [
+        for (var id = 0; id < count; id++)
+          phone.progress
+              .savedLevelGame(12)!
+              .board
+              .firstWhere((tile) => tile.id == id)
+              .motif,
+      ]);
+      expect(
+        phone.feedback.events.where((e) => e == GameEvent.shuffle),
+        hasLength(1),
+      );
+      await phone.tapTile(0);
+      expect(phone.progress.savedLevelGame(12)!.tray, hasLength(1));
+    });
+
+    testWidgets('hareketi azalt açıksa taşlar yerinden oynamaz', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      final phone = await TestPhone.start(tester, level: 12);
+      await phone.tap('Oyna');
+      final count = generateLevel(12).length;
+      final placesBefore = places(tester, count);
+      final motifsBefore = motifs(tester, count);
+      await tester.tap(find.text('Karıştır'));
+      await phone.wait(500);
+      expect(places(tester, count), placesBefore);
+      await phone.wait(1000);
+      expect(motifs(tester, count), isNot(motifsBefore));
     });
   });
 

@@ -60,7 +60,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - **Koleksiyon:** 16 kart, açılmamışlar gölge. Karta dokununca kısa hikâyesi açılır, metinler kaynaktan doğrulandı.
 - **Ayarlar:** Müzik, ses, titreşim, bildirim, dil, gizlilik ve reklam izni.
 - **İlk açılış:** 1. bölümün içinde, parlayan 3 taş ve sırayla üç kısa cümleyle alıştırma.
-- **His:** Taş çubuğa kayarak iner, üçlü silinirken kısa ses ve titreşim gelir.
+- **His:** Taş çubuğa kayarak iner, üçlü silinirken kısa ses ve titreşim gelir. Karıştırınca taşlar ortada dönerek toplanır, ters dönüp yeni motiflerle yerine dağılır (`lib/widgets/shuffle_motion.dart`).
 - **Bildirim:** Kapalı başlar, ilk günlük bulmacadan sonra bir kez teklif edilir, açılırsa günde en fazla bir hatırlatma.
 - **Ses:** Sakin ney veya kanun müziği. Yalnızca ticari kullanıma uygun lisanslı sesler.
 

@@ -6,9 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import '../app/backdrop.dart';
 import '../app/game_controller.dart';
 import '../game/game_state.dart';
+import '../game/motif.dart';
 import '../game/tile.dart';
 import '../l10n/app_localizations.dart';
 import 'motif_info.dart';
+import 'shuffle_motion.dart';
 import 'tile_view.dart';
 import 'tray_display.dart';
 
@@ -40,7 +42,8 @@ class GameBoard extends StatefulWidget {
   State<GameBoard> createState() => _GameBoardState();
 }
 
-class _GameBoardState extends State<GameBoard> {
+class _GameBoardState extends State<GameBoard>
+    with SingleTickerProviderStateMixin {
   late GameState _shown = widget.controller.state;
   late TrayDisplay _tray = TrayDisplay(_shown);
   final _timers = <Timer>{};
@@ -48,9 +51,21 @@ class _GameBoardState extends State<GameBoard> {
   /// How often each covered tile was tapped. Each tap shakes it once.
   final _coveredTaps = <int, int>{};
 
+  late final _shuffle = AnimationController(
+    vsync: this,
+    duration: ShuffleMotion.duration,
+    // The board stays readable for people who turned animations off.
+    animationBehavior: AnimationBehavior.preserve,
+  );
+  int _shufflesShown = 0;
+
+  /// The motifs from before the shuffle that is on the screen right now.
+  Map<int, Motif> _motifsBefore = const {};
+
   @override
   void initState() {
     super.initState();
+    _shufflesShown = widget.controller.shuffles;
     widget.controller.addListener(_update);
   }
 
@@ -61,6 +76,8 @@ class _GameBoardState extends State<GameBoard> {
     oldWidget.controller.removeListener(_update);
     widget.controller.addListener(_update);
     _cancelTimers();
+    _endShuffle();
+    _shufflesShown = widget.controller.shuffles;
     _shown = widget.controller.state;
     _tray = TrayDisplay(_shown);
   }
@@ -69,6 +86,7 @@ class _GameBoardState extends State<GameBoard> {
   void dispose() {
     widget.controller.removeListener(_update);
     _cancelTimers();
+    _shuffle.dispose();
     super.dispose();
   }
 
@@ -83,12 +101,28 @@ class _GameBoardState extends State<GameBoard> {
     final next = widget.controller.state;
     setState(() {
       if (identical(next, _shown)) return;
+      if (widget.controller.shuffles != _shufflesShown) {
+        _shufflesShown = widget.controller.shuffles;
+        _startShuffle();
+      }
       final match = _tray.update(_shown, next);
       _shown = next;
       if (match.isEmpty) return;
       _after(GameBoard.flyTime, () => widget.onMatchLanded?.call());
       _after(GameBoard.clearTime, () => setState(() => _tray.remove(match)));
     });
+  }
+
+  void _startShuffle() {
+    _motifsBefore = {for (final tile in _shown.board) tile.id: tile.motif};
+    _shuffle.forward(from: 0).whenComplete(() {
+      if (mounted) setState(_endShuffle);
+    });
+  }
+
+  void _endShuffle() {
+    _motifsBefore = const {};
+    _shuffle.reset();
   }
 
   void _tapCovered(int tileId) {
@@ -128,6 +162,7 @@ class _GameBoardState extends State<GameBoard> {
   List<Widget> _tiles(BuildContext context, _Layout layout) {
     final l10n = AppLocalizations.of(context);
     final glowing = widget.controller.glowingTileIds;
+    final shuffling = _motifsBefore.isNotEmpty;
     final playing = _shown.status == GameStatus.playing;
     // Lower layers first, so that higher tiles are drawn over them. Nothing
     // lies on a glowing tile, so it can go last and show its whole frame.
@@ -148,42 +183,55 @@ class _GameBoardState extends State<GameBoard> {
       bool covered = false,
       bool clearing = false,
       bool inTray = false,
-    }) => AnimatedPositioned.fromRect(
-      key: ValueKey('tile-${tile.id}'),
-      rect: rect,
-      duration: GameBoard.flyTime,
-      curve: Curves.easeOutCubic,
-      // A tile on its way to the tray must not catch taps for those below it.
-      child: IgnorePointer(
-        ignoring: inTray,
-        child: Semantics(
-          button: open,
-          enabled: open,
-          label: covered
-              ? l10n.coveredTile(tile.motif.title(l10n))
-              : tile.motif.title(l10n),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: open
-                ? () => widget.onPick(tile.id)
-                : covered && playing
-                ? () => _tapCovered(tile.id)
-                : null,
-            child: _Shake(
-              count: _coveredTaps[tile.id] ?? 0,
-              child: _Vanish(
-                active: clearing,
-                child: TileView(
-                  motif: tile.motif,
-                  covered: covered,
-                  glowing: open && glowing.contains(tile.id),
+    }) {
+      final before = _motifsBefore[tile.id];
+      Widget face(Motif motif) => TileView(
+        motif: motif,
+        covered: covered,
+        glowing: open && glowing.contains(tile.id),
+      );
+      return AnimatedPositioned.fromRect(
+        key: ValueKey('tile-${tile.id}'),
+        rect: rect,
+        duration: GameBoard.flyTime,
+        curve: Curves.easeOutCubic,
+        // A tile on its way to the tray must not catch taps for those below it.
+        child: IgnorePointer(
+          // Nobody can aim at a tile that is being shuffled.
+          ignoring: inTray || shuffling,
+          child: Semantics(
+            button: open,
+            enabled: open,
+            label: covered
+                ? l10n.coveredTile(tile.motif.title(l10n))
+                : tile.motif.title(l10n),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: open
+                  ? () => widget.onPick(tile.id)
+                  : covered && playing
+                  ? () => _tapCovered(tile.id)
+                  : null,
+              child: _Shake(
+                count: _coveredTaps[tile.id] ?? 0,
+                child: _Vanish(
+                  active: clearing,
+                  child: before == null || inTray
+                      ? face(tile.motif)
+                      : ShuffleMotion(
+                          animation: _shuffle,
+                          seed: tile.id,
+                          toCenter: layout.boardCenter - rect.center,
+                          builder: (context, turned) =>
+                              face(turned ? tile.motif : before),
+                        ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    }
 
     return [
       for (final tile in board)
@@ -238,11 +286,13 @@ class _Layout {
     ].reduce(min);
 
     final height = _tileWidth * rows * TileView.aspect;
+    final boardTop =
+        (boardBottom + _margin - height + layers * _lift * _tileWidth) / 2;
     _origin = Offset(
       (size.width - _tileWidth * columns) / 2 - left * _tileWidth / Tile.size,
-      (boardBottom + _margin - height + layers * _lift * _tileWidth) / 2 -
-          top * _tileWidth * TileView.aspect / Tile.size,
+      boardTop - top * _tileWidth * TileView.aspect / Tile.size,
     );
+    boardCenter = Offset(_center, boardTop + height / 2);
   }
 
   static const _margin = 10.0;
@@ -254,6 +304,7 @@ class _Layout {
   static const _lift = 0.05;
 
   late final Rect trayBox;
+  late final Offset boardCenter;
   late final double _slotWidth;
   late final double _holdTop;
   late final double _center;
