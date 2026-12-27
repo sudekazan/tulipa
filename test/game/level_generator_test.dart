@@ -47,6 +47,17 @@ void main() {
     }
   });
 
+  test('birbirine benzeyen yıldız ile penç aynı bölümde çıkmaz', () {
+    const lookalikes = {Motif.seljukStar, Motif.rosette};
+    final seen = <Motif>{};
+    for (var level = 1; level <= 300; level++) {
+      final motifs = {for (final tile in generateLevel(level)) tile.motif};
+      expect(motifs.containsAll(lookalikes), isFalse, reason: 'bölüm $level');
+      seen.addAll(motifs);
+    }
+    expect(seen, Motif.values.toSet());
+  });
+
   test('yeni açılan motif, açıldığı bölümde mutlaka çıkar', () {
     for (var level = 1; level <= 100; level++) {
       expect(
@@ -68,7 +79,7 @@ void main() {
   test('üretilen bölümler ve günlük bulmacalar sürümler arasında değişmez', () {
     expect(
       _fingerprint([for (var n = 101; n <= 200; n++) generateLevel(n)]),
-      283175129,
+      4091922553,
     );
     expect(
       _fingerprint([

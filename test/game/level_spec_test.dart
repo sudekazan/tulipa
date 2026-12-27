@@ -119,6 +119,16 @@ void main() {
     );
   });
 
+  test('zor bölümler 20den 100e kadar her 10 bölümde bir gelir', () {
+    expect(
+      [
+        for (var level = 1; level <= 200; level++)
+          if (isHardLevel(level)) level,
+      ],
+      [20, 30, 40, 50, 60, 70, 80, 90, 100],
+    );
+  });
+
   test('geçersiz bölüm numarası reddedilir', () {
     expect(() => LevelSpec.forLevel(0), throwsRangeError);
   });

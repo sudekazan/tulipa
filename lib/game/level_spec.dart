@@ -33,6 +33,11 @@ int lastUnlockAt(int level) =>
 /// The level from which the daily puzzle can be played.
 const dailyUnlockLevel = 6;
 
+/// Every tenth level is clearly harder than the ones around it. The player is
+/// told, and celebrates more after winning. Level 10 is too early for that, and
+/// after level 100 all levels are hard.
+bool isHardLevel(int level) => level >= 20 && level <= 100 && level % 10 == 0;
+
 extension MotifUnlock on Motif {
   /// The first level this motif appears in.
   int get unlockLevel =>
