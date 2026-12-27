@@ -198,27 +198,50 @@ class _LanguageMenu extends StatelessWidget {
 }
 
 /// Never part of the released app, so its text is not translated.
-class _LevelPicker extends StatelessWidget {
+class _LevelPicker extends StatefulWidget {
   const _LevelPicker();
+
+  @override
+  State<_LevelPicker> createState() => _LevelPickerState();
+}
+
+class _LevelPickerState extends State<_LevelPicker> {
+  final _number = TextEditingController();
+
+  @override
+  void dispose() {
+    _number.dispose();
+    super.dispose();
+  }
+
+  void _go() {
+    final level = int.tryParse(_number.text) ?? 0;
+    if (level < 1) return;
+    Services.of(context).progress.jumpTo(level);
+    Navigator.pop(context);
+  }
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 16),
     child: _Group([
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: TextField(
-          keyboardType: TextInputType.number,
-          textInputAction: TextInputAction.done,
-          decoration: const InputDecoration(
-            labelText: 'Bölüme git (yalnızca deneme)',
-          ),
-          onSubmitted: (text) {
-            final level = int.tryParse(text) ?? 0;
-            if (level < 1) return;
-            Services.of(context).progress.jumpTo(level);
-            Navigator.pop(context);
-          },
+        padding: const EdgeInsets.fromLTRB(16, 4, 12, 8),
+        child: Row(
+          spacing: 12,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _number,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Bölüme git (yalnızca deneme)',
+                ),
+              ),
+            ),
+            // The number keyboard of the iPhone has no key to finish with.
+            FilledButton(onPressed: _go, child: const Text('Git')),
+          ],
         ),
       ),
     ]),

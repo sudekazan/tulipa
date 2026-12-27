@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tulipa/game/level_generator.dart';
 import 'package:tulipa/widgets/celebration.dart';
 
@@ -95,4 +96,16 @@ void main() {
     expect(phone.settings.reminder, isTrue);
     expect(phone.reminders.scheduled!.title, contains('Taşların'));
   });
+
+  // flutter test --dart-define=LEVEL_PICKER=true test/screens/other_screens_test.dart
+  testWidgets('deneme sürümünde seçilen bölüme gidilir', (tester) async {
+    final phone = await TestPhone.start(tester, level: 3);
+    await phone.tap('Ayarlar');
+    await tester.enterText(find.byType(TextField), '31');
+    await phone.tap('Git');
+    expect(find.text('Bölüm 31'), findsOneWidget);
+    await phone.tap('Oyna');
+    await phone.tap('Devam');
+    expect(find.text('Bölüm 31'), findsOneWidget);
+  }, skip: !const bool.fromEnvironment('LEVEL_PICKER'));
 }
