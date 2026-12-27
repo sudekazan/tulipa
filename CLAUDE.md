@@ -98,7 +98,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 | 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
 
 ## Açık sorular (sırası gelince Sude'ye sor)
-- Yeni zorluk telefonda nasıl hissettiriyor? Basit deneme botu 1-5'i %98, 6-15'i %64, 16-30'u %55, 31-50'yi %51, 51-70'i %35, 71-100'ü %28, 161-200'ü %5 kazandı. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
+- Zorluğu Sude onayladı, yeni oyuncularla da denenecek. Basit deneme botu 1-5'i %98, 6-15'i %64, 16-30'u %55, 31-50'yi %51, 51-70'i %35, 71-100'ü %28, 161-200'ü %5 kazandı. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
 - **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
 
 ## Son kararlar
@@ -111,7 +111,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 26.12.2026: 100. bölümden sonra zorluk dalgalı: her 10 bölümde 60 taştan 96'ya tırmanır, sonra yeniden başlar.
 - 27.12.2026: `PLAN.md`'deki yedi öneri kabul edildi: yazılı alıştırma, ücretsiz ilk ipucu, günlüğün 5. bölümden sonra açılması, günlükte 10 motif, yumuşak zorluk, değişen zemin, 8 yeni motif. 7 yuva kaldı.
 - 27.12.2026: Zemin renklerini ve motif hikâyelerini Claude yazdı, Sude değiştirebilir.
-- 27.12.2026: Sude 77 ve 100'ü telefonda oynadı, kolay buldu. 101'den sonrası kademeli zorlaştırıldı, ilk 100 bölüm aynı kaldı.
+- 27.12.2026: Sude 77 ve 100'ü telefonda oynadı, kolay buldu. 101'den sonrası kademeli zorlaştırıldı, ilk 100 bölüm aynı kaldı. 170'i zor buldu, öyle olması gerektiğini söyledi: zorluk böyle kalıyor.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
 - Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.
