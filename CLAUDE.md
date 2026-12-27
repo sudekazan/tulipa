@@ -112,6 +112,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 27.12.2026: `PLAN.md`'deki yedi öneri kabul edildi: yazılı alıştırma, ücretsiz ilk ipucu, günlüğün 5. bölümden sonra açılması, günlükte 10 motif, yumuşak zorluk, değişen zemin, 8 yeni motif. 7 yuva kaldı.
 - 27.12.2026: Zemin renklerini ve motif hikâyelerini Claude yazdı, Sude değiştirebilir.
 - 27.12.2026: Sude 77 ve 100'ü telefonda oynadı, kolay buldu. 101'den sonrası kademeli zorlaştırıldı, ilk 100 bölüm aynı kaldı. 170'i zor buldu, öyle olması gerektiğini söyledi: zorluk böyle kalıyor.
+- 27.12.2026: Alıştırma "7 yer dolarsa kaybedersin" der, üçlüden sonra Geri al "üçlü geri alınmaz" yazar, duraklat menüsünde müzik ve ses anahtarı var, "Baştan başla" hamle varsa sorar.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
 - Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.

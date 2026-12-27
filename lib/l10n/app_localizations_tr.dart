@@ -150,6 +150,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restart => 'Baştan başla';
 
   @override
+  String get restartQuestion => 'Baştan başlansın mı?';
+
+  @override
+  String get restartInfo => 'Şimdiye kadarki hamlelerin silinir.';
+
+  @override
+  String get restartCancel => 'Vazgeç';
+
+  @override
   String get home => 'Ana ekran';
 
   @override
@@ -301,7 +310,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lessonMatch => 'Aynı üç taş silinir';
 
   @override
-  String get lessonFull => '7 yer dolarsa bölüm biter';
+  String get lessonFull => '7 yer dolarsa kaybedersin';
 
   @override
   String get coveredTip => 'Önce üstündeki taşı kaldır.';
@@ -311,6 +320,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get undoNeedsTile => 'önce taş al';
+
+  @override
+  String get undoNotAfterMatch => 'üçlü geri alınmaz';
 
   @override
   String get noUndosLeft => 'hak bitti';

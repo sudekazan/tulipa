@@ -7,6 +7,7 @@ import '../app/game_controller.dart';
 import '../app/level_goal.dart';
 import '../app/reminding.dart';
 import '../app/services.dart';
+import '../app/settings.dart';
 import '../app/theme.dart';
 import '../game/game_state.dart';
 import '../game/level_spec.dart';
@@ -245,17 +246,29 @@ class _GameScreenState extends State<GameScreen> {
   Future<void> _pause() async {
     final choice = await showDialog<_PauseChoice>(
       context: context,
-      builder: (context) => const _PauseMenu(),
+      builder: (context) => _PauseMenu(_services.settings),
     );
     if (!mounted) return;
     switch (choice) {
       case _PauseChoice.restart:
-        _restart();
+        await _askRestart();
       case _PauseChoice.home:
         Navigator.pop(context);
       case null:
         break;
     }
+  }
+
+  /// Starts over, but asks first when there are moves to lose.
+  Future<void> _askRestart() async {
+    if (_game.state.board.length < _game.tiles.length) {
+      final yes = await showDialog<bool>(
+        context: context,
+        builder: (context) => const _RestartQuestion(),
+      );
+      if (!mounted || !(yes ?? false)) return;
+    }
+    _restart();
   }
 
   @override
@@ -389,9 +402,21 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  /// Whether the last move that cannot be undone cleared a match, rather than
+  /// set tiles aside after the tray was full.
+  bool get _justMatched {
+    final GameState(:board, :tray, :hold) = _game.state;
+    final justContinued =
+        hold.length == GameState.continueSize &&
+        tray.length == GameState.trayCapacity - GameState.continueSize;
+    final left = board.length + tray.length + hold.length;
+    return left < _game.tiles.length && !justContinued;
+  }
+
   /// How many undos are left, or why the button does not work now.
   String _undoText(AppLocalizations l10n) => switch (_game.state) {
     GameState(undosLeft: 0) => l10n.noUndosLeft,
+    GameState(canUndo: false) when _justMatched => l10n.undoNotAfterMatch,
     GameState(canUndo: false) => l10n.undoNeedsTile,
     GameState(:final undosLeft) => l10n.undosLeft(undosLeft),
   };
@@ -435,39 +460,36 @@ class _GameScreenState extends State<GameScreen> {
         const SizedBox(height: 16),
         GoalView(LevelGoal.afterWinning(level), justWon: true),
       ],
-      const SizedBox(height: 20),
-      // The room is kept, so the card does not jump when the button comes.
-      AnimatedOpacity(
-        opacity: _phase == _Phase.won ? 1 : 0,
+      // The card grows when the way on appears, so it never looks half empty.
+      AnimatedSize(
         duration: const Duration(milliseconds: 250),
-        child: ExcludeSemantics(
-          excluding: _phase != _Phase.won,
-          child: IgnorePointer(
-            ignoring: _phase != _Phase.won,
-            child: level == null
-                ? GameButton.primary(label: l10n.home, onPressed: _leaveDaily)
-                : GameButton.primary(
-                    label: l10n.nextLevel,
-                    onPressed: _nextLevel,
-                  ),
-          ),
-        ),
+        curve: Curves.easeOutCubic,
+        alignment: Alignment.topCenter,
+        child: _phase != _Phase.won
+            ? const SizedBox(width: double.infinity)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 20),
+                  if (level == null)
+                    GameButton.primary(label: l10n.home, onPressed: _leaveDaily)
+                  else ...[
+                    GameButton.primary(
+                      label: l10n.nextLevel,
+                      onPressed: _nextLevel,
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.inkSoft,
+                        minimumSize: const Size(48, 48),
+                      ),
+                      child: Text(l10n.home),
+                    ),
+                  ],
+                ],
+              ),
       ),
-      if (level != null)
-        AnimatedOpacity(
-          opacity: _phase == _Phase.won ? 1 : 0,
-          duration: const Duration(milliseconds: 250),
-          child: TextButton(
-            onPressed: _phase == _Phase.won
-                ? () => Navigator.pop(context)
-                : null,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.inkSoft,
-              minimumSize: const Size(48, 48),
-            ),
-            child: Text(l10n.home),
-          ),
-        ),
     ];
   }
 
@@ -637,7 +659,9 @@ class _Message extends StatelessWidget {
 enum _PauseChoice { restart, home }
 
 class _PauseMenu extends StatelessWidget {
-  const _PauseMenu();
+  const _PauseMenu(this.settings);
+
+  final Settings settings;
 
   @override
   Widget build(BuildContext context) {
@@ -645,7 +669,25 @@ class _PauseMenu extends StatelessWidget {
     return GameCard(
       children: [
         CardTitle(l10n.paused),
-        const SizedBox(height: 20),
+        const SizedBox(height: 10),
+        ListenableBuilder(
+          listenable: settings,
+          builder: (context, _) => Column(
+            children: [
+              SettingSwitch(
+                l10n.music,
+                value: settings.music,
+                onChanged: (on) => settings.music = on,
+              ),
+              SettingSwitch(
+                l10n.sound,
+                value: settings.sound,
+                onChanged: (on) => settings.sound = on,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
         GameButton.primary(
           label: l10n.resume,
           onPressed: () => Navigator.pop(context),
@@ -661,6 +703,33 @@ class _PauseMenu extends StatelessWidget {
           label: l10n.home,
           color: AppColors.tileEdge,
           onPressed: () => Navigator.pop(context, _PauseChoice.home),
+        ),
+      ],
+    );
+  }
+}
+
+class _RestartQuestion extends StatelessWidget {
+  const _RestartQuestion();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return GameCard(
+      children: [
+        CardTitle(l10n.restartQuestion),
+        const SizedBox(height: 8),
+        CardText(l10n.restartInfo),
+        const SizedBox(height: 20),
+        GameButton.primary(
+          label: l10n.restart,
+          onPressed: () => Navigator.pop(context, true),
+        ),
+        const SizedBox(height: 10),
+        GameButton(
+          label: l10n.restartCancel,
+          color: AppColors.tileEdge,
+          onPressed: () => Navigator.pop(context, false),
         ),
       ],
     );

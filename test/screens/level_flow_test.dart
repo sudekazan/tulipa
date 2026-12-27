@@ -23,10 +23,10 @@ void main() {
     expect(find.text('Aynı üç taş silinir'), findsOneWidget);
     await phone.playTiles(3, 6);
     await phone.wait();
-    expect(find.text('7 yer dolarsa bölüm biter'), findsOneWidget);
+    expect(find.text('7 yer dolarsa kaybedersin'), findsOneWidget);
     await phone.playTiles(6, 9);
     await phone.wait();
-    expect(find.text('7 yer dolarsa bölüm biter'), findsNothing);
+    expect(find.text('7 yer dolarsa kaybedersin'), findsNothing);
     await phone.playTiles(9, generateLevel(1).length);
     await phone.wait(Celebration.duration.inMilliseconds + 1500);
     expect(find.text('1. bölüm tamam'), findsOneWidget);
@@ -52,7 +52,8 @@ void main() {
     await phone.tapTile(tiles.length - 1);
     await phone.wait(Celebration.duration.inMilliseconds + 1500);
     expect(phone.ads.interstitialsAfter, [7]);
-    expect(find.text('Sonraki bölüm').hitTestable(), findsNothing);
+    // The card shows no empty room where the button will be.
+    expect(find.text('Sonraki bölüm'), findsNothing);
 
     phone.ads.openInterstitial!.complete();
     await phone.wait();
@@ -75,5 +76,50 @@ void main() {
     await phone.tap('Ana ekran');
     await phone.tap('Oyna');
     expect(find.text('Yeni motif'), findsNothing);
+  });
+
+  group('Duraklat', () {
+    testWidgets('müzik ve ses oyundan çıkmadan kapatılır', (tester) async {
+      final phone = await TestPhone.start(tester, level: 7);
+      await phone.tap('Oyna');
+      await tester.tap(find.byTooltip('Duraklat'));
+      await phone.wait();
+      await phone.tap('Müzik');
+      await phone.tap('Ses efektleri');
+      expect(phone.settings.music, isFalse);
+      expect(phone.settings.sound, isFalse);
+      await phone.tap('Oyuna dön');
+      await phone.tapTile(0);
+      expect(phone.progress.savedLevelGame(7)!.tray, hasLength(1));
+    });
+
+    testWidgets('baştan başlamadan önce sorar', (tester) async {
+      final phone = await TestPhone.start(tester, level: 7);
+      await phone.tap('Oyna');
+      await phone.tapTile(0);
+
+      await tester.tap(find.byTooltip('Duraklat'));
+      await phone.wait();
+      await phone.tap('Baştan başla');
+      expect(find.text('Baştan başlansın mı?'), findsOneWidget);
+      await phone.tap('Vazgeç');
+      expect(phone.progress.savedLevelGame(7)!.tray, hasLength(1));
+
+      await tester.tap(find.byTooltip('Duraklat'));
+      await phone.wait();
+      await phone.tap('Baştan başla');
+      await phone.tap('Baştan başla');
+      expect(phone.progress.savedLevelGame(7)!.tray, isEmpty);
+    });
+
+    testWidgets('hiç taş alınmadıysa sormaz', (tester) async {
+      final phone = await TestPhone.start(tester, level: 7);
+      await phone.tap('Oyna');
+      await tester.tap(find.byTooltip('Duraklat'));
+      await phone.wait();
+      await phone.tap('Baştan başla');
+      expect(find.text('Baştan başlansın mı?'), findsNothing);
+      expect(find.text('Duraklatıldı'), findsNothing);
+    });
   });
 }

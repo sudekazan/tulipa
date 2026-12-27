@@ -136,6 +136,19 @@ void main() {
       });
     }
 
+    _draw('$language: duraklat ve geri al', (tester) async {
+      final phone = await open(tester, 7);
+      await phone.tap(play);
+      await phone.playTiles(0, 12);
+      await phone.wait();
+      await _save(tester, '$language/x-undo');
+      await tester.tap(find.byIcon(Icons.pause_rounded));
+      await phone.wait();
+      await _save(tester, '$language/x-pause');
+      await phone.tap(language == 'tr' ? 'Baştan başla' : 'Start over');
+      await _save(tester, '$language/x-restart');
+    });
+
     _draw('$language: yeni motif', (tester) async {
       final phone = await open(tester, 16);
       await phone.tap(play);

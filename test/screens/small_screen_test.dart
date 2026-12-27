@@ -38,6 +38,20 @@ void main() {
         expect(box.right, lessThanOrEqualTo(320));
         expect(box.width, greaterThan(38));
       }
+
+      await phone.tapTile(0);
+      await tester.tap(find.byTooltip(isTurkish ? 'Duraklat' : 'Pause'));
+      await phone.wait();
+      final restart = find.text(isTurkish ? 'Baştan başla' : 'Start over');
+      await tester.ensureVisible(restart);
+      await tester.tap(restart);
+      await phone.wait();
+      final cancel = find.text(isTurkish ? 'Vazgeç' : 'Keep playing');
+      await tester.ensureVisible(cancel);
+      await tester.pump();
+      await tester.tap(cancel);
+      await phone.wait();
+      expect(phone.progress.savedLevelGame(100)!.tray, hasLength(1));
     });
   }
 }

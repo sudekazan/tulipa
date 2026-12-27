@@ -54,22 +54,22 @@ class SettingsScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     children: [
                       _Group([
-                        _Switch(
+                        SettingSwitch(
                           l10n.music,
                           value: settings.music,
                           onChanged: (on) => settings.music = on,
                         ),
-                        _Switch(
+                        SettingSwitch(
                           l10n.sound,
                           value: settings.sound,
                           onChanged: (on) => settings.sound = on,
                         ),
-                        _Switch(
+                        SettingSwitch(
                           l10n.vibration,
                           value: settings.vibration,
                           onChanged: (on) => settings.vibration = on,
                         ),
-                        _Switch(
+                        SettingSwitch(
                           l10n.reminder,
                           info: l10n.reminderInfo,
                           value: settings.reminder,
@@ -145,29 +145,6 @@ class _Group extends StatelessWidget {
     borderRadius: BorderRadius.circular(18),
     clipBehavior: Clip.antiAlias,
     child: Column(children: children),
-  );
-}
-
-class _Switch extends StatelessWidget {
-  const _Switch(
-    this.label, {
-    this.info,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final String? info;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) => SwitchListTile.adaptive(
-    title: Text(label),
-    subtitle: info == null ? null : Text(info!),
-    value: value,
-    activeTrackColor: AppColors.background,
-    onChanged: onChanged,
   );
 }
 

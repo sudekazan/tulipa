@@ -335,6 +335,24 @@ abstract class AppLocalizations {
   /// **'Start over'**
   String get restart;
 
+  /// No description provided for @restartQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over now?'**
+  String get restartQuestion;
+
+  /// No description provided for @restartInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your moves so far will be lost.'**
+  String get restartInfo;
+
+  /// No description provided for @restartCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get restartCancel;
+
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -632,7 +650,7 @@ abstract class AppLocalizations {
   /// No description provided for @lessonFull.
   ///
   /// In en, this message translates to:
-  /// **'If all 7 places fill up, the level ends'**
+  /// **'If all 7 places fill up, you lose'**
   String get lessonFull;
 
   /// No description provided for @coveredTip.
@@ -652,6 +670,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'pick a tile first'**
   String get undoNeedsTile;
+
+  /// No description provided for @undoNotAfterMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'a match stays'**
+  String get undoNotAfterMatch;
 
   /// No description provided for @noUndosLeft.
   ///

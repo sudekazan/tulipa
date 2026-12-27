@@ -188,6 +188,27 @@ void main() {
     expect(find.text('hak bitti'), findsOneWidget);
   });
 
+  testWidgets('üçlüden sonra Geri al, üçlünün geri gelmediğini yazar', (
+    tester,
+  ) async {
+    final phone = await TestPhone.start(tester, level: 7);
+    await phone.tap('Oyna');
+    var id = 0;
+    int left() {
+      final state = phone.progress.savedLevelGame(7)!;
+      return state.board.length + state.tray.length;
+    }
+
+    do {
+      await phone.tapTile(id++);
+    } while (left() == generateLevel(7).length);
+    expect(find.text('üçlü geri alınmaz'), findsOneWidget);
+    expect(find.text('önce taş al'), findsNothing);
+
+    await phone.tapTile(id);
+    expect(find.text('3 hak'), findsOneWidget);
+  });
+
   testWidgets('koyu taş seçilmez, sebebi yalnızca ilk seferinde yazar', (
     tester,
   ) async {

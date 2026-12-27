@@ -150,6 +150,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restart => 'Start over';
 
   @override
+  String get restartQuestion => 'Start over now?';
+
+  @override
+  String get restartInfo => 'Your moves so far will be lost.';
+
+  @override
+  String get restartCancel => 'Keep playing';
+
+  @override
   String get home => 'Home';
 
   @override
@@ -301,7 +310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessonMatch => 'Three of the same disappear';
 
   @override
-  String get lessonFull => 'If all 7 places fill up, the level ends';
+  String get lessonFull => 'If all 7 places fill up, you lose';
 
   @override
   String get coveredTip => 'Take the tile on top of it first.';
@@ -311,6 +320,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undoNeedsTile => 'pick a tile first';
+
+  @override
+  String get undoNotAfterMatch => 'a match stays';
 
   @override
   String get noUndosLeft => 'none left';

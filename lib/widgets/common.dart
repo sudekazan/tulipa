@@ -221,6 +221,31 @@ class CardText extends StatelessWidget {
   );
 }
 
+/// A setting that can be switched on and off.
+class SettingSwitch extends StatelessWidget {
+  const SettingSwitch(
+    this.label, {
+    super.key,
+    this.info,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String? info;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => SwitchListTile.adaptive(
+    title: Text(label),
+    subtitle: info == null ? null : Text(info!),
+    value: value,
+    activeTrackColor: AppColors.background,
+    onChanged: onChanged,
+  );
+}
+
 /// The top bar of the collection, settings and privacy screens.
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader(this.title, {super.key});
