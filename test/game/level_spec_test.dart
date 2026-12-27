@@ -102,6 +102,23 @@ void main() {
     }
   });
 
+  test('100. bölümden sonra zorluk kademeli artar, 161de tavana ulaşır', () {
+    for (var level = 1; level <= 100; level++) {
+      expect(LevelSpec.forLevel(level).hideMatches, 0, reason: 'bölüm $level');
+    }
+    expect(LevelSpec.forDaily(DateTime(2027, 1, 5)).hideMatches, 0);
+
+    final ends = [for (var n = 110; n <= 200; n += 10) LevelSpec.forLevel(n)];
+    expect(
+      [for (final spec in ends) spec.hideMatches],
+      [40, 50, 60, 70, 80, 90, 100, 100, 100, 100],
+    );
+    expect(
+      [for (final spec in ends) spec.motifCount],
+      [11, 11, 12, 12, 13, 13, 14, 14, 14, 14],
+    );
+  });
+
   test('geçersiz bölüm numarası reddedilir', () {
     expect(() => LevelSpec.forLevel(0), throwsRangeError);
   });

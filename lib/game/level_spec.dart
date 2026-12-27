@@ -54,6 +54,7 @@ class LevelSpec {
     required this.motifPool,
     required this.trayLimit,
     this.newMotifs = const [],
+    this.hideMatches = 0,
   });
 
   factory LevelSpec.forLevel(int level) {
@@ -95,7 +96,7 @@ class LevelSpec {
         layers: 4,
         trayLimit: 5,
       ),
-      _ => _wave((level - 1) % _waveLength),
+      _ => _wave((level - 101) ~/ _waveLength, (level - 1) % _waveLength),
     };
   }
 
@@ -129,6 +130,10 @@ class LevelSpec {
   /// order it was made in.
   final int trayLimit;
 
+  /// How often, in percent, a tile is put where it was still covered when the
+  /// tile it matches was picked. The higher, the fewer matches lie open.
+  final int hideMatches;
+
   static LevelSpec _unlocked(
     int level,
     int first,
@@ -150,15 +155,19 @@ class LevelSpec {
     );
   }
 
-  /// After level 100 every ten levels climb from 60 tiles to 96.
-  static LevelSpec _wave(int step) {
+  /// After level 100 every ten levels climb from 60 tiles to 96. Each [wave]
+  /// hides more matches and has more motifs than the one before, up to the
+  /// seventh, which starts at level 161.
+  static LevelSpec _wave(int wave, int step) {
     final tileCount = 3 * _between(20, 32, step, _waveLength - 1);
+    final height = wave < 6 ? wave : 6;
     return LevelSpec(
       tileCount: tileCount,
       layers: 4,
-      motifCount: _between(9, 11, step, _waveLength - 1),
+      motifCount: _between(9, 11, step, _waveLength - 1) + height ~/ 2,
       motifPool: Motif.values,
       trayLimit: tileCount >= 75 ? 5 : 4,
+      hideMatches: 40 + 10 * height,
     );
   }
 

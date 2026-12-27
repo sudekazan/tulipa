@@ -37,8 +37,9 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 | 6-30 | 9-10 | 3 | 36-54 |
 | 31-70 | 9-10 | 4 | 54-72 |
 | 71-100 | 10-11 | 4 | 75-96 |
+| 101+ | 9-11'den 12-14'e | 4 | her 10 bölümde 60'tan 96'ya |
 
-- **Üretici:** Dolu tahtayı açık taşları tek tek kaldırarak boşaltır, motifleri bu sıraya göre üçer dağıtır. Bu sırada çubuk hiç dolmaz: 1-70'te en fazla 4, 71-100'de en fazla 5 taş birikir.
+- **Üretici:** Dolu tahtayı açık taşları tek tek kaldırarak boşaltır, motifleri bu sıraya göre üçer dağıtır. Bu sırada çubuk hiç dolmaz: 1-70'te en fazla 4, 71-100'de en fazla 5 taş birikir. 101'den sonra eş taşları üst üste gizler (`hideMatches`): 101'de %40, her 10 bölümde 10 artar, 161'de %100 olup orada kalır.
 - Aynı bölüm numarası her telefonda aynı bölümü verir. Rastgelelik için uygulama içinde yazılmış sabit sayı üreteci kullan, `dart:math` `Random` kullanma.
 - En az 12 tahta şablonu. İlk 100 bölüm önceden üretilip dosya olarak konur, sonrasını aynı üretici sürdürür.
 - Günlük bulmaca tarihten üretilir, herkese aynıdır, sunucu yoktur. Üst üste gün sayısı görünür, gün kaçınca sıfırlanır. 5. bölüm bitince açılır, yalnızca 6. bölüme kadar açılan 10 motifi kullanır.
@@ -97,7 +98,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 | 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
 
 ## Açık sorular (sırası gelince Sude'ye sor)
-- Yeni zorluk telefonda nasıl hissettiriyor? Basit deneme botu 1-5'i %98, 6-15'i %64, 16-30'u %55, 31-50'yi %51, 51-70'i %35, 71-100'ü %28 kazandı. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
+- Yeni zorluk telefonda nasıl hissettiriyor? Basit deneme botu 1-5'i %98, 6-15'i %64, 16-30'u %55, 31-50'yi %51, 51-70'i %35, 71-100'ü %28, 161-200'ü %5 kazandı. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
 - **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
 
 ## Son kararlar
@@ -110,6 +111,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 26.12.2026: 100. bölümden sonra zorluk dalgalı: her 10 bölümde 60 taştan 96'ya tırmanır, sonra yeniden başlar.
 - 27.12.2026: `PLAN.md`'deki yedi öneri kabul edildi: yazılı alıştırma, ücretsiz ilk ipucu, günlüğün 5. bölümden sonra açılması, günlükte 10 motif, yumuşak zorluk, değişen zemin, 8 yeni motif. 7 yuva kaldı.
 - 27.12.2026: Zemin renklerini ve motif hikâyelerini Claude yazdı, Sude değiştirebilir.
+- 27.12.2026: Sude 77 ve 100'ü telefonda oynadı, kolay buldu. 101'den sonrası kademeli zorlaştırıldı, ilk 100 bölüm aynı kaldı.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
 - Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.

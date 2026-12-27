@@ -28,6 +28,9 @@ bool isTraySafe(MotifCounts tray, {int limit = GameState.trayCapacity - 1}) {
 ///
 /// Returns the tiles in the order they came off. Picking them in that order
 /// wins, with tiles [inHold] picked in between where needed.
+///
+/// [hideMatches] is how often, in percent, a tile goes where it was still
+/// covered when the tile it matches came off.
 List<Tile> dealMotifs({
   required List<Tile> board,
   required MotifCounts onBoard,
@@ -35,12 +38,15 @@ List<Tile> dealMotifs({
   MotifCounts? tray,
   MotifCounts? inHold,
   int trayLimit = GameState.trayCapacity - 1,
+  int hideMatches = 0,
 }) {
   final trayNow = {...tray ?? countMotifs(const [])};
   final boardLeft = {...onBoard};
   final holdLeft = {...inHold ?? countMotifs(const [])};
   final remaining = [...board];
   final dealt = <Tile>[];
+  // The tiles that were open when a motif last came off.
+  final openAtLast = <Motif, Set<int>>{};
 
   while (remaining.isNotEmpty) {
     final choices = [
@@ -52,6 +58,7 @@ List<Tile> dealMotifs({
     ];
     final (:motif, :source) = choices[random.nextInt(choices.length)];
     source[motif] = source[motif]! - 1;
+    final hasMatchInTray = trayNow[motif]! > 0;
     trayNow[motif] = _afterPick(trayNow, motif)[motif]!;
 
     if (identical(source, boardLeft)) {
@@ -59,7 +66,21 @@ List<Tile> dealMotifs({
         for (final tile in remaining)
           if (!remaining.any((other) => other.covers(tile))) tile,
       ];
-      final tile = open[random.nextInt(open.length)];
+      var places = open;
+      // Without hiding no random number is drawn, so easier levels stay as
+      // they were.
+      if (hideMatches > 0 && hasMatchInTray) {
+        final before = openAtLast[motif] ?? const {};
+        final hidden = [
+          for (final tile in open)
+            if (!before.contains(tile.id)) tile,
+        ];
+        if (hidden.isNotEmpty && random.nextInt(100) < hideMatches) {
+          places = hidden;
+        }
+      }
+      openAtLast[motif] = {for (final tile in open) tile.id};
+      final tile = places[random.nextInt(places.length)];
       remaining.remove(tile);
       dealt.add(tile.copyWith(motif: motif));
     }

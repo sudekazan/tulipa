@@ -68,7 +68,7 @@ void main() {
   test('üretilen bölümler ve günlük bulmacalar sürümler arasında değişmez', () {
     expect(
       _fingerprint([for (var n = 101; n <= 200; n++) generateLevel(n)]),
-      3940241737,
+      283175129,
     );
     expect(
       _fingerprint([
@@ -76,6 +76,35 @@ void main() {
       ]),
       1463687533,
     );
+  });
+
+  test('100. bölümden sonra eş taşlar daha çok gizlenir', () {
+    // How often a match was already open when the copy before it was picked.
+    double openMatches(int from, int to) {
+      var open = 0;
+      var all = 0;
+      for (var level = from; level <= to; level++) {
+        var state = GameState.start(generateLevel(level));
+        final last = <Motif, Set<int>>{};
+        for (var id = 0; state.status == GameStatus.playing; id++) {
+          final motif = state.board.firstWhere((t) => t.id == id).motif;
+          if (state.tray.any((t) => t.motif == motif)) {
+            all++;
+            if (last[motif]!.contains(id)) open++;
+          }
+          last[motif] = {for (final t in state.pickableTiles) t.id};
+          state = state.pick(id);
+        }
+      }
+      return open / all;
+    }
+
+    final before = openMatches(91, 100);
+    final start = openMatches(101, 110);
+    final top = openMatches(161, 170);
+    expect(start, lessThan(before));
+    expect(top, lessThan(start));
+    expect(top, lessThan(before / 2));
   });
 
   test('ilk bölüm açıkta duran bir üçlüyle başlar', () {

@@ -50,6 +50,7 @@ List<Tile> _generate(LevelSpec spec, BoardShape shape, SeededRandom random) {
         motifs[i ~/ GameState.matchSize % motifs.length],
     ]),
     trayLimit: spec.trayLimit,
+    hideMatches: spec.hideMatches,
     random: random,
   );
   return [for (final (i, tile) in order.indexed) tile.copyWith(id: i)];
