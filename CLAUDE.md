@@ -8,7 +8,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
 
 ## Durum
-1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. `PLAN.md`'nin 1-3. aşamaları yapıldı. 27.12.2026'da iPhone 11'de zorluk, sesler, karıştırma efekti, kaldığı yerden devam, test reklamları ve uçak modu onaylandı. Android'de derlenmedi. Kalan: 8 yeni motifin çizimleri (Sude), birkaç kişiyle deneme, yayın. Sude'nin yapacakları: `store/yayin-listesi.md`.
+1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. `PLAN.md`'nin 1-3. aşamaları yapıldı. 27.12.2026'da iPhone 11'de zorluk, sesler, karıştırma efekti, kaldığı yerden devam, test reklamları ve uçak modu onaylandı. Android'de derlenmedi. Yayın planı: `store/yayin-plani.md` (kabul edildi, 1. aşamanın kodu yazıldı, telefonda denenmedi). Kalan: Sude'nin hesapları ve destek adresi, birkaç kişiyle deneme, yayın.
 
 ## Değişmez kurallar
 - Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
@@ -40,6 +40,8 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 | 101+ | 9-11'den 12-14'e | 4 | her 10 bölümde 60'tan 96'ya |
 
 - **Üretici:** Dolu tahtayı açık taşları tek tek kaldırarak boşaltır, motifleri bu sıraya göre üçer dağıtır. Bu sırada çubuk hiç dolmaz: 1-70'te en fazla 4, 71-100'de en fazla 5 taş birikir. 101'den sonra eş taşları üst üste gizler (`hideMatches`): 101'de %40, her 10 bölümde 10 artar, 161'de %100 olup orada kalır.
+- **Denge:** İlk 100 bölümün her biri için `tool/balance_levels.dart` birçok dağıtımdan hedef zorluğa en yakınını seçer, seçim `lib/game/level_variants.dart` içindedir. 20'den 100'e her 10. bölüm zor bölümdür (`isHardLevel`): başlıkta yazar, kazanınca altın yapraklı kutlama çıkar.
+- Selçuklu yıldızı ile penç birbirine benzediği için aynı bölümde çıkmaz.
 - Aynı bölüm numarası her telefonda aynı bölümü verir. Rastgelelik için uygulama içinde yazılmış sabit sayı üreteci kullan, `dart:math` `Random` kullanma.
 - En az 12 tahta şablonu. İlk 100 bölüm önceden üretilip dosya olarak konur, sonrasını aynı üretici sürdürür.
 - Günlük bulmaca tarihten üretilir, herkese aynıdır, sunucu yoktur. Üst üste gün sayısı görünür, gün kaçınca sıfırlanır. 5. bölüm bitince açılır, yalnızca 6. bölüme kadar açılan 10 motifi kullanır.
@@ -47,7 +49,8 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 **Motiflerin açıldığı bölümler:** 1: lale, Selçuklu yıldızı, nar, koçboynuzu, göz, su yolu · 6: karanfil, çintemani, elibelinde, servi · 16: penç, hayat ağacı · 24: kuş · 31: muska · 40: hançer yaprağı · 55: pıtrak. Bölümdeki motif sayısı açılan motif sayısından azdır, yeni açılan motif o bölümde mutlaka çıkar. Yeni motif açılınca adını ve anlamını gösteren kart çıkar, koleksiyona eklenir.
 
 ## Reklamlar
-- **Geçiş reklamı:** Yalnızca bölüm kazanılınca, kısa kutlamadan sonra ve "Sonraki bölüm" düğmesi görünmeden önce. İlk 5 bölümde yok, iki reklam arası en az 3 dakika. Yüklenmediyse sessizce atlanır.
+- **Geçiş reklamı:** Yalnızca bölüm kazanılınca, kısa kutlamadan sonra ve "Sonraki bölüm" düğmesi görünmeden önce. İlk 5 bölümde yok, iki reklam arası en az 3 dakika. Yüklenmediyse sessizce atlanır. Reklam kapandığını bildirmezse oyun takılmaz (`ad_wait.dart`).
+- **Puan isteme:** 15. bölümden sonraki ilk kazanmada bir kez, geçiş reklamının yerine.
 - **Ödüllü reklam:** Yalnızca oyuncu düğmeye basınca. Ödül düğmede yazar, 3 dakikalık süreyi yeniden başlatır. Ödül yalnızca sağlayıcı ödül olayını bildirince verilir. İpucu ve karıştırmanın yapılabilir olduğu reklamdan önce kontrol edilir.
 - Uygulama açılışında, bölüm ortasında ve kaybetme sonrasında kendiliğinden reklam çıkmaz.
 - İnternet yoksa oyun çalışır, ödüllü düğme "internet gerekli" yazar. Reklam yüklenmediyse "Şu an reklam yok" yazar.
@@ -84,7 +87,9 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - **Ses, titreşim, hatırlatma, ölçüm:** `lib/services/`. Sesleri `dart run tool/generate_sounds.dart` üretir, dış kayıt yok.
 - **Ekran resimleri:** `flutter test tool/store_screenshots.dart` simülatörsüz çizer. iOS Simulator açma, bilgisayarı yoruyor.
 
-Ölçüm: bölüm başlama, kazanma, kaybetme, reklam izleme. Kişiyi tanımlayan veri toplanmaz. Aptabase yalnızca öneri, eklemeden önce sor. Şimdilik `LocalAnalytics` hiçbir yere veri göndermez.
+Ölçüm: bölüm başlama, kazanma, kaybetme, baştan başlama, geçiş ve ödüllü reklam. Kişiyi tanımlayan veri toplanmaz. Aptabase yalnızca `--dart-define=APTABASE_KEY=...` ile derlenince çalışır, yoksa hiçbir yere veri gitmez. Anahtar koda yazılmaz.
+
+Sürüm numarası `pubspec.yaml` ile `lib/app/version.dart` içinde aynı olmalı, test bunu denetler.
 
 ## Aşamalar
 | # | Aşama | Bitti sayılması için |
@@ -98,7 +103,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 | 7 | Yayın: simge, mağaza görselleri, açıklamalar, gizlilik politikası, app-ads.txt, TestFlight | App Store incelemesine gönderilmeye hazırdır |
 
 ## Açık sorular (sırası gelince Sude'ye sor)
-- Zorluğu Sude onayladı, yeni oyuncularla da denenecek. Basit deneme botu 1-5'i %98, 6-15'i %64, 16-30'u %55, 31-50'yi %51, 51-70'i %35, 71-100'ü %28, 161-200'ü %5 kazandı. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
+- Zorluğu Sude onayladı, yeni oyuncularla da denenecek. Basit deneme botu 1-5'i %98 kazanıyor, sonra oran 6'da %81'den 99'da %23'e düzenli iniyor, zor bölümlerde bunun yarısı. 161-200'ü %5 kazanıyor. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
 - **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
 
 ## Son kararlar
@@ -112,6 +117,7 @@ Flutter; ayrı oyun motoru ve sunucu yok, ilerleme telefonda saklanır. Parçala
 - 27.12.2026: `PLAN.md`'deki yedi öneri kabul edildi: yazılı alıştırma, ücretsiz ilk ipucu, günlüğün 5. bölümden sonra açılması, günlükte 10 motif, yumuşak zorluk, değişen zemin, 8 yeni motif. 7 yuva kaldı.
 - 27.12.2026: Zemin renklerini ve motif hikâyelerini Claude yazdı, Sude değiştirebilir.
 - 27.12.2026: Sude 77 ve 100'ü telefonda oynadı, kolay buldu. 101'den sonrası kademeli zorlaştırıldı, ilk 100 bölüm aynı kaldı. 170'i zor buldu, öyle olması gerektiğini söyledi: zorluk böyle kalıyor.
+- 27.12.2026: `store/yayin-plani.md`'deki 10 öneri kabul edildi: ilk 100 bölüm dengelendi, yıldız ile penç ayrıldı, ölçüm Aptabase, puan bir kez istenir, 8 yeni motif güncellemeye kaldı, site Firebase Hosting'de, sürüm 1.0.0, Çin ve Vietnam dışında bütün ülkeler, 1.0'da satın alma yok.
 - 27.12.2026: Alıştırma "7 yer dolarsa kaybedersin" der, üçlüden sonra Geri al "üçlü geri alınmaz" yazar, duraklat menüsünde müzik ve ses anahtarı var, "Baştan başla" hamle varsa sorar.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):

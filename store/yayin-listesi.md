@@ -1,4 +1,6 @@
-# Yayın listesi
+# Yayın listesi (eski)
+
+**Geçerli plan: [yayin-plani.md](yayin-plani.md).** Bu dosya yalnızca eski işaretler için duruyor.
 
 Kod tarafı test reklamlarıyla hazır. Aşağıdakiler Sude'nin hesaplarını ya da kararını istiyor.
 
