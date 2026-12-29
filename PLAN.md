@@ -1,6 +1,6 @@
 # Tulipa iyileştirme planı
 
-27.12.2026 tarihli kullanıcı değerlendirmesindeki bütün maddeleri kapsar. **Durum (27.12.2026):** Yedi öneri kabul edildi. 1, 2 ve 3. aşamanın kodu bitti, testleri geçti, telefonda henüz denenmedi. 4. aşama çizimleri, 5. aşama Sude'nin denemesini bekliyor.
+27.12.2026 tarihli kullanıcı değerlendirmesindeki bütün maddeleri kapsar. **Durum (27.12.2026):** Yedi öneri kabul edildi. 1, 2 ve 3. aşamanın kodu bitti, testleri geçti. Zorluk, sesler, karıştırma efekti, kaldığı yerden devam, test reklamları ve uçak modu 27.12.2026'da iPhone 11'de denendi. Zorluk aynı gün yeniden dengelendi, yeni hâli telefonda denenmedi. 4. aşama yayından sonraya kaldı, 5. aşamada başka kişilerin denemesi bekleniyor. Açık işler [GitHub Issues'ta](https://github.com/sudekazan/tulipa/issues).
 
 Tırnak içindeki metinler öneridir. Onaylanınca İngilizceleriyle birlikte çeviri dosyalarına girer.
 
@@ -91,7 +91,7 @@ Kod testleriyle görülemeyen her şey burada:
 
 ## Aşama 6: Yayın
 
-`store/yayin-listesi.md` geçerlidir. Mağaza görselleri ve metinleri, değişen ekranlara göre yenilenir.
+`store/yayin-plani.md` geçerlidir. Mağaza görselleri ve metinleri, değişen ekranlara göre yenilenir.
 
 ## Sıra
 

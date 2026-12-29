@@ -8,7 +8,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - Mağaza adı: "Tulipa: Tile Match Puzzle" (EN), "Tulipa: Taş Eşleştirme" (TR)
 
 ## Durum
-1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. `PLAN.md`'nin 1-3. aşamaları yapıldı. 27.12.2026'da iPhone 11'de zorluk, sesler, karıştırma efekti, kaldığı yerden devam, test reklamları ve uçak modu onaylandı. Android'de derlenmedi. Yayın planı: `store/yayin-plani.md` (kabul edildi, 1. aşamanın kodu yazıldı, telefonda denenmedi). Kalan: Sude'nin hesapları ve destek adresi, birkaç kişiyle deneme, yayın.
+1-6. aşamaların kodu yazıldı, 7. aşamanın taslakları hazır. `PLAN.md`'nin 1-3. aşamaları yapıldı. 27.12.2026'da iPhone 11'de zorluk, sesler, karıştırma efekti, kaldığı yerden devam, test reklamları ve uçak modu onaylandı. Android'de derlenmedi. Yayın planı: `store/yayin-plani.md` (kabul edildi, 1. aşamanın kodu yazıldı, telefonda denenmedi). Açık işler GitHub Issues'ta, yayından önce gerekenler "iPhone 1.0" başlığında.
 
 ## Değişmez kurallar
 - Tulipa adı, üçlü lale logosu ve 16 motifin çizimi kesin. Verilen SVG ve PNG dosyalarını olduğu gibi kullan, yeniden çizme.
@@ -119,6 +119,7 @@ Sürüm numarası `pubspec.yaml` ile `lib/app/version.dart` içinde aynı olmal�
 - 27.12.2026: Sude 77 ve 100'ü telefonda oynadı, kolay buldu. 101'den sonrası kademeli zorlaştırıldı, ilk 100 bölüm aynı kaldı. 170'i zor buldu, öyle olması gerektiğini söyledi: zorluk böyle kalıyor.
 - 27.12.2026: `store/yayin-plani.md`'deki 10 öneri kabul edildi: ilk 100 bölüm dengelendi, yıldız ile penç ayrıldı, ölçüm Aptabase, puan bir kez istenir, 8 yeni motif güncellemeye kaldı, site Firebase Hosting'de, sürüm 1.0.0, Çin ve Vietnam dışında bütün ülkeler, 1.0'da satın alma yok.
 - 27.12.2026: Alıştırma "7 yer dolarsa kaybedersin" der, üçlüden sonra Geri al "üçlü geri alınmaz" yazar, duraklat menüsünde müzik ve ses anahtarı var, "Baştan başla" hamle varsa sorar.
+- 29.12.2026: Kapsam donduruldu. 1.0'a kadar yeni özellik eklenmez, açık işler GitHub Issues'ta tutulur.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
 - Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.

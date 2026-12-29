@@ -1,6 +1,6 @@
 # Yayın listesi (eski)
 
-**Geçerli plan: [yayin-plani.md](yayin-plani.md).** Bu dosya yalnızca eski işaretler için duruyor.
+**Geçerli plan: [yayin-plani.md](yayin-plani.md).** Açık işler [GitHub Issues'ta](https://github.com/sudekazan/tulipa/issues). Bu dosya yalnızca eski işaretler için duruyor, yeni iş eklenmez.
 
 Kod tarafı test reklamlarıyla hazır. Aşağıdakiler Sude'nin hesaplarını ya da kararını istiyor.
 
@@ -31,10 +31,11 @@ Kod tarafı test reklamlarıyla hazır. Aşağıdakiler Sude'nin hesaplarını y
 - [x] İpucu, Karıştır ve Devam et reklamlarını dene: ödül reklam bitince gelmeli. (27.12.2026, test reklamlarıyla)
 - [x] Uçak modunda dene: oyun açılmalı, ödüllü düğmeler "internet gerekli" yazmalı. (27.12.2026)
 - [ ] Eski ve küçük ekranlı bir iPhone'da akıcılığa bak.
-- [ ] Sürüm numarasını belirle, arşivle, TestFlight'a yükle.
+- [x] Sürüm numarasını belirle: 1.0.0. (27.12.2026)
+- [ ] Arşivle, TestFlight'a yükle.
 
 ## Ölçüm
-- [ ] Servis seç (öneri: Aptabase). Olaylar kodda hazır, `lib/services/analytics.dart` şimdilik hiçbir yere veri göndermiyor.
+- [x] Servis seç: Aptabase. (27.12.2026) Kodu hazır, anahtar verilmeden derlenince hiçbir yere veri gitmiyor.
 
 ## Android'den önce
 - [ ] İmza anahtarı ve uyarlanabilir simge.
