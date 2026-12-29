@@ -7,6 +7,7 @@ Yalnızca tasarım belgesindeki özelliklerden yazıldı. Karakter sınırları 
 - **Ad (30):** Tulipa: Tile Match Puzzle
 - **Alt başlık (30):** Calm puzzles, Turkish motifs
 - **Anahtar kelimeler (100):** triple,tiles,matching,relaxing,brain,zen,offline,kilim,tulip,mahjong,daily,mosaic,casual
+- **Tanıtım metni (170):** Match three tiles and uncover motifs from Turkish tile art and kilim weaving, at your own pace. No timer, no lives, nothing to buy.
 
 **Açıklama**
 
@@ -21,6 +22,7 @@ HOW TO PLAY
 
 WHAT IS INSIDE
 • 100 levels, then new ones that keep coming
+• A hard level every ten levels, from level 20 to 100
 • A daily puzzle, the same for everyone
 • 16 motifs to discover, each with its traditional meaning
 • Every level can be won without helpers and without watching an ad
@@ -35,6 +37,7 @@ Tulipa is free and has nothing to buy. Ads appear only after a finished level, n
 - **Ad (30):** Tulipa: Taş Eşleştirme
 - **Alt başlık (30):** Çini ve kilim motifli bulmaca
 - **Anahtar kelimeler (100):** üçlü,eşleştirme,taş,sakin,zeka,internetsiz,lale,mahjong,günlük,motif,dinlendirici,oyun
+- **Tanıtım metni (170):** Aynı üç taşı eşleştir, çini ve kilim motiflerini kendi hızında keşfet. Süre yok, can yok, satın alınacak bir şey yok.
 
 **Açıklama**
 
@@ -49,6 +52,7 @@ NASIL OYNANIR
 
 OYUNDA NELER VAR
 • 100 bölüm ve sonrasında gelmeye devam eden yenileri
+• 20. bölümden 100. bölüme kadar her on bölümde bir zor bölüm
 • Herkes için aynı olan günlük bulmaca
 • Geleneksel anlamlarıyla keşfedilecek 16 motif
 • Her bölüm yardımcı kullanmadan ve reklam izlemeden kazanılabilir
@@ -60,4 +64,4 @@ Tulipa ücretsiz ve içinde satın alınacak bir şey yok. Reklam yalnızca böl
 
 ## Görseller
 
-`store/screenshots/en` ve `store/screenshots/tr`: 1320 × 2868 piksel (6,9 inç iPhone). Yenilemek için: `flutter test tool/store_screenshots.dart`
+`store/screenshots/en` ve `store/screenshots/tr`: 1320 × 2868 piksel (6,9 inç iPhone), saydamlık kanalı yok. Yenilemek için: `flutter test tool/store_screenshots.dart`
