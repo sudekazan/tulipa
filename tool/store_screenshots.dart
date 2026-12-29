@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' as ui;
+import 'dart:typed_data';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -195,20 +195,73 @@ void _draw(String name, WidgetTesterCallback body) =>
       }
     });
 
-Future<void> _save(WidgetTester tester, String name) =>
-    tester.runAsync(() async {
-      final boundary = tester.renderObject<RenderRepaintBoundary>(
-        find.byType(RepaintBoundary).first,
-      );
-      final image = await boundary.toImage(pixelRatio: 3);
-      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      // Pictures that are only for checking stay out of the store folder.
-      final isStore = !name.split('/').last.startsWith('x-');
-      final folder = isStore ? 'store/screenshots' : 'build/screenshots';
-      final file = File('$folder/$name.png');
-      file.parent.createSync(recursive: true);
-      file.writeAsBytesSync(bytes!.buffer.asUint8List());
-    });
+Future<void> _save(WidgetTester tester, String name) => tester.runAsync(
+  () async {
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byType(RepaintBoundary).first,
+    );
+    final image = await boundary.toImage(pixelRatio: 3);
+    final pixels = await image.toByteData();
+    // Pictures that are only for checking stay out of the store folder.
+    final isStore = !name.split('/').last.startsWith('x-');
+    final folder = isStore ? 'store/screenshots' : 'build/screenshots';
+    final file = File('$folder/$name.png');
+    file.parent.createSync(recursive: true);
+    file.writeAsBytesSync(
+      _encodeOpaquePng(pixels!.buffer.asUint8List(), image.width, image.height),
+    );
+  },
+);
+
+/// A PNG without an alpha channel, so that it cannot cause trouble when it is
+/// uploaded to the App Store. Flutter's own encoder always adds one.
+Uint8List _encodeOpaquePng(Uint8List rgba, int width, int height) {
+  // Every row starts with its filter: 0, stored as is.
+  final rows = Uint8List(height * (1 + width * 3));
+  var to = 0;
+  for (var from = 0; from < rgba.length; from += 4) {
+    if (from % (width * 4) == 0) to++;
+    if (rgba[from + 3] != 255) throw StateError('The picture is see-through.');
+    rows[to++] = rgba[from];
+    rows[to++] = rgba[from + 1];
+    rows[to++] = rgba[from + 2];
+  }
+
+  final header = ByteData(13)
+    ..setUint32(0, width)
+    ..setUint32(4, height)
+    ..setUint8(8, 8) // Bits per color.
+    ..setUint8(9, 2); // Red, green and blue, no alpha.
+  final png = BytesBuilder()
+    ..add([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+  for (final (type, data) in [
+    ('IHDR', header.buffer.asUint8List()),
+    ('IDAT', ZLibEncoder(level: 9).convert(rows)),
+    ('IEND', const <int>[]),
+  ]) {
+    final body = [...ascii.encode(type), ...data];
+    png
+      ..add(_uint32(data.length))
+      ..add(body)
+      ..add(_uint32(_crc32(body)));
+  }
+  return png.takeBytes();
+}
+
+Uint8List _uint32(int value) =>
+    (ByteData(4)..setUint32(0, value)).buffer.asUint8List();
+
+/// The checksum that ends every part of a PNG.
+int _crc32(List<int> bytes) {
+  var crc = 0xFFFFFFFF;
+  for (final byte in bytes) {
+    crc ^= byte;
+    for (var bit = 0; bit < 8; bit++) {
+      crc = crc.isOdd ? (crc >> 1) ^ 0xEDB88320 : crc >> 1;
+    }
+  }
+  return crc ^ 0xFFFFFFFF;
+}
 
 Future<void> _loadImages(WidgetTester tester) async {
   final context = tester.element(find.byType(Scaffold).first);
