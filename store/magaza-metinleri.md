@@ -1,4 +1,6 @@
-# Mağaza metinleri (taslak, Sude onaylayacak)
+# Mağaza metinleri
+
+31.12.2026'da App Store Connect'e girildi. Burada değişen metin orada da değişmeli.
 
 Yalnızca tasarım belgesindeki özelliklerden yazıldı. Karakter sınırları App Store içindir.
 
@@ -64,4 +66,7 @@ Tulipa ücretsiz ve içinde satın alınacak bir şey yok. Reklam yalnızca böl
 
 ## Görseller
 
-`store/screenshots/en` ve `store/screenshots/tr`: 1320 × 2868 piksel (6,9 inç iPhone), saydamlık kanalı yok. Yenilemek için: `flutter test tool/store_screenshots.dart`
+1320 × 2868 piksel (6,9 inç iPhone), saydamlık kanalı yok. Yenilemek için: `flutter test tool/store_screenshots.dart`
+
+- `store/appstore/en` ve `store/appstore/tr`: başlıklı görseller, App Store'a yüklenenler. Başlıklar aracın başındaki `_posters` listesinde.
+- `store/screenshots/en` ve `store/screenshots/tr`: aynı ekranların başlıksız hâli.
