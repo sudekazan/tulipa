@@ -104,7 +104,7 @@ Sürüm numarası `pubspec.yaml` ile `lib/app/version.dart` içinde aynı olmal�
 
 ## Açık sorular (sırası gelince Sude'ye sor)
 - Zorluğu Sude onayladı, yeni oyuncularla da denenecek. Basit deneme botu 1-5'i %98 kazanıyor, sonra oran 6'da %81'den 99'da %23'e düzenli iniyor, zor bölümlerde bunun yarısı. 161-200'ü %5 kazanıyor. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
-- **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının App Store Connect ve TÜRKPATENT kontrolü, geliştirici sitesi adresi.
+- **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının TÜRKPATENT kontrolü (App Store Connect kaydı 31.12.2026'da açıldı), geliştirici sitesi adresi.
 
 ## Son kararlar
 - 26.12.2026: Bundle ID `com.sudekazan.tulipa`.
