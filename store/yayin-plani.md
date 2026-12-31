@@ -75,7 +75,7 @@ Basit deneme botunun kazanma oranı. Bot oyuncu değildir, yalnızca bölümleri
 ## Aşama 2: Hesaplar ve site
 
 ### App Store Connect kaydı
-27.12.2026'da bakıldı: `com.sudekazan.tulipa` için kayıt yok. En önce bu açılmalı, çünkü adın boş olup olmadığı burada anlaşılır.
+**Yapıldı (31.12.2026):** 1-3. adımlar bitti. Bundle ID kaydedildi, uygulama kaydı açıldı, "Tulipa: Tile Match Puzzle" adı kabul edildi. 4-6. adımlar duruyor.
 
 1. **[S]** Apple Developer > Identifiers: `com.sudekazan.tulipa` yoksa ekle.
 2. **[S]** App Store Connect > Uygulamalar > + > Yeni uygulama:
