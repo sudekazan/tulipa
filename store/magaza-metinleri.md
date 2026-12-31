@@ -69,4 +69,5 @@ Tulipa ücretsiz ve içinde satın alınacak bir şey yok. Reklam yalnızca böl
 1320 × 2868 piksel (6,9 inç iPhone), saydamlık kanalı yok. Yenilemek için: `flutter test tool/store_screenshots.dart`
 
 - `store/appstore/en` ve `store/appstore/tr`: başlıklı görseller, App Store'a yüklenenler. Başlıklar aracın başındaki `_posters` listesinde.
+- `store/appstore/header.png` (3840 × 1646) ve `store/appstore/search.png` (3840 × 2560): sayfa başlığı ve arama sonucu görselleri, iki dilde aynı. iOS 27'den itibaren görünür. Yenilemek için: `flutter test tool/store_artwork.dart`
 - `store/screenshots/en` ve `store/screenshots/tr`: aynı ekranların başlıksız hâli.

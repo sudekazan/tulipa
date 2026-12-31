@@ -104,7 +104,7 @@ Sürüm numarası `pubspec.yaml` ile `lib/app/version.dart` içinde aynı olmal�
 
 ## Açık sorular (sırası gelince Sude'ye sor)
 - Zorluğu Sude onayladı, yeni oyuncularla da denenecek. Basit deneme botu 1-5'i %98 kazanıyor, sonra oran 6'da %81'den 99'da %23'e düzenli iniyor, zor bölümlerde bunun yarısı. 161-200'ü %5 kazanıyor. Her taşı gören dikkatli bot 101-300'ü %96-100 kazanıyor. Bölüm seçici: `flutter run --release --dart-define=LEVEL_PICKER=true`, Ayarlar'ın altında.
-- **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının TÜRKPATENT kontrolü (App Store Connect kaydı 31.12.2026'da açıldı), geliştirici sitesi adresi.
+- **Yayından önce, Sude yapacak:** AdMob ödeme hesabı (olmazsa AppLovin gibi başka bir ağ), Tulipa adının TÜRKPATENT kontrolü (App Store Connect kaydı 31.12.2026'da açıldı).
 
 ## Son kararlar
 - 26.12.2026: Bundle ID `com.sudekazan.tulipa`.
@@ -120,6 +120,7 @@ Sürüm numarası `pubspec.yaml` ile `lib/app/version.dart` içinde aynı olmal�
 - 27.12.2026: `store/yayin-plani.md`'deki 10 öneri kabul edildi: ilk 100 bölüm dengelendi, yıldız ile penç ayrıldı, ölçüm Aptabase, puan bir kez istenir, 8 yeni motif güncellemeye kaldı, site Firebase Hosting'de, sürüm 1.0.0, Çin ve Vietnam dışında bütün ülkeler, 1.0'da satın alma yok.
 - 27.12.2026: Alıştırma "7 yer dolarsa kaybedersin" der, üçlüden sonra Geri al "üçlü geri alınmaz" yazar, duraklat menüsünde müzik ve ses anahtarı var, "Baştan başla" hamle varsa sorar.
 - 29.12.2026: Kapsam donduruldu. 1.0'a kadar yeni özellik eklenmez, açık işler GitHub Issues'ta tutulur.
+- 31.12.2026: Site Firebase yerine Sude'nin sunucusunda: tanıtım ve gizlilik `tulipa.sudenurkazan.com.tr` (`sudekazan` reposunun `tulipa/` klasörü), destek `sudenurkazan.com.tr`. `assets/legal` değişirse sitedeki sayfalar da değişir.
 
 Aşağıdakileri Sude "sorma, bitir" deyince Claude seçti, Sude değiştirebilir (26.12.2026):
 - Motifler tasarım PDF'indeki kayıpsız resimlerden saydam PNG olarak alındı, SVG bulunamadı. Simge 300 pikselden büyütüldü.

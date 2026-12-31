@@ -100,6 +100,8 @@ Basit deneme botunun kazanma oranı. Bot oyuncu değildir, yalnızca bölümleri
 4. Ödeme bilgilerinde uyarı var mı bak.
 
 ### Site
+**Yapıldı (31.12.2026):** Site Firebase yerine Sude'nin kendi sunucusunda. Sayfalar `sudekazan` reposunun `tulipa/` klasöründe, destek kişisel sitede. Eksik olan yalnızca Cloudflare'deki `tulipa` DNS kaydı.
+
 1. **[C]** Üç sayfa hazırlar: tanıtım, gizlilik politikası, destek. İngilizce ve Türkçe. Gizlilik metni `assets/legal` ile aynı olur.
 2. **[S]** `app-ads.txt` satırını AdMob'dan kopyalar.
 3. **[C]** Sude onaylayınca yayına koyar, adresleri tek tek açıp kontrol eder.
@@ -135,11 +137,12 @@ Bu sürümde test reklamları kalır. Deneyenler gerçek reklamlara dokunursa Ad
 | Anahtar kelimeler (100) | 88 | 86 | hazır |
 | Açıklama | hazır | hazır | Zor bölümler eklendi (29.12.2026) |
 | Tanıtım metni (isteğe bağlı) | hazır | hazır | girildi |
-| Destek adresi | siteden | siteden | [S] |
-| Pazarlama adresi | siteden | aynı adres | [S] |
-| Telif | "2027 Ad Soyad" | aynı | [S] |
+| Destek adresi | `https://sudenurkazan.com.tr` | aynı | girildi |
+| Pazarlama adresi | `https://tulipa.sudenurkazan.com.tr/` | aynı alan adı, `/tr.html` | girildi |
+| Gizlilik adresi | `https://sudenurkazan.com.tr/tulipa/privacy.html` | `/tulipa/gizlilik.html` | girildi |
+| Telif | "2026 Sude Kazan" | aynı | girildi |
 
-**Pazarlama adresini boş bırakma:** AdMob `app-ads.txt` dosyasını bu adresten bulur. İki dilde de aynı olmalı.
+**Pazarlama adresini boş bırakma:** AdMob `app-ads.txt` dosyasını bu adresten bulur. İki dilde de alan adı aynı olmalı.
 
 ### Görseller
 - **[C]** Ekranlar değişince yeniden çizilir: `flutter test tool/store_screenshots.dart`. Boyut 1320 × 2868, Apple'ın 6,9 inç ölçüsüne uyuyor.
@@ -151,7 +154,7 @@ Bu sürümde test reklamları kalır. Deneyenler gerçek reklamlara dokunursa Ad
 
 | Alan | Önerilen cevap |
 |---|---|
-| Kategori | Oyunlar > Bulmaca, ikinci: Masa oyunları |
+| Kategori | Oyunlar > Bulmaca, ikinci: Masa oyunları (girildi) |
 | Fiyat | Ücretsiz |
 | Ülkeler | K9 |
 | İçerik hakları | Motif çizimlerinin hakları sendeyse "üçüncü taraf içerik yok" |
@@ -159,26 +162,28 @@ Bu sürümde test reklamları kalır. Deneyenler gerçek reklamlara dokunursa Ad
 | Şifreleme | Sorulmaz, dosyada "yok" yazıyor |
 
 ### Yaş sınırı [S]
+**Girildi (31.12.2026), sonuç 4+.**
+
 - Reklam: **evet**.
 - Şiddet, kumar, yarışma, sohbet, kullanıcı içeriği, sınırsız internet: **hayır**.
 - Konum paylaşma ve tanışma (Kasım 2026'da eklendi): **hayır**.
 - "Çocuklar için" olarak işaretleme. Yaşı Apple cevaplardan hesaplar.
 
 ### Uygulama gizliliği
-Google'ın iOS için yayımladığı listeye göre:
+AdMob ve izin ekranı paketlerinin kendi gizlilik dosyalarına göre (31.12.2026). Aptabase'in saydığı olaylar "Ürün etkileşimi" içindedir.
 
-| Veri | Nerede kullanılır |
-|---|---|
-| Cihaz kimliği | Reklam, ölçüm |
-| Yaklaşık konum (IP'den) | Reklam |
-| Reklam verisi | Reklam, ölçüm |
-| Uygulama içi etkileşim | Reklam, ölçüm |
-| Çökme kayıtları | Ölçüm |
-| Performans verisi | Reklam, ölçüm |
+| Veri | Amaçlar | Kimliğe bağlı | Takip |
+|---|---|---|---|
+| Yaklaşık konum | Üçüncü taraf reklamı, geliştirici reklamı, analiz, uygulama işlevi | Evet | Hayır |
+| Cihaz kimliği | Üçüncü taraf reklamı, geliştirici reklamı, analiz | Evet | **Evet** |
+| Ürün etkileşimi | Üçüncü taraf reklamı, geliştirici reklamı, analiz, uygulama işlevi | Evet | Hayır |
+| Reklam verileri | Üçüncü taraf reklamı, geliştirici reklamı, analiz | Evet | Hayır |
+| Çökme verileri | Analiz | Hayır | Hayır |
+| Performans verileri | Üçüncü taraf reklamı, geliştirici reklamı, analiz, uygulama işlevi | Hayır | Hayır |
+| Diğer tanılama verileri | Üçüncü taraf reklamı, geliştirici reklamı, analiz | Hayır | Hayır |
 
 - Takip sorusu: **evet**, oyun takip izni istiyor.
-- **[C]** Hangi verinin kişiye bağlı ve takip amaçlı sayılacağını son sürümün Xcode gizlilik raporundan kontrol eder.
-- **[C]** Aptabase'in verisini tabloya ekler: uygulama içi etkileşim, yalnızca ölçüm, takip yok.
+- **[C]** Son sürümde tabloyu Xcode gizlilik raporuyla bir kez daha karşılaştırır.
 - **[S]** Cevapları girer.
 
 ### İnceleme notu
