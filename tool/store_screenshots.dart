@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tulipa/app/theme.dart';
 import 'package:tulipa/game/level_generator.dart';
 import 'package:tulipa/game/motif.dart';
 import 'package:tulipa/widgets/celebration.dart';
@@ -13,10 +16,70 @@ import 'package:tulipa/widgets/motif_info.dart';
 
 import '../test/screens/fakes.dart';
 
+/// The App Store pictures in page order: the screen, the title and the line
+/// under it.
+const _posters = {
+  'en': [
+    (
+      screen: '2-game',
+      title: 'Match three,\nclear the board',
+      detail: 'Tap the open tiles. Three of a kind disappear.',
+    ),
+    (
+      screen: '5-won',
+      title: 'No timer,\nno lives',
+      detail: 'Play at your own pace, even without internet.',
+    ),
+    (
+      screen: '4-collection',
+      title: 'Every motif\nhas a meaning',
+      detail: 'Discover 16 from Turkish tiles and kilims.',
+    ),
+    (
+      screen: '3-hard',
+      title: '100 levels,\nthen many more',
+      detail: 'Every level can be won without helpers.',
+    ),
+    (
+      screen: '1-home',
+      title: 'A new puzzle\nevery day',
+      detail: 'The daily puzzle is the same for everyone.',
+    ),
+  ],
+  'tr': [
+    (
+      screen: '2-game',
+      title: 'Üçünü eşleştir,\ntahtayı temizle',
+      detail: 'Açık taşlara dokun, aynı üç taş silinsin.',
+    ),
+    (
+      screen: '5-won',
+      title: 'Süre yok,\ncan yok',
+      detail: 'Kendi hızında oyna, internet olmasa da.',
+    ),
+    (
+      screen: '4-collection',
+      title: 'Her motifin\nbir anlamı var',
+      detail: 'Çini ve kilimlerden 16 motif keşfet.',
+    ),
+    (
+      screen: '3-hard',
+      title: '100 bölüm\nve devamı',
+      detail: 'Her bölüm yardımcı kullanmadan kazanılabilir.',
+    ),
+    (
+      screen: '1-home',
+      title: 'Her gün yeni\nbir bulmaca',
+      detail: 'Günlük bulmaca herkes için aynı.',
+    ),
+  ],
+};
+
 /// Draws the screens without a simulator, at the size the App Store asks for:
 /// `flutter test tool/store_screenshots.dart`
 ///
-/// The pictures go to `store/screenshots/<language>`.
+/// The plain screens go to `store/screenshots/<language>`, the ones with a
+/// title for the App Store page to `store/appstore/<language>`.
 void main() {
   setUpAll(_loadFonts);
 
@@ -195,23 +258,140 @@ void _draw(String name, WidgetTesterCallback body) =>
       }
     });
 
-Future<void> _save(WidgetTester tester, String name) => tester.runAsync(
-  () async {
-    final boundary = tester.renderObject<RenderRepaintBoundary>(
-      find.byType(RepaintBoundary).first,
-    );
-    final image = await boundary.toImage(pixelRatio: 3);
-    final pixels = await image.toByteData();
-    // Pictures that are only for checking stay out of the store folder.
-    final isStore = !name.split('/').last.startsWith('x-');
-    final folder = isStore ? 'store/screenshots' : 'build/screenshots';
-    final file = File('$folder/$name.png');
-    file.parent.createSync(recursive: true);
-    file.writeAsBytesSync(
+Future<void> _save(WidgetTester tester, String name) =>
+    tester.runAsync(() async {
+      final boundary = tester.renderObject<RenderRepaintBoundary>(
+        find.byType(RepaintBoundary).first,
+      );
+      final image = await boundary.toImage(pixelRatio: 3);
+      // Pictures that are only for checking stay out of the store folder.
+      final [language, screen] = name.split('/');
+      final isStore = !screen.startsWith('x-');
+      await _write(
+        image,
+        '${isStore ? 'store/screenshots' : 'build/screenshots'}/$name.png',
+      );
+      for (final (i, poster) in _posters[language]!.indexed) {
+        if (poster.screen != screen) continue;
+        await _write(
+          await _drawPoster(image, poster.title, poster.detail),
+          'store/appstore/$language/${i + 1}-${screen.substring(2)}.png',
+        );
+      }
+    });
+
+Future<void> _write(ui.Image image, String path) async {
+  final pixels = await image.toByteData();
+  File(path)
+    ..parent.createSync(recursive: true)
+    ..writeAsBytesSync(
       _encodeOpaquePng(pixels!.buffer.asUint8List(), image.width, image.height),
     );
-  },
-);
+}
+
+/// [screen] in a phone frame under a title, as large as [screen] itself.
+Future<ui.Image> _drawPoster(ui.Image screen, String title, String detail) {
+  final size = Size(screen.width.toDouble(), screen.height.toDouble());
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)
+    ..drawRect(Offset.zero & size, Paint()..color = AppColors.tileFace);
+  _drawStars(canvas, size, keepClear: const Rect.fromLTRB(60, 100, 1260, 560));
+
+  // The title keeps its place, whether it needs one line or two.
+  const titleArea = Rect.fromLTRB(80, 130, 1240, 420);
+  final titleText = _layOut(
+    title,
+    AppText.title.copyWith(fontSize: 118, height: 1.14, color: AppColors.brand),
+    titleArea.width,
+    maxLines: 2,
+  );
+  titleText.paint(
+    canvas,
+    titleArea.center - titleText.size.center(Offset.zero),
+  );
+  final detailText = _layOut(
+    detail,
+    const TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      fontSize: 46,
+      color: AppColors.inkSoft,
+    ),
+    titleArea.width,
+    maxLines: 1,
+  );
+  detailText.paint(canvas, Offset((size.width - detailText.width) / 2, 456));
+
+  const bezel = 20.0;
+  const width = 960.0;
+  final phone = Rect.fromLTWH(
+    (size.width - width) / 2,
+    610,
+    width,
+    width * size.height / size.width,
+  );
+  final shape = RRect.fromRectAndRadius(phone, const Radius.circular(96));
+  final frame = shape.inflate(bezel);
+  canvas
+    ..drawRRect(
+      frame.shift(const Offset(0, 24)),
+      Paint()
+        ..color = const Color(0x402E2620)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 36),
+    )
+    ..drawRRect(frame, Paint()..color = AppColors.ink)
+    ..clipRRect(shape)
+    ..drawImageRect(
+      screen,
+      Offset.zero & size,
+      phone,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+  return recorder.endRecording().toImage(screen.width, screen.height);
+}
+
+TextPainter _layOut(
+  String text,
+  TextStyle style,
+  double width, {
+  required int maxLines,
+}) {
+  final painter = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textAlign: TextAlign.center,
+    textDirection: TextDirection.ltr,
+    maxLines: maxLines,
+  )..layout(maxWidth: width);
+  if (painter.didExceedMaxLines) throw StateError('Too long: $text');
+  return painter;
+}
+
+/// The faint stars of the game's own background, in a colour for light paper.
+void _drawStars(Canvas canvas, Size size, {required Rect keepClear}) {
+  final paint = Paint()
+    ..color = AppColors.tileEdge.withValues(alpha: 0.35)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3.6;
+  const step = 192.0;
+  var odd = false;
+  for (var y = step / 4; y < size.height + step; y += step * 0.75) {
+    for (var x = odd ? step / 2 : 0.0; x < size.width + step; x += step) {
+      if (keepClear.contains(Offset(x, y))) continue;
+      for (final angle in [0.0, pi / 4]) {
+        canvas
+          ..save()
+          ..translate(x, y)
+          ..rotate(angle)
+          ..drawRect(
+            Rect.fromCenter(center: Offset.zero, width: 66, height: 66),
+            paint,
+          )
+          ..restore();
+      }
+    }
+    odd = !odd;
+  }
+}
 
 /// A PNG without an alpha channel, so that it cannot cause trouble when it is
 /// uploaded to the App Store. Flutter's own encoder always adds one.

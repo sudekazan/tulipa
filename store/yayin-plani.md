@@ -126,7 +126,7 @@ Bu sürümde test reklamları kalır. Deneyenler gerçek reklamlara dokunursa Ad
 ## Aşama 4: App Store Connect sayfası
 
 ### Metinler
-Taslaklar `magaza-metinleri.md` içinde. Uzunlukları sınırların altında.
+`magaza-metinleri.md` içinde. Ad, alt başlık, anahtar kelimeler, açıklama ve tanıtım metni 31.12.2026'da iki dilde girildi. Sürüm 1.0.0 ve elle yayımlama da ayarlandı.
 
 | Alan | İngilizce | Türkçe | Kim |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Taslaklar `magaza-metinleri.md` içinde. Uzunlukları sınırların altında.
 | Alt başlık (30) | 28 | 29 | hazır |
 | Anahtar kelimeler (100) | 88 | 86 | hazır |
 | Açıklama | hazır | hazır | Zor bölümler eklendi (29.12.2026) |
-| Tanıtım metni (isteğe bağlı) | taslak | taslak | [S] onaylar |
+| Tanıtım metni (isteğe bağlı) | hazır | hazır | girildi |
 | Destek adresi | siteden | siteden | [S] |
 | Pazarlama adresi | siteden | aynı adres | [S] |
 | Telif | "2027 Ad Soyad" | aynı | [S] |
@@ -144,8 +144,7 @@ Taslaklar `magaza-metinleri.md` içinde. Uzunlukları sınırların altında.
 ### Görseller
 - **[C]** Ekranlar değişince yeniden çizilir: `flutter test tool/store_screenshots.dart`. Boyut 1320 × 2868, Apple'ın 6,9 inç ölçüsüne uyuyor.
 - **[C]** Resimlerdeki saydamlık kanalı kaldırıldı, çizen araç da artık eklemiyor. (29.12.2026)
-- **[C]** Üstlerine kısa başlık eklenmiş bir örnek hazırlar, Sude seçer.
-- **[C]** Sude onaylayınca `asc.py` ile yükler. Önce `--dry-run`, dosya deseni `[0-9]-*.png`.
+- **[C]** Başlıklı görseller `store/appstore` içinde, 31.12.2026'da iki dilde yüklendi. Yenilenirse `asc.py` ile yüklenir: önce `--dry-run`, dosya deseni `[0-9]-*.png`.
 - **[S]** 1024 piksellik asıl simge varsa verir. Şimdiki, 300 pikselden büyütüldü.
 
 ### Genel bilgiler [S]
