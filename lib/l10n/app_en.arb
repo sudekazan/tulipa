@@ -63,6 +63,15 @@
   },
   "hardLevel": "Hard level",
   "wonHard": "You beat a hard level!",
+  "support": "Support",
+  "supportNotOpened": "The page could not be opened. You can find it at {address}.",
+  "@supportNotOpened": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
   "privacyPolicy": "Privacy policy",
   "adChoices": "Ad consent",
   "adChoicesNotNeeded": "There is no ad consent to change in your region.",

@@ -245,6 +245,18 @@ abstract class AppLocalizations {
   /// **'You beat a hard level!'**
   String get wonHard;
 
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @supportNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'The page could not be opened. You can find it at {address}.'**
+  String supportNotOpened(String address);
+
   /// No description provided for @privacyPolicy.
   ///
   /// In en, this message translates to:

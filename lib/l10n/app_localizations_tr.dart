@@ -102,6 +102,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wonHard => 'Zor bölümü geçtin!';
 
   @override
+  String get support => 'Destek';
+
+  @override
+  String supportNotOpened(String address) {
+    return 'Sayfa açılamadı. Adresi: $address';
+  }
+
+  @override
   String get privacyPolicy => 'Gizlilik politikası';
 
   @override

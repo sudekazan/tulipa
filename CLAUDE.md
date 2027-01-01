@@ -61,7 +61,7 @@ Türk çini ve kilim motifli, süresiz ve cansız üçlü taş eşleştirme oyun
 - **Oyun:** Tahta, çubuk, bekleme alanı, geri al, ipucu, karıştır, duraklat.
 - **Sonuç:** Kazanınca kutlama ve "Sonraki bölüm", kaybedince "Devam et" ve "Baştan başla".
 - **Koleksiyon:** 16 kart, açılmamışlar gölge. Karta dokununca kısa hikâyesi açılır, metinler kaynaktan doğrulandı.
-- **Ayarlar:** Müzik, ses, titreşim, bildirim, dil, gizlilik ve reklam izni.
+- **Ayarlar:** Müzik, ses, titreşim, bildirim, dil, destek, gizlilik ve reklam izni. Destek satırı siteyi tarayıcıda açar (`lib/services/support.dart`).
 - **İlk açılış:** 1. bölümün içinde, parlayan 3 taş ve sırayla üç kısa cümleyle alıştırma.
 - **His:** Taş çubuğa kayarak iner, üçlü silinirken kısa ses ve titreşim gelir. Karıştırınca taşlar ortada dönerek toplanır, ters dönüp yeni motiflerle yerine dağılır (`lib/widgets/shuffle_motion.dart`).
 - **Bildirim:** Kapalı başlar, ilk günlük bulmacadan sonra bir kez teklif edilir, açılırsa günde en fazla bir hatırlatma.
