@@ -100,7 +100,7 @@ Basit deneme botunun kazanma oranı. Bot oyuncu değildir, yalnızca bölümleri
 4. Ödeme bilgilerinde uyarı var mı bak.
 
 ### Site
-**Yapıldı (31.12.2026):** Site Firebase yerine Sude'nin kendi sunucusunda. Sayfalar `sudekazan` reposunun `tulipa/` klasöründe, destek kişisel sitede. Eksik olan yalnızca Cloudflare'deki `tulipa` DNS kaydı.
+**Yapıldı (31.12.2026):** Site Firebase yerine Sude'nin kendi sunucusunda. Sayfalar `sudekazan` reposunun `tulipa/` klasöründe, destek kişisel sitede. DNS kaydı 01.01.2027'de eklendi, adres açılıyor.
 
 1. **[C]** Üç sayfa hazırlar: tanıtım, gizlilik politikası, destek. İngilizce ve Türkçe. Gizlilik metni `assets/legal` ile aynı olur.
 2. **[S]** `app-ads.txt` satırını AdMob'dan kopyalar.
