@@ -84,6 +84,24 @@ void main() {
     expect(find.text('Sürüm $version'), findsOneWidget);
   });
 
+  testWidgets('ayarlardaki destek satırı destek sayfasını açar', (
+    tester,
+  ) async {
+    final phone = await TestPhone.start(tester);
+    await phone.tap('Ayarlar');
+    await phone.tap('Destek');
+    expect(phone.support.opened, 1);
+    expect(find.textContaining('sudenurkazan.com.tr'), findsNothing);
+  });
+
+  testWidgets('destek sayfası açılamazsa adresi yazar', (tester) async {
+    final phone = await TestPhone.start(tester, language: 'en');
+    phone.support.opens = false;
+    await phone.tap('Settings');
+    await phone.tap('Support');
+    expect(find.textContaining('sudenurkazan.com.tr'), findsOneWidget);
+  });
+
   testWidgets('dil ayarı hemen değişir', (tester) async {
     final phone = await TestPhone.start(tester);
     await phone.tap('Ayarlar');

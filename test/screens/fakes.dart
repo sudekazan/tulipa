@@ -17,6 +17,7 @@ import 'package:tulipa/services/analytics.dart';
 import 'package:tulipa/services/feedback.dart';
 import 'package:tulipa/services/reminders.dart';
 import 'package:tulipa/services/reviews.dart';
+import 'package:tulipa/services/support.dart';
 import 'package:tulipa/widgets/celebration.dart';
 
 class FakeAds extends Ads {
@@ -85,6 +86,17 @@ class FakeReviews implements Reviews {
   Future<void> ask() async => asked++;
 }
 
+class FakeSupport implements Support {
+  bool opens = true;
+  int opened = 0;
+
+  @override
+  Future<bool> open() async {
+    opened++;
+    return opens;
+  }
+}
+
 class FakeReminders implements Reminders {
   bool allowed = true;
   ReminderText? scheduled;
@@ -111,6 +123,7 @@ class TestPhone {
   final reminders = FakeReminders();
   final analytics = FakeAnalytics();
   final reviews = FakeReviews();
+  final support = FakeSupport();
   late final progress = Progress(store);
   late final settings = Settings(store);
   DateTime now = DateTime(2027, 1, 5, 12);
@@ -148,6 +161,7 @@ class TestPhone {
         reminders: phone.reminders,
         analytics: phone.analytics,
         reviews: phone.reviews,
+        support: phone.support,
         clock: () => phone.now,
         child: const RepaintBoundary(child: TulipaApp()),
       ),

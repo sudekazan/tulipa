@@ -16,6 +16,7 @@ import 'services/feedback.dart';
 import 'services/google_ads.dart';
 import 'services/reminders.dart';
 import 'services/reviews.dart';
+import 'services/support.dart';
 
 /// Given to the store build: `--dart-define=APTABASE_KEY=...`
 const _aptabaseKey = String.fromEnvironment('APTABASE_KEY');
@@ -44,6 +45,7 @@ Future<void> main() async {
       reminders: DeviceReminders(),
       analytics: Analytics.forKey(_aptabaseKey),
       reviews: const StoreReviews(),
+      support: const WebSupport(),
       child: const TulipaApp(),
     ),
   );

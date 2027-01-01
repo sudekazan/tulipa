@@ -6,6 +6,7 @@ import '../services/analytics.dart';
 import '../services/feedback.dart';
 import '../services/reminders.dart';
 import '../services/reviews.dart';
+import '../services/support.dart';
 import 'progress.dart';
 import 'settings.dart';
 
@@ -21,6 +22,7 @@ class Services extends InheritedWidget {
     required this.reminders,
     required this.analytics,
     required this.reviews,
+    required this.support,
     this.clock = DateTime.now,
     required super.child,
   });
@@ -33,6 +35,7 @@ class Services extends InheritedWidget {
   final Reminders reminders;
   final Analytics analytics;
   final Reviews reviews;
+  final Support support;
   final DateTime Function() clock;
 
   static Services of(BuildContext context) =>

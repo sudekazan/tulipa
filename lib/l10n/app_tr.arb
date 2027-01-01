@@ -25,6 +25,8 @@
   "version": "Sürüm {number}",
   "hardLevel": "Zor bölüm",
   "wonHard": "Zor bölümü geçtin!",
+  "support": "Destek",
+  "supportNotOpened": "Sayfa açılamadı. Adresi: {address}",
   "privacyPolicy": "Gizlilik politikası",
   "adChoices": "Reklam izni",
   "adChoicesNotNeeded": "Bulunduğun bölgede değiştirilecek bir reklam izni yok.",

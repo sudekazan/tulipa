@@ -5,6 +5,7 @@ import '../app/services.dart';
 import '../app/theme.dart';
 import '../app/version.dart';
 import '../l10n/app_localizations.dart';
+import '../services/support.dart';
 import '../widgets/common.dart';
 import 'privacy_screen.dart';
 
@@ -36,6 +37,12 @@ class SettingsScreen extends StatelessWidget {
     final changed = await Services.of(context).ads.showPrivacyOptions();
     if (changed || !context.mounted) return;
     _tell(context, AppLocalizations.of(context).adChoicesNotNeeded);
+  }
+
+  Future<void> _openSupport(BuildContext context) async {
+    final opened = await Services.of(context).support.open();
+    if (opened || !context.mounted) return;
+    _tell(context, AppLocalizations.of(context).supportNotOpened(Support.host));
   }
 
   @override
@@ -106,6 +113,11 @@ class SettingsScreen extends StatelessWidget {
                       ]),
                       const SizedBox(height: 16),
                       _Group([
+                        ListTile(
+                          title: Text(l10n.support),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () => _openSupport(context),
+                        ),
                         ListTile(
                           title: Text(l10n.privacyPolicy),
                           trailing: const Icon(Icons.chevron_right_rounded),

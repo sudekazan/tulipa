@@ -102,6 +102,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wonHard => 'You beat a hard level!';
 
   @override
+  String get support => 'Support';
+
+  @override
+  String supportNotOpened(String address) {
+    return 'The page could not be opened. You can find it at $address.';
+  }
+
+  @override
   String get privacyPolicy => 'Privacy policy';
 
   @override
